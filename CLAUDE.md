@@ -61,7 +61,26 @@ Detalle de capas, convenciones, API y modelo de datos: skill `arquitectura`.
 | Comando | `/cortes`, `/experimento`, `/comparar` | Construir cortes, ejecutar un experimento, comparar modelos |
 | Comando | `/auditar-fuga`, `/revisar-codigo`, `/exportar-evidencias`, `/test`, `/estado` | Auditar fugas, revisar código, validar evidencias, probar, ver el avance |
 
-## Estado actual (2026-11-03)
+## Estado actual (2026-11-12)
+
+- **Entrega 2 cerrada** (09/11). Versión vigente `v1.0.1-entrega2` (HEAD `04e46ed`, código `ff98ea1`), sustituye a
+  `v1.0-entrega2` (`cd992da`); ambas importadas por la memoria (decisiones del 2026-11-04). Repositorio público.
+  Evidencias: diagrama, modelo de datos y endpoints en `evidencias/arquitectura/`; 10 capturas con `capturas/indice.md`;
+  pruebas api-2026-11-04-02 (141; 28 PostgreSQL y 113 SQLite; cobertura api 93,2 %, ml/automl 90,1 %) e
+  interfaz-2026-11-04-02 (71 Vitest). Corrección posterior a la congelación: sin sugerencia de actuación (RF-11),
+  probabilidad del caso «< 1 %»/«> 99 %», aviso de demostración en la carga, README de reproducción.
+  219 pruebas en `ml/tests` y `scripts/tests` (2026-11-12, todas pasan).
+- Decisión nueva de la memoria que afecta a `rigor-ml`: **A2 (2026-11-04)**, explicación global del modelo desplegado
+  de cada momento y, si es lineal o de árboles, del mejor candidato AutoML; el explicador de permutación solo si se
+  desplegara un MLP o un apilamiento. Como se despliega la RL en los 4 momentos, el explicador del apilamiento **ya no
+  es tarea de la Entrega 3**. Falta alinear D33 en la skill.
+- Pendiente para la Entrega 3 (03/02/2027): evaluación única en 2014J de las configuraciones declaradas (principal y
+  sensibilidad; antes, auditoría `revisor-fuga`); usabilidad por inspección; auditoría de accesibilidad (Lighthouse y
+  axe; RNF-04 depende de ella); hallazgos menores del §13 de `docs/diseno-api.md` (entre ellos «cota inferior» →
+  «estimación previsiblemente sesgada a la baja» en `ml/variante.py`, `ml/sensibilidad_fuga.py` y su configuración);
+  recuperar para 6.2.2 las cifras de la población con fuga en prueba (las aporta la memoria).
+
+### Estado a 2026-11-03 (histórico)
 
 - Hecho, flujo de ML (F0-F3), todo solo *out-of-fold* y sin tocar 2014J:
   - Cortes (exp-2026-10-23-02), núcleo `ml/automl/` con D52-D54 y experimento principal exp-2026-10-27-01 (RL desplegada
