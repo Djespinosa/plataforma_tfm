@@ -1,0 +1,796 @@
+{
+  "id": "exp-2026-11-25-01",
+  "tipo": "modelado",
+  "fecha": "2026-11-25T11:32:45",
+  "commit": "db6b8c8",
+  "descripcion": "Modelos finales que faltan para la evaluación única en 2014J (Entrega 3), sin nueva búsqueda (D38) y sin leer 2014J: mejor candidato AutoML de cada momento (D44), referencias RL por defecto y clase mayoritaria (D5, D22, D53) y, en la población que no excluye a los ya retirados, el mejor AutoML y la RL desplegada (D20, D39-concreción). Mismo procedimiento que D41-concreción: hiperparámetros y método de calibración del principal, reentrenamiento con las 15 presentaciones de entrenamiento y CalibratedClassifierCV sobre los 5 pliegues agrupados con ensemble=False (D54); el apilamiento, salida del metamodelo sin calibración adicional (D52). La RL optimizada es la RL desplegada de exp-2026-10-29-03 y no se reentrena. Configuración: configs/modelos_finales_prueba.json.",
+  "variante": "modelos_finales_prueba",
+  "hiperparametros_de": "exp-2026-10-27-01",
+  "modelo_final_de": "exp-2026-10-29-03",
+  "fuga_de": "exp-2026-10-29-01",
+  "configuracion": {
+    "nombre": "modelos_finales_prueba",
+    "variante": "modelos_finales_prueba",
+    "descripcion": "Modelos finales que faltan para la evaluación única en 2014J (Entrega 3), sin nueva búsqueda (D38) y sin leer 2014J: mejor candidato AutoML de cada momento (D44), referencias RL por defecto y clase mayoritaria (D5, D22, D53) y, en la población que no excluye a los ya retirados, el mejor AutoML y la RL desplegada (D20, D39-concreción). Mismo procedimiento que D41-concreción: hiperparámetros y método de calibración del principal, reentrenamiento con las 15 presentaciones de entrenamiento y CalibratedClassifierCV sobre los 5 pliegues agrupados con ensemble=False (D54); el apilamiento, salida del metamodelo sin calibración adicional (D52). La RL optimizada es la RL desplegada de exp-2026-10-29-03 y no se reentrena.",
+    "hiperparametros_de": "exp-2026-10-27-01",
+    "modelo_final_de": "exp-2026-10-29-03",
+    "fuga_de": "exp-2026-10-29-01",
+    "n_jobs": 8
+  },
+  "experimento_cortes": "exp-2026-10-23-02",
+  "dataset": {
+    "nombre": "OULAD",
+    "version": "2017",
+    "licencia": "CC BY 4.0 (Kuzilek et al., 2017)",
+    "tablas_usadas": [
+      "courses.csv",
+      "studentInfo.csv",
+      "studentRegistration.csv",
+      "assessments.csv",
+      "studentAssessment.csv",
+      "vle.csv",
+      "studentVle.csv"
+    ],
+    "sha256": {
+      "courses.csv": "4f16eee7454b15e109b0a21a0e43be820e6846ed6f9301bb7feb5ab5ad737a75",
+      "studentInfo.csv": "815fbc3e2de29f79900bc63f0345a35db62c9146afaa1d86e7107b8b3beffc60",
+      "studentRegistration.csv": "bbc87a0de1fe2a9ec6decce1ca6c1a02cf17b54ad3bdcc673fc6413b41c61d47",
+      "assessments.csv": "9ce92381e4a0ac457f8e251b2eb2c179ed51e023ab30d1d671a0268bd62316ba",
+      "studentAssessment.csv": "b1839e17618a5de36b6d189a242d3123f7939a56c8c9ccef0c17b9199c614a6b",
+      "vle.csv": "d7a146497edd0e47ef536144b58796c07b554002d3753e848b8e4cd8a56f4c38",
+      "studentVle.csv": "52668253d876c5becbcb72185977152700cecab2942aca807fecc3dd54b937f0"
+    },
+    "cortes_sha256": {
+      "semana_0.parquet": "52b64439f6601b04f27ddf878a4453c3e38af446c0d2c51b0eed73cb01b61a1c",
+      "semana_0_sin_exclusion_retirados.parquet": "798274d4b635d2b1f62e8450c765a8e8f63edae78aa60e58d7201996e2b249fa",
+      "semana_4.parquet": "1678b4c811fc1e676d757cae2eb782c38214c8b1aca27ae5912e0744217ee1ee",
+      "semana_4_sin_exclusion_retirados.parquet": "c50ad926b1ee0f925ae02c2365daf09beea1bd424cd1a030a6758e71f05d77bc",
+      "semana_8.parquet": "1fba8c215aa58b96b49096c36c69c52fce38ca755995cceccdc287c545e4f76e",
+      "semana_8_sin_exclusion_retirados.parquet": "90c9ecb741e1bbcec6160ab28d2ceca401056fdf663c559c68276b6e54f5ce55",
+      "semana_12.parquet": "aea7eba703e29f0412746b681fa91226e88942059e0d75e890028640029ad8cf",
+      "semana_12_sin_exclusion_retirados.parquet": "62e25614364486baf1f643e5c5df3ad6bba959eb28eee5ee40f52fd5f3f54c68"
+    }
+  },
+  "variables": {
+    "numericas": [
+      "module_presentation_length",
+      "num_of_prev_attempts",
+      "studied_credits",
+      "date_registration",
+      "falta_date_registration",
+      "clics_total",
+      "dias_activos",
+      "clics_dataplus",
+      "clics_dualpane",
+      "clics_externalquiz",
+      "clics_folder",
+      "clics_forumng",
+      "clics_glossary",
+      "clics_homepage",
+      "clics_oucollaborate",
+      "clics_oucontent",
+      "clics_ouelluminate",
+      "clics_ouwiki",
+      "clics_page",
+      "clics_questionnaire",
+      "clics_quiz",
+      "clics_repeatactivity",
+      "clics_resource",
+      "clics_sharedsubpage",
+      "clics_subpage",
+      "clics_url",
+      "clics_ventana_1",
+      "clics_ventana_2",
+      "clics_ventana_3",
+      "clics_ventana_4",
+      "proporcion_dias_activos_28d",
+      "sin_actividad",
+      "dias_desde_ultima_actividad",
+      "tendencia_4s",
+      "cv_clics_4s",
+      "percentil_clics_total_cohorte",
+      "percentil_dias_activos_cohorte",
+      "percentil_clics_ventana_1_cohorte",
+      "n_evaluaciones_vencidas",
+      "n_entregadas",
+      "proporcion_entregadas",
+      "antelacion_media",
+      "n_entregas_tardias",
+      "n_cma_calificadas",
+      "nota_media_cma",
+      "n_convalidadas",
+      "nota_media_convalidada"
+    ],
+    "categoricas": [
+      "code_module",
+      "tipo_presentacion",
+      "region",
+      "highest_education"
+    ],
+    "imputar_mediana": [
+      "date_registration"
+    ]
+  },
+  "particion": {
+    "estrategia": "temporal",
+    "entrenamiento": "presentaciones anteriores a 2014J (15)",
+    "prueba": "2014J (7)",
+    "validacion": "5 pliegues agrupados por presentación (D29-rev)",
+    "semillas": {
+      "optuna": 42,
+      "modelos": 42,
+      "bootstrap": 42
+    }
+  },
+  "reentrenamiento": "D41-concreción aplicada a cada modelo, sin nueva búsqueda (D38): hiperparámetros y método de calibración de exp-2026-10-27-01, reentrenamiento con las 15 presentaciones de entrenamiento y CalibratedClassifierCV sobre los 5 pliegues agrupados con ensemble=False (D54). El apilamiento combina los mejores de cada familia con todos los pliegues (StackingClassifier con las divisiones agrupadas precalculadas) y su salida es la del metamodelo, sin calibración adicional (D48, D52). La clase mayoritaria, sin calibrar (D53). En la población con fuga, los mismos modelos e hiperparámetros que exp-2026-10-29-01 (D20, D39-concreción)",
+  "umbral_transferido": "D41/D45: el umbral de cada modelo de la población principal se recalcula desde sus predicciones out-of-fold calibradas de exp-2026-10-27-01 (SHA-256 comprobado y ROC-AUC out-of-fold de cada candidato y referencia igual a la del JSON), con sensibilidad mínima 0.7 sin margen. exp-2026-10-27-01 solo registra el umbral del desplegado; el del mejor AutoML y el de la RL por defecto se registran aquí por primera vez. Umbral y modelo final proceden de ajustes distintos",
+  "calibracion_definicion": "D37/D54: para cada pliegue externo, CalibratedClassifierCV (sigmoid = Platt, isotonic) con los otros 4 pliegues como divisiones internas y ensemble=False: el calibrador se ajusta con las predicciones out-of-fold de esas divisiones y el modelo base se reentrena con los 4 pliegues; método por Brier out-of-fold; métricas por pliegue y out-of-fold sobre las probabilidades calibradas",
+  "explicadores": "A2 (2026-11-04): la RL desplegada, SHAP lineal (paquetes de exp-2026-10-29-03); el mejor AutoML, TreeSHAP si es de árboles (semana 0: apilamiento, sin explicador; semana 4: catboost, TreeSHAP; semana 8: apilamiento, sin explicador; semana 12: apilamiento, sin explicador); el apilamiento queda sin explicador (no se despliega). Las referencias y los modelos con fuga no se explican",
+  "evaluado_en_prueba": false,
+  "momentos": [
+    {
+      "semana": 0,
+      "mejor_automl": "apilamiento",
+      "rl_optimizada": {
+        "igual_que": "rl_desplegada de exp-2026-10-29-03",
+        "comprobado": "hiperparámetros y método de calibración de la familia rl del principal; SHA-256 de los paquetes (principal y con sensibles, P-13)",
+        "hiperparametros": {
+          "C": 52.400505743603105,
+          "l1_ratio": 1.0,
+          "class_weight": null
+        },
+        "calibracion": "isotonica",
+        "umbral": 0.213612,
+        "paquetes_sha256": {
+          "exp-2026-10-29-03_semana_0.joblib": "abd5bf8d892cf8f921ce8ff1821055e4a00e179364cfd7395cdf5e3818769a80",
+          "exp-2026-10-29-03_con_sensibles_semana_0.joblib": "33f6ac5da135ee4fe9ca75df09f49a8594223407da9717a617a1d863a6dde516"
+        }
+      },
+      "modelos": [
+        {
+          "papel": "mejor_automl",
+          "modelo": "apilamiento",
+          "poblacion": "principal",
+          "n": 19023,
+          "retiros": 4111,
+          "hiperparametros": null,
+          "calibracion": "salida del metamodelo logístico, sin calibración adicional (D52)",
+          "umbral": {
+            "valor": 0.193416,
+            "valor_exacto": 0.19341554107072997,
+            "origen": "recalculado desde las predicciones out-of-fold calibradas de exp-2026-10-27-01 (D45)",
+            "punto_operacion_oof": {
+              "umbral": 0.193416,
+              "umbral_exacto": 0.19341554107072997,
+              "sensibilidad": 0.701,
+              "precision": 0.2871,
+              "tasa_alerta": 0.5277,
+              "tasa_falsos_positivos": 0.4799,
+              "matriz_confusion": [
+                [
+                  7756,
+                  7156
+                ],
+                [
+                  1229,
+                  2882
+                ]
+              ]
+            }
+          },
+          "motivo_sin_umbral": null,
+          "explicador": null,
+          "tiempo_s": 132.2
+        },
+        {
+          "papel": "rl_defecto",
+          "modelo": "rl_defecto",
+          "poblacion": "principal",
+          "n": 19023,
+          "retiros": 4111,
+          "hiperparametros": {
+            "C": 1.0,
+            "l1_ratio": 0.0,
+            "class_weight": null
+          },
+          "calibracion": {
+            "metodo": "platt",
+            "cv": "5 pliegues agrupados por presentación (D29-rev)",
+            "ensemble": false
+          },
+          "umbral": {
+            "valor": 0.202173,
+            "valor_exacto": 0.20217254959564837,
+            "origen": "recalculado desde las predicciones out-of-fold calibradas de exp-2026-10-27-01 (D45)",
+            "punto_operacion_oof": {
+              "umbral": 0.202173,
+              "umbral_exacto": 0.20217254959564837,
+              "sensibilidad": 0.703,
+              "precision": 0.2771,
+              "tasa_alerta": 0.5483,
+              "tasa_falsos_positivos": 0.5057,
+              "matriz_confusion": [
+                [
+                  7371,
+                  7541
+                ],
+                [
+                  1221,
+                  2890
+                ]
+              ]
+            }
+          },
+          "motivo_sin_umbral": null,
+          "explicador": null,
+          "tiempo_s": 4.5
+        },
+        {
+          "papel": "mayoritaria",
+          "modelo": "mayoritaria",
+          "poblacion": "principal",
+          "n": 19023,
+          "retiros": 4111,
+          "hiperparametros": null,
+          "calibracion": null,
+          "umbral": null,
+          "motivo_sin_umbral": "la clase mayoritaria predice una constante (la prevalencia de sus filas de ajuste): en prueba alertaría a todas las matrículas o a ninguna; D5 solo exige ROC-AUC y PR-AUC",
+          "explicador": null,
+          "tiempo_s": 0.0
+        },
+        {
+          "papel": "mejor_automl",
+          "modelo": "apilamiento",
+          "poblacion": "con_fuga",
+          "n": 19434,
+          "retiros": 4522,
+          "hiperparametros": null,
+          "calibracion": "salida del metamodelo logístico, sin calibración adicional (D52)",
+          "umbral": null,
+          "motivo_sin_umbral": "D20 compara ROC-AUC; el modelo con fuga no se usa para alertar",
+          "explicador": null,
+          "tiempo_s": 126.6
+        },
+        {
+          "papel": "rl_desplegada",
+          "modelo": "rl",
+          "poblacion": "con_fuga",
+          "n": 19434,
+          "retiros": 4522,
+          "hiperparametros": {
+            "C": 52.400505743603105,
+            "l1_ratio": 1.0,
+            "class_weight": null
+          },
+          "calibracion": {
+            "metodo": "isotonica",
+            "cv": "5 pliegues agrupados por presentación (D29-rev)",
+            "ensemble": false
+          },
+          "umbral": null,
+          "motivo_sin_umbral": "D20 compara ROC-AUC; el modelo con fuga no se usa para alertar",
+          "explicador": null,
+          "tiempo_s": 19.6
+        }
+      ]
+    },
+    {
+      "semana": 4,
+      "mejor_automl": "catboost",
+      "rl_optimizada": {
+        "igual_que": "rl_desplegada de exp-2026-10-29-03",
+        "comprobado": "hiperparámetros y método de calibración de la familia rl del principal; SHA-256 de los paquetes (principal y con sensibles, P-13)",
+        "hiperparametros": {
+          "C": 0.0024898812812146156,
+          "l1_ratio": 0.0,
+          "class_weight": "balanced"
+        },
+        "calibracion": "platt",
+        "umbral": 0.150952,
+        "paquetes_sha256": {
+          "exp-2026-10-29-03_semana_4.joblib": "c0fd920e9c6f333daf29eac156bc443c89851c7dadbe6392bf0a8d997375c388",
+          "exp-2026-10-29-03_con_sensibles_semana_4.joblib": "41b426d121b8cdc24b468612a5c77f9a1715f85245266056e56dbeb1de8d5b11"
+        }
+      },
+      "modelos": [
+        {
+          "papel": "mejor_automl",
+          "modelo": "catboost",
+          "poblacion": "principal",
+          "n": 18304,
+          "retiros": 3320,
+          "hiperparametros": {
+            "iterations": 536,
+            "learning_rate": 0.026782110846678524,
+            "depth": 4,
+            "l2_leaf_reg": 15.555423565560107,
+            "class_weight": null
+          },
+          "calibracion": {
+            "metodo": "isotonica",
+            "cv": "5 pliegues agrupados por presentación (D29-rev)",
+            "ensemble": false
+          },
+          "umbral": {
+            "valor": 0.156884,
+            "valor_exacto": 0.1568836712913554,
+            "origen": "recalculado desde las predicciones out-of-fold calibradas de exp-2026-10-27-01 (D45)",
+            "punto_operacion_oof": {
+              "umbral": 0.156884,
+              "umbral_exacto": 0.1568836712913554,
+              "sensibilidad": 0.7045,
+              "precision": 0.265,
+              "tasa_alerta": 0.4821,
+              "tasa_falsos_positivos": 0.4329,
+              "matriz_confusion": [
+                [
+                  8498,
+                  6486
+                ],
+                [
+                  981,
+                  2339
+                ]
+              ]
+            }
+          },
+          "motivo_sin_umbral": null,
+          "explicador": "arbol",
+          "tiempo_s": 30.7
+        },
+        {
+          "papel": "rl_defecto",
+          "modelo": "rl_defecto",
+          "poblacion": "principal",
+          "n": 18304,
+          "retiros": 3320,
+          "hiperparametros": {
+            "C": 1.0,
+            "l1_ratio": 0.0,
+            "class_weight": null
+          },
+          "calibracion": {
+            "metodo": "platt",
+            "cv": "5 pliegues agrupados por presentación (D29-rev)",
+            "ensemble": false
+          },
+          "umbral": {
+            "valor": 0.16074,
+            "valor_exacto": 0.16073963985189446,
+            "origen": "recalculado desde las predicciones out-of-fold calibradas de exp-2026-10-27-01 (D45)",
+            "punto_operacion_oof": {
+              "umbral": 0.16074,
+              "umbral_exacto": 0.16073963985189446,
+              "sensibilidad": 0.7003,
+              "precision": 0.2506,
+              "tasa_alerta": 0.5069,
+              "tasa_falsos_positivos": 0.464,
+              "matriz_confusion": [
+                [
+                  8031,
+                  6953
+                ],
+                [
+                  995,
+                  2325
+                ]
+              ]
+            }
+          },
+          "motivo_sin_umbral": null,
+          "explicador": null,
+          "tiempo_s": 4.9
+        },
+        {
+          "papel": "mayoritaria",
+          "modelo": "mayoritaria",
+          "poblacion": "principal",
+          "n": 18304,
+          "retiros": 3320,
+          "hiperparametros": null,
+          "calibracion": null,
+          "umbral": null,
+          "motivo_sin_umbral": "la clase mayoritaria predice una constante (la prevalencia de sus filas de ajuste): en prueba alertaría a todas las matrículas o a ninguna; D5 solo exige ROC-AUC y PR-AUC",
+          "explicador": null,
+          "tiempo_s": 0.0
+        },
+        {
+          "papel": "mejor_automl",
+          "modelo": "catboost",
+          "poblacion": "con_fuga",
+          "n": 19526,
+          "retiros": 4542,
+          "hiperparametros": {
+            "iterations": 536,
+            "learning_rate": 0.026782110846678524,
+            "depth": 4,
+            "l2_leaf_reg": 15.555423565560107,
+            "class_weight": null
+          },
+          "calibracion": {
+            "metodo": "isotonica",
+            "cv": "5 pliegues agrupados por presentación (D29-rev)",
+            "ensemble": false
+          },
+          "umbral": null,
+          "motivo_sin_umbral": "D20 compara ROC-AUC; el modelo con fuga no se usa para alertar",
+          "explicador": null,
+          "tiempo_s": 30.8
+        },
+        {
+          "papel": "rl_desplegada",
+          "modelo": "rl",
+          "poblacion": "con_fuga",
+          "n": 19526,
+          "retiros": 4542,
+          "hiperparametros": {
+            "C": 0.0024898812812146156,
+            "l1_ratio": 0.0,
+            "class_weight": "balanced"
+          },
+          "calibracion": {
+            "metodo": "platt",
+            "cv": "5 pliegues agrupados por presentación (D29-rev)",
+            "ensemble": false
+          },
+          "umbral": null,
+          "motivo_sin_umbral": "D20 compara ROC-AUC; el modelo con fuga no se usa para alertar",
+          "explicador": null,
+          "tiempo_s": 2.2
+        }
+      ]
+    },
+    {
+      "semana": 8,
+      "mejor_automl": "apilamiento",
+      "rl_optimizada": {
+        "igual_que": "rl_desplegada de exp-2026-10-29-03",
+        "comprobado": "hiperparámetros y método de calibración de la familia rl del principal; SHA-256 de los paquetes (principal y con sensibles, P-13)",
+        "hiperparametros": {
+          "C": 0.0028100559580436705,
+          "l1_ratio": 0.0,
+          "class_weight": "balanced"
+        },
+        "calibracion": "platt",
+        "umbral": 0.132519,
+        "paquetes_sha256": {
+          "exp-2026-10-29-03_semana_8.joblib": "78655fd4ec4829d47fce120fe6172b26503ba69e25366fa447301cb8d244a3f6",
+          "exp-2026-10-29-03_con_sensibles_semana_8.joblib": "dc6e5cea184998da5bb82b909b17cc9a849e176821fe7593c5484910ee718187"
+        }
+      },
+      "modelos": [
+        {
+          "papel": "mejor_automl",
+          "modelo": "apilamiento",
+          "poblacion": "principal",
+          "n": 17629,
+          "retiros": 2641,
+          "hiperparametros": null,
+          "calibracion": "salida del metamodelo logístico, sin calibración adicional (D52)",
+          "umbral": {
+            "valor": 0.13441,
+            "valor_exacto": 0.13440973167949916,
+            "origen": "recalculado desde las predicciones out-of-fold calibradas de exp-2026-10-27-01 (D45)",
+            "punto_operacion_oof": {
+              "umbral": 0.13441,
+              "umbral_exacto": 0.13440973167949916,
+              "sensibilidad": 0.7012,
+              "precision": 0.2312,
+              "tasa_alerta": 0.4544,
+              "tasa_falsos_positivos": 0.4109,
+              "matriz_confusion": [
+                [
+                  8830,
+                  6158
+                ],
+                [
+                  789,
+                  1852
+                ]
+              ]
+            }
+          },
+          "motivo_sin_umbral": null,
+          "explicador": null,
+          "tiempo_s": 118.5
+        },
+        {
+          "papel": "rl_defecto",
+          "modelo": "rl_defecto",
+          "poblacion": "principal",
+          "n": 17629,
+          "retiros": 2641,
+          "hiperparametros": {
+            "C": 1.0,
+            "l1_ratio": 0.0,
+            "class_weight": null
+          },
+          "calibracion": {
+            "metodo": "isotonica",
+            "cv": "5 pliegues agrupados por presentación (D29-rev)",
+            "ensemble": false
+          },
+          "umbral": {
+            "valor": 0.13783,
+            "valor_exacto": 0.1378299120234604,
+            "origen": "recalculado desde las predicciones out-of-fold calibradas de exp-2026-10-27-01 (D45)",
+            "punto_operacion_oof": {
+              "umbral": 0.13783,
+              "umbral_exacto": 0.1378299120234604,
+              "sensibilidad": 0.7054,
+              "precision": 0.2233,
+              "tasa_alerta": 0.4733,
+              "tasa_falsos_positivos": 0.4323,
+              "matriz_confusion": [
+                [
+                  8508,
+                  6480
+                ],
+                [
+                  778,
+                  1863
+                ]
+              ]
+            }
+          },
+          "motivo_sin_umbral": null,
+          "explicador": null,
+          "tiempo_s": 4.3
+        },
+        {
+          "papel": "mayoritaria",
+          "modelo": "mayoritaria",
+          "poblacion": "principal",
+          "n": 17629,
+          "retiros": 2641,
+          "hiperparametros": null,
+          "calibracion": null,
+          "umbral": null,
+          "motivo_sin_umbral": "la clase mayoritaria predice una constante (la prevalencia de sus filas de ajuste): en prueba alertaría a todas las matrículas o a ninguna; D5 solo exige ROC-AUC y PR-AUC",
+          "explicador": null,
+          "tiempo_s": 0.0
+        },
+        {
+          "papel": "mejor_automl",
+          "modelo": "apilamiento",
+          "poblacion": "con_fuga",
+          "n": 19530,
+          "retiros": 4542,
+          "hiperparametros": null,
+          "calibracion": "salida del metamodelo logístico, sin calibración adicional (D52)",
+          "umbral": null,
+          "motivo_sin_umbral": "D20 compara ROC-AUC; el modelo con fuga no se usa para alertar",
+          "explicador": null,
+          "tiempo_s": 120.2
+        },
+        {
+          "papel": "rl_desplegada",
+          "modelo": "rl",
+          "poblacion": "con_fuga",
+          "n": 19530,
+          "retiros": 4542,
+          "hiperparametros": {
+            "C": 0.0028100559580436705,
+            "l1_ratio": 0.0,
+            "class_weight": "balanced"
+          },
+          "calibracion": {
+            "metodo": "platt",
+            "cv": "5 pliegues agrupados por presentación (D29-rev)",
+            "ensemble": false
+          },
+          "umbral": null,
+          "motivo_sin_umbral": "D20 compara ROC-AUC; el modelo con fuga no se usa para alertar",
+          "explicador": null,
+          "tiempo_s": 2.3
+        }
+      ]
+    },
+    {
+      "semana": 12,
+      "mejor_automl": "apilamiento",
+      "rl_optimizada": {
+        "igual_que": "rl_desplegada de exp-2026-10-29-03",
+        "comprobado": "hiperparámetros y método de calibración de la familia rl del principal; SHA-256 de los paquetes (principal y con sensibles, P-13)",
+        "hiperparametros": {
+          "C": 0.06969807555546856,
+          "l1_ratio": 0.0,
+          "class_weight": "balanced"
+        },
+        "calibracion": "isotonica",
+        "umbral": 0.117117,
+        "paquetes_sha256": {
+          "exp-2026-10-29-03_semana_12.joblib": "ee5b8d00509ec2028be94779494f80999726793aa6542cb6dd6c3abfef1bd367",
+          "exp-2026-10-29-03_con_sensibles_semana_12.joblib": "226e3d1dbbe6db42c5185e5fe5cd59b805ee1b34415cbcffa5ae5fa47aabf11a"
+        }
+      },
+      "modelos": [
+        {
+          "papel": "mejor_automl",
+          "modelo": "apilamiento",
+          "poblacion": "principal",
+          "n": 17146,
+          "retiros": 2154,
+          "hiperparametros": null,
+          "calibracion": "salida del metamodelo logístico, sin calibración adicional (D52)",
+          "umbral": {
+            "valor": 0.118074,
+            "valor_exacto": 0.11807356264847682,
+            "origen": "recalculado desde las predicciones out-of-fold calibradas de exp-2026-10-27-01 (D45)",
+            "punto_operacion_oof": {
+              "umbral": 0.118074,
+              "umbral_exacto": 0.11807356264847682,
+              "sensibilidad": 0.7001,
+              "precision": 0.2055,
+              "tasa_alerta": 0.428,
+              "tasa_falsos_positivos": 0.3889,
+              "matriz_confusion": [
+                [
+                  9161,
+                  5831
+                ],
+                [
+                  646,
+                  1508
+                ]
+              ]
+            }
+          },
+          "motivo_sin_umbral": null,
+          "explicador": null,
+          "tiempo_s": 116.5
+        },
+        {
+          "papel": "rl_defecto",
+          "modelo": "rl_defecto",
+          "poblacion": "principal",
+          "n": 17146,
+          "retiros": 2154,
+          "hiperparametros": {
+            "C": 1.0,
+            "l1_ratio": 0.0,
+            "class_weight": null
+          },
+          "calibracion": {
+            "metodo": "isotonica",
+            "cv": "5 pliegues agrupados por presentación (D29-rev)",
+            "ensemble": false
+          },
+          "umbral": {
+            "valor": 0.112289,
+            "valor_exacto": 0.11228945726762321,
+            "origen": "recalculado desde las predicciones out-of-fold calibradas de exp-2026-10-27-01 (D45)",
+            "punto_operacion_oof": {
+              "umbral": 0.112289,
+              "umbral_exacto": 0.11228945726762321,
+              "sensibilidad": 0.7196,
+              "precision": 0.187,
+              "tasa_alerta": 0.4835,
+              "tasa_falsos_positivos": 0.4496,
+              "matriz_confusion": [
+                [
+                  8252,
+                  6740
+                ],
+                [
+                  604,
+                  1550
+                ]
+              ]
+            }
+          },
+          "motivo_sin_umbral": null,
+          "explicador": null,
+          "tiempo_s": 3.5
+        },
+        {
+          "papel": "mayoritaria",
+          "modelo": "mayoritaria",
+          "poblacion": "principal",
+          "n": 17146,
+          "retiros": 2154,
+          "hiperparametros": null,
+          "calibracion": null,
+          "umbral": null,
+          "motivo_sin_umbral": "la clase mayoritaria predice una constante (la prevalencia de sus filas de ajuste): en prueba alertaría a todas las matrículas o a ninguna; D5 solo exige ROC-AUC y PR-AUC",
+          "explicador": null,
+          "tiempo_s": 0.0
+        },
+        {
+          "papel": "mejor_automl",
+          "modelo": "apilamiento",
+          "poblacion": "con_fuga",
+          "n": 19534,
+          "retiros": 4542,
+          "hiperparametros": null,
+          "calibracion": "salida del metamodelo logístico, sin calibración adicional (D52)",
+          "umbral": null,
+          "motivo_sin_umbral": "D20 compara ROC-AUC; el modelo con fuga no se usa para alertar",
+          "explicador": null,
+          "tiempo_s": 130.0
+        },
+        {
+          "papel": "rl_desplegada",
+          "modelo": "rl",
+          "poblacion": "con_fuga",
+          "n": 19534,
+          "retiros": 4542,
+          "hiperparametros": {
+            "C": 0.06969807555546856,
+            "l1_ratio": 0.0,
+            "class_weight": "balanced"
+          },
+          "calibracion": {
+            "metodo": "isotonica",
+            "cv": "5 pliegues agrupados por presentación (D29-rev)",
+            "ensemble": false
+          },
+          "umbral": null,
+          "motivo_sin_umbral": "D20 compara ROC-AUC; el modelo con fuga no se usa para alertar",
+          "explicador": null,
+          "tiempo_s": 3.5
+        }
+      ]
+    }
+  ],
+  "metricas_test": null,
+  "motivos_null": {
+    "metricas_test": "este experimento solo prepara los modelos; no lee filas de 2014J (D31-rev)"
+  },
+  "modelos_sha256": {
+    "carpeta": "data/procesado/modelos",
+    "exp-2026-11-25-01_principal_mejor_automl_semana_0.joblib": "d911e41b1e2cdcce534f77c1f797445f7054a69364c0fd7f2369e1f67e03c26b",
+    "exp-2026-11-25-01_principal_rl_defecto_semana_0.joblib": "70e5729c6ab483a8b519df7bb1813ca3726962cdb3509eaf482745307f0db224",
+    "exp-2026-11-25-01_principal_mayoritaria_semana_0.joblib": "0835ce8091ab8628e937f322dbc7fece6f00631ee9a9c8e25401d899c0b46ff0",
+    "exp-2026-11-25-01_con_fuga_mejor_automl_semana_0.joblib": "84539169da7d09be3912b344c69837dc57f7909bf4068cc49ed7eee18307041c",
+    "exp-2026-11-25-01_con_fuga_rl_desplegada_semana_0.joblib": "522d0780f15d5217bd2b8711762e5c54c27fd0ae9354fb071051d5724bb05c14",
+    "exp-2026-11-25-01_principal_mejor_automl_semana_4.joblib": "8e33e84e8614c3e44527898a1c533edb4e71b88917bcd7bd3f457cb313d92536",
+    "exp-2026-11-25-01_principal_rl_defecto_semana_4.joblib": "86b6c01619183e5326396f323a59a672f8eccf78f9632c955bcc8892cb86f5b9",
+    "exp-2026-11-25-01_principal_mayoritaria_semana_4.joblib": "2cb31f8cf53734a977f9235890c6b90e068f2fc8c7b0c9ec5be062858dab1abc",
+    "exp-2026-11-25-01_con_fuga_mejor_automl_semana_4.joblib": "9d74e66fb1a683a3de2f18d9d94c0e61b4e04f0a4847ffcd9986452e68aeda2d",
+    "exp-2026-11-25-01_con_fuga_rl_desplegada_semana_4.joblib": "61b5c4eced77ec1aac120959b1409cbd2cceb712a14c482bc05f2cf790c6d96f",
+    "exp-2026-11-25-01_principal_mejor_automl_semana_8.joblib": "35424dfa7242176d799dae446749120f8e0c56af98e684cb0ddd804b302e9371",
+    "exp-2026-11-25-01_principal_rl_defecto_semana_8.joblib": "a8086029ee02aa176cf746faa104dfec9b056a35f84a060a49a4cb4c7f99ca97",
+    "exp-2026-11-25-01_principal_mayoritaria_semana_8.joblib": "e990a651118cc3c25662edb3754fb258a1267c99062c4b4011f432cb323b61c6",
+    "exp-2026-11-25-01_con_fuga_mejor_automl_semana_8.joblib": "863188c95c5f1ff83b34c751c9eece60e91da17f864e9d4495ba16ba8f31b6e9",
+    "exp-2026-11-25-01_con_fuga_rl_desplegada_semana_8.joblib": "f523d1d67a64e138025c3903dd18ebb537730fe40fdde431d878080221a10a23",
+    "exp-2026-11-25-01_principal_mejor_automl_semana_12.joblib": "332f11bee60345f8decb284cef8418b74fc3967837d496c39f86f6ab96ab515d",
+    "exp-2026-11-25-01_principal_rl_defecto_semana_12.joblib": "9ef61c773ce4c0f2f52cc8bece8ca8e039fd9dd0f6b66b153d6292dd1a6cd19e",
+    "exp-2026-11-25-01_principal_mayoritaria_semana_12.joblib": "52ad43972f98d4c8c34de05c216485a30326b61c1ba52eed4822454219cfc6cf",
+    "exp-2026-11-25-01_con_fuga_mejor_automl_semana_12.joblib": "67d33b8572120c7fd47758fbb200f611b1ac41fd2a27607adf7a833f993f6b87",
+    "exp-2026-11-25-01_con_fuga_rl_desplegada_semana_12.joblib": "e503e48f682472bb4b95db3ff8fcb9628886b975637cfb596112f8979f3712e1"
+  },
+  "entorno": {
+    "python": "3.13.3",
+    "pandas": "3.1.0",
+    "numpy": "2.5.4",
+    "pyarrow": "26.0.0",
+    "scikit-learn": "1.9.1",
+    "optuna": "5.0.0",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.10",
+    "joblib": "1.6.0",
+    "scipy": "1.18.1",
+    "pytest": "9.1.1"
+  },
+  "hardware": {
+    "procesador": "AMD Ryzen 7 4800H with Radeon Graphics",
+    "nucleos_fisicos": 8,
+    "nucleos_logicos": 16,
+    "memoria_gb": 15.4,
+    "sistema": "Windows 11"
+  },
+  "n_jobs": {
+    "valor": 8,
+    "nivel": "n_jobs actúa dentro de cada modelo: hilos de rf, xgb, lgbm y catboost. Los ensayos de Optuna, los pliegues, la calibración y el apilamiento se ejecutan en serie. rl (liblinear) usa un hilo; gb (OpenMP) y mlp (BLAS de numpy) usan el paralelismo interno de su biblioteca, que n_jobs no controla"
+  },
+  "pruebas": {
+    "informe": "pruebas/exp-2026-11-25-01_pruebas.xml",
+    "superadas": 238,
+    "fallidas": 0,
+    "omitidas": 0
+  },
+  "tiempo_ejecucion_s": 1498.6,
+  "figuras": []
+}

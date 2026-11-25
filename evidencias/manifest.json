@@ -1,6 +1,6 @@
 {
-  "generado": "2026-11-04T11:04:02",
-  "commit": "4af5fe2",
+  "generado": "2026-11-25T11:32:45",
+  "commit": "db6b8c8",
   "experimentos": [
     "experimentos/exp-2026-10-05-01.json",
     "experimentos/exp-2026-10-05-02.json",
@@ -18,7 +18,8 @@
     "experimentos/exp-2026-10-29-05.json",
     "experimentos/exp-2026-10-29-06.json",
     "experimentos/exp-2026-10-30-01.json",
-    "experimentos/exp-2026-11-03-01.json"
+    "experimentos/exp-2026-11-03-01.json",
+    "experimentos/exp-2026-11-25-01.json"
   ],
   "figuras": [
     {
@@ -464,6 +465,11 @@
       "archivo": "pruebas/interfaz-2026-11-04-02_resumen.json",
       "descripcion": "Resumen: superadas, entorno y comando",
       "id": "interfaz-2026-11-04-02"
+    },
+    {
+      "archivo": "pruebas/exp-2026-11-25-01_pruebas.xml",
+      "descripcion": "JUnit de todas las pruebas de ml/tests en el commit del experimento",
+      "experimento": "exp-2026-11-25-01"
     }
   ],
   "usabilidad": []
