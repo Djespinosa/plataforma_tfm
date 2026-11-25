@@ -1,0 +1,19 @@
+{
+  "nombre": "evaluacion_prueba",
+  "descripcion": "Evaluación única en la cohorte de prueba (2014J) de las configuraciones declaradas (D31-rev, regla 6 de CLAUDE.md): RL desplegada (= RL optimizada), su variante con sensibles (P-13), mejor candidato AutoML (D44), referencias (D5, D22) y modelos con fuga (D20), con sus umbrales, intervalos y reglas de presentación fijados en el preregistro.",
+  "experimentos": {
+    "principal": "exp-2026-10-27-01",
+    "con_sensibles": "exp-2026-10-28-01",
+    "modelo_final": "exp-2026-10-29-03",
+    "modelos_finales": null,
+    "fuga": "exp-2026-10-29-01",
+    "shap_validacion": "exp-2026-10-29-02"
+  },
+  "parametros": {
+    "objetivo_general": {"semanas": [8, 12], "roc_auc_minimo": null, "sensibilidad_minima": null},
+    "d45": {"criterio": null, "sensibilidad_minima_oof": 0.70, "margen_oof": null},
+    "equidad": {"intervalo": null, "nivel": 0.95, "minimo_retiros_prueba": 30},
+    "contraste": {"margen": 0.02, "alfa": 0.05, "nivel_ic": 0.95},
+    "bootstrap": {"n": 2000, "semilla": 42, "unidad": "estudiante"}
+  }
+}

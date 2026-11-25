@@ -42,11 +42,9 @@ def comprobar_arbol_limpio(salida: Path) -> str:
 
 def siguiente_id(dir_experimentos: Path, fecha: datetime) -> str:
     prefijo = f"exp-{fecha:%Y-%m-%d}-"
-    existentes = [
-        int(p.stem.removeprefix(prefijo))
-        for p in dir_experimentos.glob(f"{prefijo}*.json")
-        if p.stem.removeprefix(prefijo).isdigit()
-    ]
+    # Cuenta también los JSON con sufijo (<id>_preregistro.json): su id no se reutiliza.
+    numeros = [p.stem.removeprefix(prefijo).split("_")[0] for p in dir_experimentos.glob(f"{prefijo}*.json")]
+    existentes = [int(n) for n in numeros if n.isdigit()]
     return f"{prefijo}{max(existentes, default=0) + 1:02d}"
 
 

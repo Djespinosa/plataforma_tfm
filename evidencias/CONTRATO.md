@@ -32,7 +32,7 @@ evidencias/
 }
 ```
 
-- `tipo`: `exploracion`, `cortes`, `modelado` o `comparacion`. Si falta (exp-2026-10-05-01 y -02), es `exploracion`.
+- `tipo`: `exploracion`, `cortes`, `modelado`, `comparacion`, `preregistro` o `evaluacion_prueba`. Si falta (exp-2026-10-05-01 y -02), es `exploracion`.
 - `entorno`: versión de Python y de **cada** biblioteca que usa el script. `dataset.sha256`: de cada archivo de entrada.
 - Experimentos de modelado (desde la F3): `hardware` = `{procesador, nucleos_fisicos, nucleos_logicos, memoria_gb, sistema}`,
   sin el nombre del equipo; `pruebas` = `{informe: "pruebas/<id>_pruebas.xml", superadas, fallidas, omitidas}`, JUnit de
@@ -109,7 +109,7 @@ Esquema de exp-2026-10-05-02: `dataset` (con `distribucion_clases` y `distribuci
 ```
 
 - `variante`: `principal`, `sin_sensibles`, `con_sensibles`, `sin_exclusion_retirados` (D20), `ablacion` (D46), `shap`
-  (D9, D32) o `modelo_final` (D41).
+  (D9, D32), `modelo_final` (D41) o `modelos_finales_prueba` (Entrega 3).
   Las variantes que reutilizan hiperparámetros indican `hiperparametros_de: "<id del experimento principal>"`.
 - `con_sensibles` (D8, `ml/variante.py`): sin búsqueda; `reentrenamiento` y `comparacion` (texto); por momento
   `{semana, n, retiros, mejor_automl_principal, desplegado_principal, por_modelo, mejores, tiempo_s}`. Cada fila de
@@ -161,6 +161,20 @@ Esquema de exp-2026-10-05-02: `dataset` (con `distribucion_clases` y `distribuci
   `optuna` (parámetros efectivos del muestreador y el podador, con `vale_para`, P-4). `diagnostico_d41` (P-19):
   `{sensibilidad_en_entrenamiento, tasa_alerta_en_entrenamiento, lectura}`, el modelo final con el umbral transferido
   sobre sus propias filas de entrenamiento; diagnóstico de la aproximación D41, dentro de la muestra, no rendimiento.
+- `modelos_finales_prueba` (Entrega 3, `ml/modelos_finales_prueba.py`): los modelos finales que faltan para la
+  evaluación en 2014J, preparados como D41-concreción y sin evaluar (`metricas_test: null`). `hiperparametros_de`,
+  `modelo_final_de` (la RL desplegada y su variante con sensibles se reutilizan de ese experimento tras comprobar el
+  SHA-256 de sus paquetes) y `fuga_de`; `reentrenamiento`, `umbral_transferido`, `calibracion_definicion` y
+  `explicadores` (texto). Por momento `{semana, mejor_automl, rl_optimizada, modelos}`: `rl_optimizada` =
+  `{igual_que, comprobado, hiperparametros, calibracion, umbral, paquetes_sha256}` (no se reentrena si coincide con la
+  desplegada); cada elemento de `modelos` es `{papel, modelo, poblacion, n, retiros, hiperparametros, calibracion,
+  umbral, motivo_sin_umbral, explicador, tiempo_s}`, con `papel` = `mejor_automl`, `rl_defecto`, `mayoritaria` o
+  `rl_desplegada`, y `poblacion` = `principal` o `con_fuga` (D20). `umbral` = `{valor, valor_exacto, origen,
+  punto_operacion_oof}` desde las OOF calibradas del principal (D45 sin margen); `null` con `motivo_sin_umbral` en la
+  mayoritaria y en los modelos con fuga (solo se comparan por ROC-AUC). El apilamiento conserva la salida de su
+  metamodelo sin calibración adicional (D52) y no lleva explicador (A2). Paquetes en
+  `data/procesado/modelos/<id>_<poblacion>_<papel>_semana_<k>.joblib`, no versionados, con su SHA-256 en
+  `modelos_sha256`.
 - `mejor_automl` (D44): candidato distinto de la RL con mayor `roc_auc_oof`, apilamiento incluido. `parsimonia.mejor`:
   candidato de mayor `roc_auc_oof`, RL incluida. `perdida` = ROC-AUC *out-of-fold* del mejor − la del candidato;
   `cumple` = límite superior de `ic95_bootstrap` < `margen` (D49-rev). `delong_p` solo se informa.
@@ -171,8 +185,8 @@ Esquema de exp-2026-10-05-02: `dataset` (con `distribucion_clases` y `distribuci
   decisión; diferencia = máxima entre subgrupos si hay más de dos, con todos los subgrupos y en `sin_solo_descriptiva`
   sin los marcados `solo_descriptiva`; `metodo_ic_diferencia` declara el *bootstrap* de percentiles sobre un máximo menos
   un mínimo. `retiros_prueba` es un recuento descriptivo de 2014J; `solo_descriptiva` = `retiros_prueba < 30`.
-- `metricas_test` es `null` mientras `evaluado_en_prueba` sea `false`. En la Entrega 3 llevará por momento las mismas
-  métricas, el punto de operación en prueba y `plan_evaluacion` (ruta y commit del archivo que declaraba la configuración).
+- `metricas_test` es `null` en todo experimento de modelado: las métricas en 2014J van en un experimento
+  `evaluacion_prueba` que cita los de modelado por su id.
 
 ## `tipo: "comparacion"`
 
@@ -229,6 +243,67 @@ diferencias de redondeo de ~1e-16 que la isotónica y el apilamiento propagan a 
 `{ruta, base, nuevo}` y `diferencia` = mensaje de `assert_frame_equal` o `null`; `identico` (ambas comparaciones iguales,
 las predicciones dentro de la tolerancia); `oof_sha256` = `{base, nuevo}` por semana; `dataset` (el del ensayo nuevo), `hardware` y
 `pruebas` (JUnit del commit nuevo).
+
+## `tipo: "preregistro"` (`experimentos/<id>_preregistro.json`)
+
+`ml/preregistro_prueba.py`. Antes de escribir hace las mismas comprobaciones sin 2014J que la evaluación (procedencia
+de los experimentos, SHA-256 de los paquetes, umbral de cada paquete recalculado desde sus OOF, explicación global de
+validación). Congela, antes de leer 2014J, todo lo que usará la evaluación única: `commit_codigo` (último commit que
+cambia algo fuera de `evidencias/`) y `codigo_congelado` (`{rutas, regla}`: `ml/` y `requirements.txt` no pueden
+cambiar entre `commit_codigo` y la evaluación), `configuracion` y `script` (`{archivo, sha256}` de
+`ml/configs/evaluacion_prueba.json` y de `ml/evaluacion_prueba.py`), `experimentos` (por papel, siempre por id),
+`parametros` (objetivo general, D45, equidad, contraste y *bootstrap*), `pendientes` (parámetros aún sin fijar; mientras
+haya alguno, la evaluación no se ejecuta), `criterios_d45` e `intervalos_equidad` (definición de cada opción), `semillas`,
+`n_bootstrap`, `modelos_evaluados` (modelo de cada papel por semana), `modelos_sha256`, `datos_sha256` (`{cortes,
+predicciones_oof}`), `metricas` y `reglas_presentacion` (texto), `entorno` (versiones que la evaluación exige iguales),
+`lectura_2014j: false` y `evaluado_en_prueba: false`; `tiempo_ejecucion_s` es `null` con su motivo. El archivo lleva el
+sufijo `_preregistro` y `siguiente_id` no reutiliza su id. No se sobrescribe: un cambio exige otro preregistro con
+`sustituye_a: "<id>"` (que debe existir), y uno sustituido ya no autoriza la evaluación.
+
+## `tipo: "evaluacion_prueba"` (Entrega 3, `ml/evaluacion_prueba.py`)
+
+Evaluación única en 2014J. Solo se ejecuta con `--preregistro` y `--autorizado <SHA-256 del preregistro>`, desde un árbol
+limpio, con el preregistro confirmado en un commit, sin `pendientes` y no sustituido. Antes de leer 2014J comprueba, en
+todas las semanas, que la configuración, el script, el código de `codigo_congelado`, las versiones, la procedencia de
+los experimentos, el SHA-256 de cada paquete, de los cortes y de las OOF, el mejor AutoML de cada momento y el umbral de
+cada paquete son los preregistrados. Campos: `modo` (`prueba`; `sustituta` solo en ensayos fuera de `evidencias/`, con
+el pliegue 5 de entrenamiento), `conjunto_evaluado`, `plan_evaluacion` = `{preregistro, archivo, sha256, commit}`,
+`ejecucion.intentos` (lista de `{intento, fecha, commit, preregistro_sha256, motivo_repeticion}` de todos los intentos,
+con cualquier preregistro; sin `--repeticion` el script se niega si hubo alguno o si `evidencias/` ya tiene un
+`evaluacion_prueba`; repetir solo con aviso al estudiante y su motivo), `experimentos`, `parametros`, `criterio_d45` y `bootstrap` (texto), `dataset` (con
+`cortes_sha256`), `evaluado_en_prueba: true`, `momentos`, `objetivo_general`, `shap_sha256`, `hardware` y `pruebas`
+(JUnit).
+
+Por momento `{semana, n, retiros, mejor_automl, modelos, contraste_central, referencias, desglose, equidad, shap, fuga,
+paquetes_sha256, tiempo_s}`:
+
+- `modelos`: por papel (`rl_desplegada`, `rl_desplegada_con_sensibles`, `mejor_automl`, `rl_defecto`, `mayoritaria`),
+  `{modelo, umbral, n, retiros, prevalencia, roc_auc, pr_auc, brier, curva_calibracion, punto_operacion}`. `umbral` =
+  `{criterio, valor, valor_exacto, sin_margen, punto_operacion_oof}`, fijado sin etiquetas de 2014J según
+  `parametros.d45.criterio`; `punto_operacion` añade `f1` y es `null` en la mayoritaria (sin umbral).
+- `contraste_central`: `{modelo_a, modelo_b, roc_auc_a, roc_auc_b, diferencia, diferencia_exacta, ic_bootstrap,
+  delong_p, delong_p_holm, lectura}` (Δₖ = mejor AutoML − RL optimizada; nivel del IC en `parametros.contraste.nivel_ic`;
+  Holm sobre los 4 momentos; `lectura` de D49 con signo).
+- `referencias`: `{modelo, referencia, diferencia_roc_auc, diferencia_roc_auc_ic, diferencia_pr_auc,
+  diferencia_pr_auc_ic, supera}`; `supera` = ambas diferencias puntuales > 0 (D5); el IC solo informa.
+- `desglose` (D23): por papel, `CCC` y `resto` con las métricas de `modelos` (sin curva); un grupo sin filas es
+  `{n: 0, metricas: null, motivo_null}`.
+- `equidad` (D50): `sin_sensibles` y `con_sensibles` (P-13), cada uno `{intervalo, intervalo_definicion, nivel,
+  minimo_retiros_prueba, atributos}`, con el esquema de `equidad_oof` por atributo (IC con sufijo `_ic`);
+  `solo_descriptiva` = retiros en 2014J < `minimo_retiros_prueba`. Los recuentos se comprueban con los del experimento
+  de cortes.
+- `shap`: por papel explicado, `{n_filas, sin_explicacion (debe ser 0), aditividad_error_max, con_extremos,
+  limite_extremo, importancia_global, sin_contribucion, comparacion_validacion: {variables, spearman, top10: {solape,
+  entran, salen}}, coste_s, archivo}`; un modelo sin explicador lleva `{explicador: null, motivo}` (A2). Los SHAP locales
+  van en `data/procesado/prueba/<id>_shap_<papel>_semana_<k>.parquet` (claves y columnas `shap__<variable>`), no
+  versionados, con su SHA-256 en `shap_sha256`.
+- `fuga` (D20): `{poblaciones, modelos}` con el esquema de `sin_exclusion_retirados`, en 2014J, sin `calibracion` ni
+  `tiempo_s` por modelo (están en el experimento de modelos finales) y con IC del 95 % (D39-concreción); las poblaciones
+  se comprueban con las del experimento de cortes.
+
+`objetivo_general` (D4, D22, solo el hecho): `{modelo, roc_auc_minimo, sensibilidad_minima,
+supera_referencias_en_todos_los_momentos, por_semana: [{semana, roc_auc, sensibilidad, cumple_roc_auc,
+cumple_sensibilidad}]}`. Figuras: `<id>_roc_pr.png`, `<id>_calibracion.png` y `<id>_delta.png`.
 
 ## Informes de pruebas de la API (`pruebas/api-<fecha>-NN_*`)
 
@@ -293,5 +368,6 @@ requisito y descripción; falla si la tabla del script no coincide con las rutas
 - Los valores `0` de los ejemplos son marcadores: se rellenan con resultados reales, nunca a mano.
 - No borrar experimentos antiguos citados en la memoria; añadir nuevos con otro `id`.
 - De 2014J, hasta la evaluación final de la Entrega 3, solo se exportan recuentos descriptivos: nunca predicciones ni métricas.
-- Ningún experimento con `evaluado_en_prueba: true` sin `plan_evaluacion` cuyo commit sea anterior al del experimento.
+- Ningún experimento con `evaluado_en_prueba: true` sin `plan_evaluacion` cuyo preregistro, sin `pendientes`, esté
+  confirmado en el commit del experimento o en uno anterior (`plan_evaluacion.commit`).
 - Sin datos personales del autor en ningún archivo exportado.

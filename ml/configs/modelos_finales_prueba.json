@@ -1,0 +1,9 @@
+{
+  "nombre": "modelos_finales_prueba",
+  "variante": "modelos_finales_prueba",
+  "descripcion": "Modelos finales que faltan para la evaluación única en 2014J (Entrega 3), sin nueva búsqueda (D38) y sin leer 2014J: mejor candidato AutoML de cada momento (D44), referencias RL por defecto y clase mayoritaria (D5, D22, D53) y, en la población que no excluye a los ya retirados, el mejor AutoML y la RL desplegada (D20, D39-concreción). Mismo procedimiento que D41-concreción: hiperparámetros y método de calibración del principal, reentrenamiento con las 15 presentaciones de entrenamiento y CalibratedClassifierCV sobre los 5 pliegues agrupados con ensemble=False (D54); el apilamiento, salida del metamodelo sin calibración adicional (D52). La RL optimizada es la RL desplegada de exp-2026-10-29-03 y no se reentrena.",
+  "hiperparametros_de": "exp-2026-10-27-01",
+  "modelo_final_de": "exp-2026-10-29-03",
+  "fuga_de": "exp-2026-10-29-01",
+  "n_jobs": 8
+}
