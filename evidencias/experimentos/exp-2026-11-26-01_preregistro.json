@@ -1,0 +1,216 @@
+{
+  "id": "exp-2026-11-26-01",
+  "tipo": "preregistro",
+  "fecha": "2026-11-26T17:23:05",
+  "commit": "bbad809",
+  "commit_codigo": "bbad809",
+  "descripcion": "Preregistro de la evaluación única en la cohorte de prueba (2014J): configuraciones, umbrales, métricas, intervalos, semillas y reglas de presentación fijados antes de leer 2014J. Quedan parámetros pendientes: la evaluación no está autorizada.",
+  "sustituye_a": null,
+  "configuracion": {
+    "archivo": "ml/configs/evaluacion_prueba.json",
+    "sha256": "b9b9c54f7a20f34afa6aab6adaeedb545beb4bce52dee0b184e611025770a8bd"
+  },
+  "script": {
+    "archivo": "ml/evaluacion_prueba.py",
+    "sha256": "23a81e9c7268d0a266ea261949353691f3d89cda6ec8f28c4465cc42d6a6b095"
+  },
+  "codigo_congelado": {
+    "rutas": [
+      "ml",
+      "requirements.txt"
+    ],
+    "regla": "la evaluación exige git diff vacío en estas rutas entre commit_codigo y HEAD"
+  },
+  "experimentos": {
+    "principal": "exp-2026-10-27-01",
+    "con_sensibles": "exp-2026-10-28-01",
+    "modelo_final": "exp-2026-10-29-03",
+    "modelos_finales": "exp-2026-11-25-01",
+    "fuga": "exp-2026-10-29-01",
+    "shap_validacion": "exp-2026-10-29-02"
+  },
+  "parametros": {
+    "objetivo_general": {
+      "semanas": [
+        8,
+        12
+      ],
+      "roc_auc_minimo": null,
+      "sensibilidad_minima": null
+    },
+    "d45": {
+      "criterio": "sin_margen",
+      "sensibilidad_minima_oof": 0.7,
+      "margen_oof": null
+    },
+    "equidad": {
+      "intervalo": "percentiles_max_min",
+      "nivel": 0.95,
+      "minimo_retiros_prueba": 30
+    },
+    "contraste": {
+      "margen": 0.02,
+      "alfa": 0.05,
+      "nivel_ic": 0.95
+    },
+    "bootstrap": {
+      "n": 2000,
+      "semilla": 42,
+      "unidad": "estudiante"
+    }
+  },
+  "pendientes": [
+    "objetivo_general.roc_auc_minimo",
+    "objetivo_general.sensibilidad_minima"
+  ],
+  "criterios_d45": {
+    "sin_margen": "umbral del paquete: máxima precisión con sensibilidad out-of-fold ≥ sensibilidad_minima_oof (D45)",
+    "margen_oof": "máxima precisión con sensibilidad out-of-fold ≥ sensibilidad_minima_oof + margen_oof"
+  },
+  "intervalos_equidad": {
+    "percentiles_max_min": "bootstrap de percentiles sobre la diferencia máxima − mínima entre subgrupos, recalculando en cada réplica qué subgrupos son los extremos (sesgado hacia arriba; el de la validación)",
+    "par_extremo_fijo": "bootstrap de percentiles sobre la diferencia entre los dos subgrupos extremos de la estimación puntual, fijos en todas las réplicas"
+  },
+  "semillas": {
+    "bootstrap": 42,
+    "modelos": 42
+  },
+  "n_bootstrap": 2000,
+  "modelos_evaluados": {
+    "0": {
+      "rl_desplegada": "rl",
+      "rl_desplegada_con_sensibles": "rl",
+      "mejor_automl": "apilamiento",
+      "rl_defecto": "rl_defecto",
+      "mayoritaria": "mayoritaria",
+      "fuga_mejor_automl": "apilamiento",
+      "fuga_rl_desplegada": "rl"
+    },
+    "4": {
+      "rl_desplegada": "rl",
+      "rl_desplegada_con_sensibles": "rl",
+      "mejor_automl": "catboost",
+      "rl_defecto": "rl_defecto",
+      "mayoritaria": "mayoritaria",
+      "fuga_mejor_automl": "catboost",
+      "fuga_rl_desplegada": "rl"
+    },
+    "8": {
+      "rl_desplegada": "rl",
+      "rl_desplegada_con_sensibles": "rl",
+      "mejor_automl": "apilamiento",
+      "rl_defecto": "rl_defecto",
+      "mayoritaria": "mayoritaria",
+      "fuga_mejor_automl": "apilamiento",
+      "fuga_rl_desplegada": "rl"
+    },
+    "12": {
+      "rl_desplegada": "rl",
+      "rl_desplegada_con_sensibles": "rl",
+      "mejor_automl": "apilamiento",
+      "rl_defecto": "rl_defecto",
+      "mayoritaria": "mayoritaria",
+      "fuga_mejor_automl": "apilamiento",
+      "fuga_rl_desplegada": "rl"
+    }
+  },
+  "modelos_sha256": {
+    "exp-2026-10-29-03_semana_0.joblib": "abd5bf8d892cf8f921ce8ff1821055e4a00e179364cfd7395cdf5e3818769a80",
+    "exp-2026-10-29-03_con_sensibles_semana_0.joblib": "33f6ac5da135ee4fe9ca75df09f49a8594223407da9717a617a1d863a6dde516",
+    "exp-2026-11-25-01_principal_mejor_automl_semana_0.joblib": "d911e41b1e2cdcce534f77c1f797445f7054a69364c0fd7f2369e1f67e03c26b",
+    "exp-2026-11-25-01_principal_rl_defecto_semana_0.joblib": "70e5729c6ab483a8b519df7bb1813ca3726962cdb3509eaf482745307f0db224",
+    "exp-2026-11-25-01_principal_mayoritaria_semana_0.joblib": "0835ce8091ab8628e937f322dbc7fece6f00631ee9a9c8e25401d899c0b46ff0",
+    "exp-2026-11-25-01_con_fuga_mejor_automl_semana_0.joblib": "84539169da7d09be3912b344c69837dc57f7909bf4068cc49ed7eee18307041c",
+    "exp-2026-11-25-01_con_fuga_rl_desplegada_semana_0.joblib": "522d0780f15d5217bd2b8711762e5c54c27fd0ae9354fb071051d5724bb05c14",
+    "exp-2026-10-29-03_semana_4.joblib": "c0fd920e9c6f333daf29eac156bc443c89851c7dadbe6392bf0a8d997375c388",
+    "exp-2026-10-29-03_con_sensibles_semana_4.joblib": "41b426d121b8cdc24b468612a5c77f9a1715f85245266056e56dbeb1de8d5b11",
+    "exp-2026-11-25-01_principal_mejor_automl_semana_4.joblib": "8e33e84e8614c3e44527898a1c533edb4e71b88917bcd7bd3f457cb313d92536",
+    "exp-2026-11-25-01_principal_rl_defecto_semana_4.joblib": "86b6c01619183e5326396f323a59a672f8eccf78f9632c955bcc8892cb86f5b9",
+    "exp-2026-11-25-01_principal_mayoritaria_semana_4.joblib": "2cb31f8cf53734a977f9235890c6b90e068f2fc8c7b0c9ec5be062858dab1abc",
+    "exp-2026-11-25-01_con_fuga_mejor_automl_semana_4.joblib": "9d74e66fb1a683a3de2f18d9d94c0e61b4e04f0a4847ffcd9986452e68aeda2d",
+    "exp-2026-11-25-01_con_fuga_rl_desplegada_semana_4.joblib": "61b5c4eced77ec1aac120959b1409cbd2cceb712a14c482bc05f2cf790c6d96f",
+    "exp-2026-10-29-03_semana_8.joblib": "78655fd4ec4829d47fce120fe6172b26503ba69e25366fa447301cb8d244a3f6",
+    "exp-2026-10-29-03_con_sensibles_semana_8.joblib": "dc6e5cea184998da5bb82b909b17cc9a849e176821fe7593c5484910ee718187",
+    "exp-2026-11-25-01_principal_mejor_automl_semana_8.joblib": "35424dfa7242176d799dae446749120f8e0c56af98e684cb0ddd804b302e9371",
+    "exp-2026-11-25-01_principal_rl_defecto_semana_8.joblib": "a8086029ee02aa176cf746faa104dfec9b056a35f84a060a49a4cb4c7f99ca97",
+    "exp-2026-11-25-01_principal_mayoritaria_semana_8.joblib": "e990a651118cc3c25662edb3754fb258a1267c99062c4b4011f432cb323b61c6",
+    "exp-2026-11-25-01_con_fuga_mejor_automl_semana_8.joblib": "863188c95c5f1ff83b34c751c9eece60e91da17f864e9d4495ba16ba8f31b6e9",
+    "exp-2026-11-25-01_con_fuga_rl_desplegada_semana_8.joblib": "f523d1d67a64e138025c3903dd18ebb537730fe40fdde431d878080221a10a23",
+    "exp-2026-10-29-03_semana_12.joblib": "ee5b8d00509ec2028be94779494f80999726793aa6542cb6dd6c3abfef1bd367",
+    "exp-2026-10-29-03_con_sensibles_semana_12.joblib": "226e3d1dbbe6db42c5185e5fe5cd59b805ee1b34415cbcffa5ae5fa47aabf11a",
+    "exp-2026-11-25-01_principal_mejor_automl_semana_12.joblib": "332f11bee60345f8decb284cef8418b74fc3967837d496c39f86f6ab96ab515d",
+    "exp-2026-11-25-01_principal_rl_defecto_semana_12.joblib": "9ef61c773ce4c0f2f52cc8bece8ca8e039fd9dd0f6b66b153d6292dd1a6cd19e",
+    "exp-2026-11-25-01_principal_mayoritaria_semana_12.joblib": "52ad43972f98d4c8c34de05c216485a30326b61c1ba52eed4822454219cfc6cf",
+    "exp-2026-11-25-01_con_fuga_mejor_automl_semana_12.joblib": "67d33b8572120c7fd47758fbb200f611b1ac41fd2a27607adf7a833f993f6b87",
+    "exp-2026-11-25-01_con_fuga_rl_desplegada_semana_12.joblib": "e503e48f682472bb4b95db3ff8fcb9628886b975637cfb596112f8979f3712e1"
+  },
+  "datos_sha256": {
+    "cortes": {
+      "semana_0.parquet": "52b64439f6601b04f27ddf878a4453c3e38af446c0d2c51b0eed73cb01b61a1c",
+      "semana_0_sin_exclusion_retirados.parquet": "798274d4b635d2b1f62e8450c765a8e8f63edae78aa60e58d7201996e2b249fa",
+      "semana_4.parquet": "1678b4c811fc1e676d757cae2eb782c38214c8b1aca27ae5912e0744217ee1ee",
+      "semana_4_sin_exclusion_retirados.parquet": "c50ad926b1ee0f925ae02c2365daf09beea1bd424cd1a030a6758e71f05d77bc",
+      "semana_8.parquet": "1fba8c215aa58b96b49096c36c69c52fce38ca755995cceccdc287c545e4f76e",
+      "semana_8_sin_exclusion_retirados.parquet": "90c9ecb741e1bbcec6160ab28d2ceca401056fdf663c559c68276b6e54f5ce55",
+      "semana_12.parquet": "aea7eba703e29f0412746b681fa91226e88942059e0d75e890028640029ad8cf",
+      "semana_12_sin_exclusion_retirados.parquet": "62e25614364486baf1f643e5c5df3ad6bba959eb28eee5ee40f52fd5f3f54c68"
+    },
+    "predicciones_oof": {
+      "exp-2026-10-27-01": {
+        "exp-2026-10-27-01_semana_0.parquet": "d9badd1addc6024a8c33173e18db76d9167b5dd1642fec161b43d7545702c283",
+        "exp-2026-10-27-01_semana_4.parquet": "ce7d97bbd471dfb2bde696252d2726726db99a1d85b00e10ce064887b46d8d7e",
+        "exp-2026-10-27-01_semana_8.parquet": "daf89bfdef3502e8b2144db914e2dc23fba7dc627de603a87f69a9f7d98843e8",
+        "exp-2026-10-27-01_semana_12.parquet": "6d9746411ec0bd9f1c9aa9baee6f8e819e4275df8e29a31c49928d35e944e005"
+      },
+      "exp-2026-10-28-01": {
+        "exp-2026-10-28-01_semana_0.parquet": "7f742dd00427f65fd7e74a8c0028a6e6118c0931ac71f4cfdebe7d68f47fa4cf",
+        "exp-2026-10-28-01_semana_4.parquet": "f6292490290b2e6adf5fdc9f8194cd2fb782d014e734fcb1d09464340eb3b528",
+        "exp-2026-10-28-01_semana_8.parquet": "9ed91224a1c9c3c961a28097b3f73bb301e175c9044c721d8812c0020deb5c57",
+        "exp-2026-10-28-01_semana_12.parquet": "04f2af1321cccaebce1e32def51f068cd765b422419d8a2f852e8e00419fb668"
+      }
+    }
+  },
+  "metricas": [
+    "Por momento y modelo (RL desplegada = RL optimizada, RL desplegada con sensibles P-13, mejor AutoML D44, RL por defecto, clase mayoritaria): n, retiros, prevalencia, ROC-AUC, PR-AUC, Brier y curva de calibración (10 intervalos de cuantiles); en el umbral de decisión (la mayoritaria no tiene): sensibilidad, precisión, F1, tasa de alerta, tasa de falsos positivos y matriz de confusión (D18, D19, D21)",
+    "Δₖ = ROC-AUC del mejor AutoML − ROC-AUC de la RL optimizada, IC bootstrap por estudiante (nivel contraste.nivel_ic), p de DeLong pareado y p corregido por Holm sobre los 4 momentos (D33, D49)",
+    "Frente a las referencias (RL por defecto y mayoritaria), de la RL desplegada y del mejor AutoML: diferencias de ROC-AUC y PR-AUC con IC bootstrap informativo (D5, D22)",
+    "Objetivo general (D4): ROC-AUC y sensibilidad de la RL desplegada frente a los umbrales, en las semanas de objetivo_general.semanas por separado, sobre 2014J global",
+    "Desglose CCC frente al resto de módulos de la RL desplegada y del mejor AutoML (D23)",
+    "Equidad D50 de la RL desplegada sin y con sensibles: por subgrupo de gender, disability, age_band e imd_band (con faltante), n, retiros, sensibilidad y tasa de falsos positivos con IC; diferencia entre subgrupos con el intervalo equidad.intervalo, con todos los subgrupos y sin los «solo descriptiva»",
+    "SHAP: local de todas las filas de prueba de la RL desplegada (lineal exacto) y, si es de árboles, del mejor AutoML (TreeSHAP, A2), en log-odds sin calibrar (D32), con el recuento de filas sin explicación (debe ser 0); explicación global (media de |φ|) y su comparación descriptiva con la de validación de exp-2026-10-29-02 (Spearman y top-10)",
+    "Inflación por fuga en 2014J del mejor AutoML y de la RL desplegada (D20, D39-concreción): ROC-AUC del modelo con fuga en su población − la del principal en la suya, con su descomposición e IC bootstrap por estudiante; n, retiros y prevalencia de ambas poblaciones",
+    "Figuras a 300 ppp: curvas ROC y PR por momento, calibración y Δₖ con su IC"
+  ],
+  "reglas_presentacion": [
+    "La evaluación se ejecuta una sola vez, desde un árbol limpio y con este preregistro confirmado en un commit; una repetición solo con aviso al estudiante y documentada en ejecucion.intentos del experimento",
+    "Lectura de Δₖ con signo (AutoML − RL optimizada), en cuatro casos de D49 con p de Holm y margen contraste.margen: ventaja_relevante, detectable_sin_relevancia, desventaja_relevante (desventaja significativa ≥ margen, nunca una ventaja), equivalencia_practica (no significativa e IC dentro de ±margen) y no_concluyente",
+    "D5: un modelo supera a una referencia si su ROC-AUC y su PR-AUC puntuales en 2014J son mayores; el IC solo informa. D22: superar a las referencias se verifica en los 4 momentos",
+    "Objetivo general: solo el hecho (cumple o no cada umbral en cada semana), sin interpretación",
+    "Equidad: un subgrupo con menos de equidad.minimo_retiros_prueba retiros en 2014J se marca «solo descriptiva» y sale de la diferencia «sin_solo_descriptiva»; ambas variantes se informan sin usarlas para elegir (P-13)",
+    "Umbral de decisión de cada modelo según d45.criterio, fijado sin mirar etiquetas de 2014J",
+    "Inflación por fuga: estimación previsiblemente sesgada a la baja (D38-concreción-D20), no una cota garantizada",
+    "Todas las cifras salen del script; lo que no se pueda calcular queda en null con su motivo"
+  ],
+  "lectura_2014j": false,
+  "evaluado_en_prueba": false,
+  "entorno": {
+    "python": "3.13.3",
+    "pandas": "3.1.0",
+    "numpy": "2.5.4",
+    "pyarrow": "26.0.0",
+    "scikit-learn": "1.9.1",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.10",
+    "shap": "0.54.1",
+    "joblib": "1.6.0",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "pytest": "9.1.1"
+  },
+  "tiempo_ejecucion_s": null,
+  "figuras": [],
+  "motivos_null": {
+    "tiempo_ejecucion_s": "sin ejecución de modelos"
+  }
+}
