@@ -5,14 +5,14 @@
     "principal": "exp-2026-10-27-01",
     "con_sensibles": "exp-2026-10-28-01",
     "modelo_final": "exp-2026-10-29-03",
-    "modelos_finales": null,
+    "modelos_finales": "exp-2026-11-25-01",
     "fuga": "exp-2026-10-29-01",
     "shap_validacion": "exp-2026-10-29-02"
   },
   "parametros": {
     "objetivo_general": {"semanas": [8, 12], "roc_auc_minimo": null, "sensibilidad_minima": null},
-    "d45": {"criterio": null, "sensibilidad_minima_oof": 0.70, "margen_oof": null},
-    "equidad": {"intervalo": null, "nivel": 0.95, "minimo_retiros_prueba": 30},
+    "d45": {"criterio": "sin_margen", "sensibilidad_minima_oof": 0.70, "margen_oof": null},
+    "equidad": {"intervalo": "percentiles_max_min", "nivel": 0.95, "minimo_retiros_prueba": 30},
     "contraste": {"margen": 0.02, "alfa": 0.05, "nivel_ic": 0.95},
     "bootstrap": {"n": 2000, "semilla": 42, "unidad": "estudiante"}
   }

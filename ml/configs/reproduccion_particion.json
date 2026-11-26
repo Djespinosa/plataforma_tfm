@@ -1,0 +1,14 @@
+{
+  "nombre": "reproduccion_particion",
+  "variante": "reproduccion_particion",
+  "descripcion": "Comprobación de reproducción del estado del arte (zhang2026), sin leer 2014J: con las 15 presentaciones de entrenamiento, partición aleatoria estratificada 80/20 por matrícula con semilla fija, en las semanas 4 y 12, en la población principal (excluye a los ya retirados, como el diseño prospectivo de zhang2026) y en la de exp-2026-10-29-01 (no los excluye, como su diseño retrospectivo); el mejor AutoML y la RL optimizada con los hiperparámetros de exp-2026-10-27-01, sin nueva búsqueda (D38). ROC-AUC en el 20 % reservado con IC bootstrap, frente a la ROC-AUC out-of-fold de la partición agrupada por presentación.",
+  "hiperparametros_de": "exp-2026-10-27-01",
+  "fuga_de": "exp-2026-10-29-01",
+  "semanas": [4, 12],
+  "fraccion_reservada": 0.2,
+  "semilla_particion": 42,
+  "semilla_bootstrap": 42,
+  "n_bootstrap": 2000,
+  "nivel_ic": 0.95,
+  "n_jobs": 8
+}
