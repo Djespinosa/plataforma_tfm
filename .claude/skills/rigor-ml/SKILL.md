@@ -137,13 +137,21 @@ Cada punto se puede comprobar en el código o en el JSON exportado. Una casilla 
       calibrada sobre los 5 pliegues agrupados con `ensemble=False` (D54). Umbral recalculado desde las OOF calibradas del
       principal, que debe coincidir con su JSON: 0,213612 / 0,150952 / 0,132519 / 0,117117 (semanas 0/4/8/12). Un
       `.joblib` por momento (modelo calibrado, umbral, columnas, fondo del explicador) en `data/procesado/modelos/`, no
-      versionado, con su SHA-256 en el JSON. 2014J no se lee; `metricas_test` = null. D45 pendiente antes de evaluar.
+      versionado, con su SHA-256 en el JSON. 2014J no se lee; `metricas_test` = null. D45 en prueba: `sin_margen`
+      (decisiones previas al preregistro, 2026-11-26); umbrales enumerados en `umbrales_decision` del preregistro
+      exp-2026-11-27-01, que la puerta exige idénticos.
 - [ ] **P-13** Modelo final de la variante con sensibles: se prepara igual que D41-concreción (hiperparámetros de
       exp-2026-10-27-01, calibración elegida en exp-2026-10-28-01, umbral desde sus OOF) para informar en prueba ambas
       variantes como dato informativo, sin usarlas para elegir. No se despliega.
 - [ ] **D21** En prueba, la sensibilidad se informa literalmente junto con umbral, precisión y **tasa de alerta** (D19).
-- [ ] **D4/D22** Umbrales congelados: ROC-AUC ≥ 0,75 y sensibilidad ≥ 0,70 en las semanas 8 y 12, cada una por separado,
-      sobre 2014J global. Superar a las referencias en **todos** los momentos.
+- [ ] **D4-rev/D22** (2026-11-27, sustituye a D4-congelado 0,75): ROC-AUC ≥ **0,70** y sensibilidad ≥ **0,70** en las
+      semanas 8 y 12, cada una por separado, sobre 2014J global y **solo para el modelo desplegado** (la RL). Procedencia
+      del 0,70: zhang2026, p. 10 (diseño prospectivo que excluye a los ya retirados, partición aleatoria; el menor valor a
+      partir del día 60, 0,731) − la mayor penalización por pasar de partición aleatoria a agrupada por presentación en la
+      población principal (0,0265, RL en la semana 4, exp-2026-11-26-02, `c8934f6`) = 0,7045, redondeado a 0,70; el
+      preregistro la recalcula (`objetivo_general_procedencia`) y falla si no coincide. La sensibilidad es el punto de
+      operación de D6/D45, sin valor publicado comparable. Fijado antes de leer 2014J, conociendo la ROC-AUC OOF
+      (0,694-0,708) y la comprobación de reproducción; se declara. Superar a las referencias en **todos** los momentos.
 - [ ] Reporte: ROC-AUC, PR-AUC, precisión, sensibilidad, F1, matriz de confusión, Brier, curva de calibración,
       media ± desviación entre pliegues y tiempo de ejecución.
 - [ ] **D23** Desglose: CCC frente al resto; métricas por módulo solo informativas.
@@ -159,8 +167,12 @@ Cada punto se puede comprobar en el código o en el JSON exportado. Una casilla 
       **DeLong** (pareada) y *p* **corregido por Holm** sobre los 4 momentos. Diferencia mínima relevante: **0,02**. Lectura
       que se exporta: significativa y ≥ 0,02 → ventaja relevante; significativa y < 0,02 → detectable sin relevancia práctica;
       no significativa → no concluyente, salvo IC dentro de ±0,02 → equivalencia práctica. Implementación propia de DeLong
-      con prueba unitaria contra un caso conocido. La lectura usa el **signo** de *Δ*ₖ (AutoML − RL): una desventaja
-      significativa ≥ 0,02 es `desventaja_relevante`, nunca una ventaja.
+      con prueba unitaria contra un caso conocido. **Lectura con signo** (*Δ*ₖ = AutoML − RL) y el **mismo margen 0,02 para
+      ambos signos**, significación = *p* de Holm < 0,05: `ventaja_relevante` (*Δ*ₖ ≥ +0,02), `desventaja_relevante`
+      (*Δ*ₖ ≤ −0,02; nunca una ventaja), `detectable_sin_relevancia_a_favor_automl` o `_a_favor_rl` (|*Δ*ₖ| < 0,02, según
+      el signo; en prueba, `ml/evaluacion_prueba.py`), `equivalencia_practica` (no significativa e IC dentro de ±0,02) y
+      `no_concluyente` (no significativa e IC no contenido en ±0,02); siempre con *Δ*ₖ, su IC y los *p*. En prueba, el IC
+      remuestrea estudiantes (con todas sus matrículas), no matrículas.
 - [ ] **D46-rev** Ablación (solo en validación cruzada) sobre el **mejor modelo del motor** (D44; principal) y la **RL
       desplegada** (complementario), reutilizando sus hiperparámetros (D38). La pérdida (completo − sin el grupo, mismas
       filas) es una **estimación sesgada al alza** de la contribución, no una cota superior garantizada. Los IC
