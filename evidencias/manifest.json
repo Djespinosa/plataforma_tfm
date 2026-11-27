@@ -1,6 +1,6 @@
 {
-  "generado": "2026-11-27T08:30:28",
-  "commit": "8ee1f92",
+  "generado": "2026-11-27T09:34:43",
+  "commit": "21c1ab4",
   "experimentos": [
     "experimentos/exp-2026-10-05-01.json",
     "experimentos/exp-2026-10-05-02.json",
@@ -22,7 +22,8 @@
     "experimentos/exp-2026-11-25-01.json",
     "experimentos/exp-2026-11-26-01_preregistro.json",
     "experimentos/exp-2026-11-26-02.json",
-    "experimentos/exp-2026-11-27-01_preregistro.json"
+    "experimentos/exp-2026-11-27-01_preregistro.json",
+    "experimentos/exp-2026-11-27-02.json"
   ],
   "figuras": [
     {
@@ -179,6 +180,21 @@
       "archivo": "figuras/exp-2026-10-28-01_coste_excluir_sensibles_v3.png",
       "descripcion": "Diferencia de ROC-AUC out-of-fold con − sin variables sensibles por modelo y momento, y entre el mejor candidato de cada variante (D8, D38) (redibujada con el commit 21729cf desde el JSON del experimento, sin reentrenar)",
       "experimento": "exp-2026-10-28-01"
+    },
+    {
+      "archivo": "figuras/exp-2026-11-27-02_roc_pr.png",
+      "descripcion": "Curvas ROC y precisión-sensibilidad por momento en 2014J",
+      "experimento": "exp-2026-11-27-02"
+    },
+    {
+      "archivo": "figuras/exp-2026-11-27-02_calibracion.png",
+      "descripcion": "Curvas de calibración por momento en 2014J",
+      "experimento": "exp-2026-11-27-02"
+    },
+    {
+      "archivo": "figuras/exp-2026-11-27-02_delta.png",
+      "descripcion": "Diferencia de ROC-AUC entre el mejor AutoML y la RL optimizada con su IC bootstrap por estudiante, en 2014J",
+      "experimento": "exp-2026-11-27-02"
     }
   ],
   "capturas": [
@@ -478,6 +494,11 @@
       "archivo": "pruebas/exp-2026-11-26-02_pruebas.xml",
       "descripcion": "JUnit de todas las pruebas de ml/tests en el commit del experimento",
       "experimento": "exp-2026-11-26-02"
+    },
+    {
+      "archivo": "pruebas/exp-2026-11-27-02_pruebas.xml",
+      "descripcion": "JUnit de todas las pruebas de ml/tests en el commit del experimento",
+      "experimento": "exp-2026-11-27-02"
     }
   ],
   "usabilidad": []
