@@ -203,7 +203,12 @@ Cada punto se puede comprobar en el código o en el JSON exportado. Una casilla 
 ## 6. Explicabilidad y equidad
 
 - [ ] **D32** SHAP sobre la salida **sin calibrar** (log-odds). La interfaz muestra la probabilidad calibrada.
-- [ ] **D33** TreeSHAP para árboles; permutación con muestra de fondo para MLP y apilamiento (se informa el coste).
+- [ ] **D33/A2** (A2, 2026-11-04, precisa D33): se explican el modelo desplegado de cada momento y, si es lineal o de
+      árboles, el mejor candidato AutoML (SHAP lineal o TreeSHAP). El explicador de permutación con muestra de fondo solo
+      se aplicaría si se desplegara un MLP o un apilamiento, informando su coste. Como se despliega la RL en los 4
+      momentos, se explica con SHAP lineal; el mejor AutoML, con TreeSHAP solo en la semana 4 (CatBoost), y el apilamiento
+      de las semanas 0, 8 y 12 queda sin explicador (exp-2026-11-25-01, `explicador_de` en
+      `ml/modelos_finales_prueba.py`).
 - [ ] **D33-concreción** La RL desplegada se explica con **SHAP lineal exacto** en log-odds sin calibrar,
       φ_j = coef_j · (x_j − media de las filas de ajuste transformadas) (≡ `shap.LinearExplainer` con fondo independiente =
       filas de ajuste; en el modelo final, todo el entrenamiento). Por colinealidad, contexto de la presentación y actividad
