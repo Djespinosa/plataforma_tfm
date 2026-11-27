@@ -1,6 +1,6 @@
 {
-  "generado": "2026-11-26T17:25:39",
-  "commit": "c8934f6",
+  "generado": "2026-11-27T08:30:28",
+  "commit": "8ee1f92",
   "experimentos": [
     "experimentos/exp-2026-10-05-01.json",
     "experimentos/exp-2026-10-05-02.json",
@@ -21,7 +21,8 @@
     "experimentos/exp-2026-11-03-01.json",
     "experimentos/exp-2026-11-25-01.json",
     "experimentos/exp-2026-11-26-01_preregistro.json",
-    "experimentos/exp-2026-11-26-02.json"
+    "experimentos/exp-2026-11-26-02.json",
+    "experimentos/exp-2026-11-27-01_preregistro.json"
   ],
   "figuras": [
     {
