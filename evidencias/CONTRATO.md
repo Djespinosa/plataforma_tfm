@@ -263,8 +263,14 @@ cambia algo fuera de `evidencias/`) y `codigo_congelado` (`{rutas, regla}`: `ml/
 cambiar entre `commit_codigo` y la evaluación), `configuracion` y `script` (`{archivo, sha256}` de
 `ml/configs/evaluacion_prueba.json` y de `ml/evaluacion_prueba.py`), `experimentos` (por papel, siempre por id),
 `parametros` (objetivo general, D45, equidad, contraste y *bootstrap*), `pendientes` (parámetros aún sin fijar; mientras
-haya alguno, la evaluación no se ejecuta), `criterios_d45` e `intervalos_equidad` (definición de cada opción), `semillas`,
-`n_bootstrap`, `modelos_evaluados` (modelo de cada papel por semana), `modelos_sha256`, `datos_sha256` (`{cortes,
+haya alguno, la evaluación no se ejecuta), `objetivo_general_procedencia` (si la configuración declara
+`objetivo_general.procedencia`: esa procedencia más `penalizacion_particion` = `{valor, semana, papel, poblacion,
+experimento, commit, regla}`, el máximo de `diferencia_aleatoria_menos_agrupada` en la población principal del experimento
+`reproduccion_particion` citado, `roc_auc_derivado` = `roc_auc_publicado` − esa penalización y `roc_auc_redondeado`; el
+script falla si no coincide con `roc_auc_minimo`; si no, `null` con su motivo), `criterios_d45` e `intervalos_equidad`
+(definición de cada opción), `semillas`, `n_bootstrap`, `modelos_evaluados` (modelo de cada papel por semana),
+`umbrales_decision` (por semana y papel, `{criterio, valor, valor_exacto}` según `d45.criterio` desde las OOF;
+`{valor: null, motivo}` en la mayoritaria y los modelos con fuga), `modelos_sha256`, `datos_sha256` (`{cortes,
 predicciones_oof}`), `metricas` y `reglas_presentacion` (texto), `entorno` (versiones que la evaluación exige iguales),
 `lectura_2014j: false` y `evaluado_en_prueba: false`; `tiempo_ejecucion_s` es `null` con su motivo. El archivo lleva el
 sufijo `_preregistro` y `siguiente_id` no reutiliza su id. No se sobrescribe: un cambio exige otro preregistro con
@@ -275,8 +281,8 @@ sufijo `_preregistro` y `siguiente_id` no reutiliza su id. No se sobrescribe: un
 Evaluación única en 2014J. Solo se ejecuta con `--preregistro` y `--autorizado <SHA-256 del preregistro>`, desde un árbol
 limpio, con el preregistro confirmado en un commit, sin `pendientes` y no sustituido. Antes de leer 2014J comprueba, en
 todas las semanas, que la configuración, el script, el código de `codigo_congelado`, las versiones, la procedencia de
-los experimentos, el SHA-256 de cada paquete, de los cortes y de las OOF, el mejor AutoML de cada momento y el umbral de
-cada paquete son los preregistrados. Campos: `modo` (`prueba`; `sustituta` solo en ensayos fuera de `evidencias/`, con
+los experimentos, el SHA-256 de cada paquete, de los cortes y de las OOF, el mejor AutoML de cada momento, el umbral de
+cada paquete y los `umbrales_decision` son los preregistrados. Campos: `modo` (`prueba`; `sustituta` solo en ensayos fuera de `evidencias/`, con
 el pliegue 5 de entrenamiento), `conjunto_evaluado`, `plan_evaluacion` = `{preregistro, archivo, sha256, commit}`,
 `ejecucion.intentos` (lista de `{intento, fecha, commit, preregistro_sha256, motivo_repeticion}` de todos los intentos,
 con cualquier preregistro; sin `--repeticion` el script se niega si hubo alguno o si `evidencias/` ya tiene un
@@ -293,7 +299,9 @@ paquetes_sha256, tiempo_s}`:
   `parametros.d45.criterio`; `punto_operacion` añade `f1` y es `null` en la mayoritaria (sin umbral).
 - `contraste_central`: `{modelo_a, modelo_b, roc_auc_a, roc_auc_b, diferencia, diferencia_exacta, ic_bootstrap,
   delong_p, delong_p_holm, lectura}` (Δₖ = mejor AutoML − RL optimizada; nivel del IC en `parametros.contraste.nivel_ic`;
-  Holm sobre los 4 momentos; `lectura` de D49 con signo).
+  Holm sobre los 4 momentos). `lectura` de D49 con el mismo `margen` para ambos signos: `ventaja_relevante`,
+  `desventaja_relevante`, `detectable_sin_relevancia_a_favor_automl`, `detectable_sin_relevancia_a_favor_rl`,
+  `equivalencia_practica` o `no_concluyente`.
 - `referencias`: `{modelo, referencia, diferencia_roc_auc, diferencia_roc_auc_ic, diferencia_pr_auc,
   diferencia_pr_auc_ic, supera}`; `supera` = ambas diferencias puntuales > 0 (D5); el IC solo informa.
 - `desglose` (D23): por papel, `CCC` y `resto` con las métricas de `modelos` (sin curva); un grupo sin filas es

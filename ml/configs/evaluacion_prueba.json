@@ -10,7 +10,20 @@
     "shap_validacion": "exp-2026-10-29-02"
   },
   "parametros": {
-    "objetivo_general": {"semanas": [8, 12], "roc_auc_minimo": null, "sensibilidad_minima": null},
+    "objetivo_general": {
+      "semanas": [8, 12],
+      "roc_auc_minimo": 0.70,
+      "sensibilidad_minima": 0.70,
+      "procedencia": {
+        "decision": "D4-rev (2026-11-27): semanas 8 y 12 por separado, 2014J global, solo para el modelo desplegado (la RL)",
+        "fuente": "zhang2026, p. 10",
+        "roc_auc_publicado": 0.731,
+        "roc_auc_publicado_descripcion": "diseño prospectivo (excluye a los ya retirados), T3 (día 90), partición aleatoria estratificada 80/20; el menor de los valores publicados a partir del día 60 (0,736 y 0,731)",
+        "penalizacion_particion_de": "exp-2026-11-26-02",
+        "redondeo": 2,
+        "sensibilidad": "punto de operación de D6/D45 (sin_margen); sin valor publicado comparable"
+      }
+    },
     "d45": {"criterio": "sin_margen", "sensibilidad_minima_oof": 0.70, "margen_oof": null},
     "equidad": {"intervalo": "percentiles_max_min", "nivel": 0.95, "minimo_retiros_prueba": 30},
     "contraste": {"margen": 0.02, "alfa": 0.05, "nivel_ic": 0.95},

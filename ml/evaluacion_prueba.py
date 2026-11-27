@@ -107,6 +107,9 @@ ENTORNO = ("pandas", "numpy", "pyarrow", "sklearn", "xgboost", "lightgbm", "catb
 # El código que el preregistro congela: además del script, todo lo que importa de ml/ y las versiones.
 CODIGO_CONGELADO = ("ml", "requirements.txt")
 EVALUADOS = CON_UMBRAL + ["mayoritaria"]
+SIN_UMBRAL = {"mayoritaria": "predicción constante: sin punto de operación (D5 usa ROC-AUC y PR-AUC)",
+              "fuga_mejor_automl": "D20 compara ROC-AUC; el modelo con fuga no se usa para alertar",
+              "fuga_rl_desplegada": "D20 compara ROC-AUC; el modelo con fuga no se usa para alertar"}
 
 
 # --- Parámetros, experimentos y autorización ---------------------------------------------------------------------------
@@ -197,6 +200,11 @@ def huellas(previos: dict[int, dict], experimentos: dict[str, dict], cortes: dic
                                        "mejor_automl": previos[s]["mejor"], "rl_defecto": "rl_defecto",
                                        "mayoritaria": "mayoritaria", "fuga_mejor_automl": previos[s]["mejor"],
                                        "fuga_rl_desplegada": "rl"} for s in semanas},
+        "umbrales_decision": {str(s): {papel: {k: previos[s]["umbrales"][papel][k]
+                                                for k in ("criterio", "valor", "valor_exacto")}
+                                        for papel in CON_UMBRAL}
+                                     | {papel: {"valor": None, "motivo": motivo} for papel, motivo in SIN_UMBRAL.items()}
+                              for s in semanas},
         "modelos_sha256": {n: h for s in semanas for n, h in previos[s]["huellas"].items()},
         "datos_sha256": {"cortes": {n: cortes["salidas_sha256"][n] for s in semanas
                                     for n in (f"semana_{s}.parquet", f"semana_{s}{SUFIJO}.parquet")},
@@ -207,7 +215,8 @@ def huellas(previos: dict[int, dict], experimentos: dict[str, dict], cortes: dic
 
 
 def comprobar_preregistro(preregistro: dict, previos: dict[int, dict], experimentos: dict, cortes: dict) -> None:
-    """Paquetes, mejor AutoML de cada momento, cortes y OOF deben ser exactamente los preregistrados."""
+    """Paquetes, mejor AutoML y umbrales de decisión de cada momento, cortes y OOF deben ser exactamente los
+    preregistrados."""
     for clave, valor in huellas(previos, experimentos, cortes).items():
         if preregistro[clave] != valor:
             raise PermissionError(f"{clave} no coincide con el preregistro {preregistro['id']}")
@@ -489,7 +498,8 @@ def comprobar_poblaciones(cortes: dict, semana: int, fuga: dict) -> None:
 
 def preparar(semana: int, experimentos: dict, cortes: dict, d45: dict) -> dict:
     """Todo lo de un momento que no necesita 2014J, comprobado antes de marcar el intento: paquetes (SHA-256), OOF,
-    umbral sin margen de cada paquete recalculado desde sus OOF y explicación global de validación."""
+    umbral sin margen de cada paquete recalculado desde sus OOF, umbral de decisión según d45 y explicación global de
+    validación."""
     paquetes, huellas_ = cargar_paquetes(semana, experimentos)
     principal, con_sensibles = experimentos["principal"], experimentos["con_sensibles"]
     mejor = next(m for m in principal["momentos"] if m["semana"] == semana)["mejor_automl"]
@@ -510,8 +520,9 @@ def preparar(semana: int, experimentos: dict, cortes: dict, d45: dict) -> dict:
     explicados = ["rl_desplegada"] + (["mejor_automl"] if paquetes["mejor_automl"].get("explicador") else [])
     if any(papel not in validacion for papel in explicados):
         raise ValueError(f"semana {semana}: falta la explicación global de validación de {explicados}")
+    umbrales = {papel: umbral_d45(d45, sin_margen[papel], y_oof, p_oof[papel]) for papel in CON_UMBRAL}
     return {"paquetes": paquetes, "huellas": huellas_, "mejor": mejor, "y_oof": y_oof, "p_oof": p_oof,
-            "sin_margen": sin_margen, "validacion": validacion}
+            "sin_margen": sin_margen, "umbrales": umbrales, "validacion": validacion}
 
 
 def momento(semana: int, previo: dict, cortes: dict, parametros: dict, modo: str, autorizado: str | None,
@@ -520,15 +531,13 @@ def momento(semana: int, previo: dict, cortes: dict, parametros: dict, modo: str
     datos = cargar_filas(semana, cortes, modo, autorizado)
     y = datos["etiqueta"].to_numpy()
     p = {papel: probabilidad(paquetes[papel], datos) for papel in EVALUADOS}
-    umbrales = {papel: umbral_d45(parametros["d45"], previo["sin_margen"][papel], previo["y_oof"],
-                                  previo["p_oof"][papel])
-                for papel in CON_UMBRAL}
+    umbrales = previo["umbrales"]
     modelos = {papel: {"modelo": mejor if papel == "mejor_automl" else
                        ("rl" if papel.startswith("rl_desplegada") else papel),
                        "umbral": umbrales.get(papel),
                        **metricas(y, p[papel], umbrales[papel]["valor_exacto"] if papel in umbrales else None)}
                for papel in EVALUADOS}
-    modelos["mayoritaria"]["motivo_sin_umbral"] = "predicción constante: sin punto de operación (D5 usa ROC-AUC y PR-AUC)"
+    modelos["mayoritaria"]["motivo_sin_umbral"] = SIN_UMBRAL["mayoritaria"]
 
     bootstrap, nivel = parametros["bootstrap"], parametros["contraste"]["nivel_ic"]
     replicas = remuestreos(datos["id_student"].to_numpy(), y, bootstrap["n"], bootstrap["semilla"])
@@ -570,6 +579,15 @@ def momento(semana: int, previo: dict, cortes: dict, parametros: dict, modo: str
     return resumen, curvas
 
 
+def lectura_con_signo(diferencia: float, ic: list, p_holm: float, margen: float, alfa: float) -> str:
+    """Lectura en cuatro casos de D49 (margen igual para ambos signos: ventaja_relevante / desventaja_relevante) y, si
+    la diferencia es detectable sin relevancia, a favor de quién (diferencia = AutoML − RL optimizada)."""
+    base = lectura(diferencia, ic, p_holm, margen, alfa)
+    if base == "detectable_sin_relevancia":
+        return f"{base}_a_favor_{'automl' if diferencia > 0 else 'rl'}"
+    return base
+
+
 def cerrar_contraste(momentos: list[dict], parametros: dict) -> None:
     """Holm sobre los momentos evaluados y lectura con signo (D49; desventaja_relevante)."""
     contraste = parametros["contraste"]
@@ -577,7 +595,8 @@ def cerrar_contraste(momentos: list[dict], parametros: dict) -> None:
     for m, p_holm in zip(momentos, corregidos):
         c = m["contraste_central"]
         c["delong_p_holm"] = p_holm
-        c["lectura"] = lectura(c["diferencia_exacta"], c["ic_bootstrap"], p_holm, contraste["margen"], contraste["alfa"])
+        c["lectura"] = lectura_con_signo(c["diferencia_exacta"], c["ic_bootstrap"], p_holm, contraste["margen"],
+                                         contraste["alfa"])
 
 
 def objetivo_general(momentos: list[dict], parametros: dict) -> dict:
@@ -596,8 +615,8 @@ def objetivo_general(momentos: list[dict], parametros: dict) -> dict:
             modelo = m["modelos"]["rl_desplegada"]
             roc, sens = modelo["roc_auc"], modelo["punto_operacion"]["sensibilidad"]
             por_semana.append({"semana": m["semana"], "roc_auc": roc, "sensibilidad": sens,
-                               "cumple_roc_auc": roc >= og["roc_auc_minimo"],
-                               "cumple_sensibilidad": sens >= og["sensibilidad_minima"]})
+                               "cumple_roc_auc": bool(roc >= og["roc_auc_minimo"]),
+                               "cumple_sensibilidad": bool(sens >= og["sensibilidad_minima"])})
     return salida | {"por_semana": por_semana}
 
 

@@ -58,24 +58,54 @@ METRICAS = [
 REGLAS = [
     "La evaluación se ejecuta una sola vez, desde un árbol limpio y con este preregistro confirmado en un commit; una "
     "repetición solo con aviso al estudiante y documentada en ejecucion.intentos del experimento",
-    "Lectura de Δₖ con signo (AutoML − RL optimizada), en cuatro casos de D49 con p de Holm y margen contraste.margen: "
-    "ventaja_relevante, detectable_sin_relevancia, desventaja_relevante (desventaja significativa ≥ margen, nunca una "
-    "ventaja), equivalencia_practica (no significativa e IC dentro de ±margen) y no_concluyente",
+    "Lectura de Δₖ con signo (AutoML − RL optimizada), en los cuatro casos de D49 con p de Holm < contraste.alfa y el "
+    "mismo margen contraste.margen para ambos signos: ventaja_relevante (significativa y Δₖ ≥ +margen), "
+    "desventaja_relevante (significativa y Δₖ ≤ −margen; nunca una ventaja), detectable_sin_relevancia_a_favor_automl "
+    "o detectable_sin_relevancia_a_favor_rl (significativa y |Δₖ| < margen, según el signo), equivalencia_practica (no "
+    "significativa e IC dentro de ±margen) y no_concluyente (no significativa e IC no contenido en ±margen); siempre "
+    "con Δₖ, su IC y los p de DeLong y de Holm",
     "D5: un modelo supera a una referencia si su ROC-AUC y su PR-AUC puntuales en 2014J son mayores; el IC solo informa. "
     "D22: superar a las referencias se verifica en los 4 momentos",
     "Objetivo general: solo el hecho (cumple o no cada umbral en cada semana), sin interpretación",
     "Equidad: un subgrupo con menos de equidad.minimo_retiros_prueba retiros en 2014J se marca «solo descriptiva» y sale "
     "de la diferencia «sin_solo_descriptiva»; ambas variantes se informan sin usarlas para elegir (P-13)",
-    "Umbral de decisión de cada modelo según d45.criterio, fijado sin mirar etiquetas de 2014J",
+    "Umbral de decisión de cada modelo y momento según d45.criterio, desde las OOF y sin mirar etiquetas de 2014J; "
+    "enumerados en umbrales_decision, que la evaluación exige idénticos",
     "Inflación por fuga: estimación previsiblemente sesgada a la baja (D38-concreción-D20), no una cota garantizada",
     "Todas las cifras salen del script; lo que no se pueda calcular queda en null con su motivo",
 ]
+
+
+def procedencia_objetivo(objetivo: dict) -> dict | None:
+    """Derivación del ROC-AUC mínimo del objetivo general (D4-rev): valor publicado − la mayor penalización por pasar de
+    partición aleatoria a agrupada por presentación en la población principal del experimento de reproducción,
+    redondeado; falla si no da el valor fijado."""
+    procedencia = objetivo.get("procedencia")
+    if procedencia is None:
+        return None
+    reproduccion = ev.leer_experimento(procedencia["penalizacion_particion_de"])
+    if reproduccion.get("variante") != "reproduccion_particion":
+        raise ValueError(f"{reproduccion['id']} no es una comprobación de reproducción con partición aleatoria")
+    semana, papel, penalizacion = max(((m["semana"], x["papel"], x["diferencia_aleatoria_menos_agrupada"])
+                                       for m in reproduccion["momentos"]
+                                       for x in m["poblaciones"]["principal"]["modelos"]), key=lambda f: f[2])
+    derivado = procedencia["roc_auc_publicado"] - penalizacion
+    redondeado = round(derivado, procedencia["redondeo"])
+    if objetivo["roc_auc_minimo"] is not None and redondeado != objetivo["roc_auc_minimo"]:
+        raise ValueError(f"El ROC-AUC mínimo fijado ({objetivo['roc_auc_minimo']}) no es el derivado ({redondeado})")
+    return procedencia | {"penalizacion_particion": {"valor": penalizacion, "semana": semana, "papel": papel,
+                                                     "poblacion": "principal", "experimento": reproduccion["id"],
+                                                     "commit": reproduccion["commit"],
+                                                     "regla": "máximo de diferencia_aleatoria_menos_agrupada en la "
+                                                              "población principal (semanas y modelos)"},
+                          "roc_auc_derivado": round(derivado, 4), "roc_auc_redondeado": redondeado}
 
 
 def construir(config: dict, ruta_configuracion: Path, experimentos: dict, previos: dict, cortes: dict, id_pre: str,
               fecha: datetime, commit: str, sustituye: str | None) -> dict:
     """El preregistro: lo que la evaluación exigirá idéntico (ev.autorizar y ev.comprobar_preregistro)."""
     faltan = ev.pendientes(config["parametros"])
+    procedencia = procedencia_objetivo(config["parametros"]["objetivo_general"])
     script = Path(ev.__file__).resolve()
     return {
         "id": id_pre,
@@ -95,6 +125,7 @@ def construir(config: dict, ruta_configuracion: Path, experimentos: dict, previo
         "experimentos": config["experimentos"],
         "parametros": config["parametros"],
         "pendientes": faltan,
+        "objetivo_general_procedencia": procedencia,
         "criterios_d45": ev.CRITERIOS_D45,
         "intervalos_equidad": ev.INTERVALOS_EQUIDAD,
         "semillas": {"bootstrap": config["parametros"]["bootstrap"]["semilla"],
@@ -108,7 +139,9 @@ def construir(config: dict, ruta_configuracion: Path, experimentos: dict, previo
         "entorno": versiones_entorno(*ev.ENTORNO),
         "tiempo_ejecucion_s": None,
         "figuras": [],
-        "motivos_null": {"tiempo_ejecucion_s": "sin ejecución de modelos"},
+        "motivos_null": {"tiempo_ejecucion_s": "sin ejecución de modelos"}
+                        | ({} if procedencia else {"objetivo_general_procedencia": "la configuración no declara la "
+                                                   "procedencia del objetivo general"}),
     }
 
 

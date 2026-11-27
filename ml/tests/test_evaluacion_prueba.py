@@ -62,7 +62,9 @@ EXPERIMENTOS_FALSOS = {
     "con_sensibles": {"id": "exp-b", "hiperparametros_de": "exp-a",
                       "predicciones_oof_sha256": {"carpeta": "oof", "exp-b_semana_0.parquet": "o2"}},
 }
-PREVIOS_FALSOS = {0: {"mejor": "apilamiento", "huellas": {"paquete_semana_0.joblib": "h0"}}}
+UMBRALES_FALSOS = {papel: {"criterio": "sin_margen", "valor": 0.2, "valor_exacto": 0.2000001, "sin_margen": 0.2000001,
+                            "punto_operacion_oof": {}} for papel in ev.CON_UMBRAL}
+PREVIOS_FALSOS = {0: {"mejor": "apilamiento", "huellas": {"paquete_semana_0.joblib": "h0"}, "umbrales": UMBRALES_FALSOS}}
 CORTES_FALSOS = {"salidas_sha256": {"semana_0.parquet": "c0", f"semana_0{ev.SUFIJO}.parquet": "c1"}}
 
 
@@ -105,8 +107,11 @@ def test_preregistro_construido_pasa_la_puerta(tmp_path, monkeypatch):
     otro_paquete = {0: PREVIOS_FALSOS[0] | {"huellas": {"paquete_semana_0.joblib": "otra"}}}
     otro_mejor = {0: PREVIOS_FALSOS[0] | {"mejor": "catboost"}}
     otros_cortes = {"salidas_sha256": CORTES_FALSOS["salidas_sha256"] | {"semana_0.parquet": "otro"}}
+    otro_umbral = {0: PREVIOS_FALSOS[0] | {"umbrales": UMBRALES_FALSOS | {
+        "rl_desplegada": UMBRALES_FALSOS["rl_desplegada"] | {"valor_exacto": 0.2000002}}}}
     for previos, cortes, motivo in ((otro_paquete, CORTES_FALSOS, "modelos_sha256"),
                                     (otro_mejor, CORTES_FALSOS, "modelos_evaluados"),
+                                    (otro_umbral, CORTES_FALSOS, "umbrales_decision"),
                                     (PREVIOS_FALSOS, otros_cortes, "datos_sha256")):
         with pytest.raises(PermissionError, match=motivo):
             ev.comprobar_preregistro(preregistro, previos, EXPERIMENTOS_FALSOS, cortes)
@@ -311,6 +316,51 @@ def test_holm_y_lectura_con_signo():
     assert [m["contraste_central"]["lectura"] for m in momentos] == [
         "desventaja_relevante", "equivalencia_practica", "ventaja_relevante", "no_concluyente"]
     assert momentos[0]["contraste_central"]["delong_p_holm"] == pytest.approx(4e-6)
+
+
+def test_lectura_detectable_sin_relevancia_lleva_el_signo_y_el_margen_es_simetrico():
+    assert ev.lectura_con_signo(0.01, [0.005, 0.015], 0.001, 0.02, 0.05) == "detectable_sin_relevancia_a_favor_automl"
+    assert ev.lectura_con_signo(-0.01, [-0.015, -0.005], 0.001, 0.02, 0.05) == "detectable_sin_relevancia_a_favor_rl"
+    assert ev.lectura_con_signo(0.02, [0.01, 0.03], 0.001, 0.02, 0.05) == "ventaja_relevante"
+    assert ev.lectura_con_signo(-0.02, [-0.03, -0.01], 0.001, 0.02, 0.05) == "desventaja_relevante"
+    assert ev.lectura_con_signo(0.01, [-0.01, 0.04], 0.2, 0.02, 0.05) == "no_concluyente"
+    assert ev.lectura_con_signo(-0.005, [-0.015, 0.01], 0.2, 0.02, 0.05) == "equivalencia_practica"
+
+
+def test_umbrales_decision_enumerados_con_motivo_si_no_hay():
+    umbrales = ev.huellas(PREVIOS_FALSOS, EXPERIMENTOS_FALSOS, CORTES_FALSOS)["umbrales_decision"]["0"]
+    assert umbrales["rl_desplegada"] == {"criterio": "sin_margen", "valor": 0.2, "valor_exacto": 0.2000001}
+    assert set(umbrales) == set(ev.CON_UMBRAL) | set(ev.SIN_UMBRAL)
+    assert all(umbrales[p]["valor"] is None and umbrales[p]["motivo"] for p in ev.SIN_UMBRAL)
+
+
+def test_procedencia_del_objetivo_general_se_deriva_y_se_comprueba(monkeypatch):
+    reproduccion = {"id": "exp-r", "commit": "c1", "variante": "reproduccion_particion", "momentos": [
+        {"semana": s, "poblaciones": {"principal": {"modelos": [{"papel": "mejor_automl",
+                                                                 "diferencia_aleatoria_menos_agrupada": d},
+                                                                {"papel": "rl_optimizada",
+                                                                 "diferencia_aleatoria_menos_agrupada": r}]},
+                                      "con_fuga": {"modelos": [{"papel": "mejor_automl",
+                                                                "diferencia_aleatoria_menos_agrupada": 0.09}]}}}
+        for s, d, r in ((4, 0.0242, 0.0265), (12, 0.0066, 0.0134))]}
+    monkeypatch.setattr(ev, "leer_experimento", lambda ref: reproduccion)
+    objetivo = {"roc_auc_minimo": 0.70, "procedencia": {"roc_auc_publicado": 0.731, "redondeo": 2,
+                                                        "penalizacion_particion_de": "exp-r"}}
+    procedencia = pr.procedencia_objetivo(objetivo)
+    assert (procedencia["penalizacion_particion"]["valor"], procedencia["penalizacion_particion"]["semana"],
+            procedencia["penalizacion_particion"]["papel"]) == (0.0265, 4, "rl_optimizada")
+    assert procedencia["roc_auc_derivado"] == 0.7045 and procedencia["roc_auc_redondeado"] == 0.70
+    with pytest.raises(ValueError, match="no es el derivado"):
+        pr.procedencia_objetivo(objetivo | {"roc_auc_minimo": 0.75})
+    assert pr.procedencia_objetivo({"roc_auc_minimo": 0.70}) is None
+
+
+def test_objetivo_general_serializable_con_metricas_de_numpy():
+    momentos = [{"semana": 8, "modelos": {"rl_desplegada": {"roc_auc": np.float64(0.71),
+                                                            "punto_operacion": {"sensibilidad": np.float64(0.69)}}},
+                 "referencias": [{"modelo": "rl_desplegada", "supera": True}, {"modelo": "mejor_automl", "supera": True}]}]
+    og = ev.objetivo_general(momentos, PARAMETROS)
+    assert json.loads(json.dumps(og))["por_semana"][0]["cumple_sensibilidad"] is False
 
 
 def test_objetivo_general_solo_el_hecho():
