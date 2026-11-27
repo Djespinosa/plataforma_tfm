@@ -1,0 +1,442 @@
+{
+  "id": "exp-2026-11-26-02",
+  "tipo": "modelado",
+  "fecha": "2026-11-26T17:25:39",
+  "commit": "c8934f6",
+  "descripcion": "Comprobación de reproducción del estado del arte (zhang2026), sin leer 2014J: con las 15 presentaciones de entrenamiento, partición aleatoria estratificada 80/20 por matrícula con semilla fija, en las semanas 4 y 12, en la población principal (excluye a los ya retirados, como el diseño prospectivo de zhang2026) y en la de exp-2026-10-29-01 (no los excluye, como su diseño retrospectivo); el mejor AutoML y la RL optimizada con los hiperparámetros de exp-2026-10-27-01, sin nueva búsqueda (D38). ROC-AUC en el 20 % reservado con IC bootstrap, frente a la ROC-AUC out-of-fold de la partición agrupada por presentación. Configuración: configs/reproduccion_particion.json.",
+  "variante": "reproduccion_particion",
+  "hiperparametros_de": "exp-2026-10-27-01",
+  "fuga_de": "exp-2026-10-29-01",
+  "configuracion": {
+    "nombre": "reproduccion_particion",
+    "variante": "reproduccion_particion",
+    "descripcion": "Comprobación de reproducción del estado del arte (zhang2026), sin leer 2014J: con las 15 presentaciones de entrenamiento, partición aleatoria estratificada 80/20 por matrícula con semilla fija, en las semanas 4 y 12, en la población principal (excluye a los ya retirados, como el diseño prospectivo de zhang2026) y en la de exp-2026-10-29-01 (no los excluye, como su diseño retrospectivo); el mejor AutoML y la RL optimizada con los hiperparámetros de exp-2026-10-27-01, sin nueva búsqueda (D38). ROC-AUC en el 20 % reservado con IC bootstrap, frente a la ROC-AUC out-of-fold de la partición agrupada por presentación.",
+    "hiperparametros_de": "exp-2026-10-27-01",
+    "fuga_de": "exp-2026-10-29-01",
+    "semanas": [
+      4,
+      12
+    ],
+    "fraccion_reservada": 0.2,
+    "semilla_particion": 42,
+    "semilla_bootstrap": 42,
+    "n_bootstrap": 2000,
+    "nivel_ic": 0.95,
+    "n_jobs": 8
+  },
+  "experimento_cortes": "exp-2026-10-23-02",
+  "dataset": {
+    "nombre": "OULAD",
+    "version": "2017",
+    "licencia": "CC BY 4.0 (Kuzilek et al., 2017)",
+    "tablas_usadas": [
+      "courses.csv",
+      "studentInfo.csv",
+      "studentRegistration.csv",
+      "assessments.csv",
+      "studentAssessment.csv",
+      "vle.csv",
+      "studentVle.csv"
+    ],
+    "sha256": {
+      "courses.csv": "4f16eee7454b15e109b0a21a0e43be820e6846ed6f9301bb7feb5ab5ad737a75",
+      "studentInfo.csv": "815fbc3e2de29f79900bc63f0345a35db62c9146afaa1d86e7107b8b3beffc60",
+      "studentRegistration.csv": "bbc87a0de1fe2a9ec6decce1ca6c1a02cf17b54ad3bdcc673fc6413b41c61d47",
+      "assessments.csv": "9ce92381e4a0ac457f8e251b2eb2c179ed51e023ab30d1d671a0268bd62316ba",
+      "studentAssessment.csv": "b1839e17618a5de36b6d189a242d3123f7939a56c8c9ccef0c17b9199c614a6b",
+      "vle.csv": "d7a146497edd0e47ef536144b58796c07b554002d3753e848b8e4cd8a56f4c38",
+      "studentVle.csv": "52668253d876c5becbcb72185977152700cecab2942aca807fecc3dd54b937f0"
+    },
+    "cortes_sha256": {
+      "semana_4.parquet": "1678b4c811fc1e676d757cae2eb782c38214c8b1aca27ae5912e0744217ee1ee",
+      "semana_4_sin_exclusion_retirados.parquet": "c50ad926b1ee0f925ae02c2365daf09beea1bd424cd1a030a6758e71f05d77bc",
+      "semana_12.parquet": "aea7eba703e29f0412746b681fa91226e88942059e0d75e890028640029ad8cf",
+      "semana_12_sin_exclusion_retirados.parquet": "62e25614364486baf1f643e5c5df3ad6bba959eb28eee5ee40f52fd5f3f54c68"
+    }
+  },
+  "variables": {
+    "numericas": [
+      "module_presentation_length",
+      "num_of_prev_attempts",
+      "studied_credits",
+      "date_registration",
+      "falta_date_registration",
+      "clics_total",
+      "dias_activos",
+      "clics_dataplus",
+      "clics_dualpane",
+      "clics_externalquiz",
+      "clics_folder",
+      "clics_forumng",
+      "clics_glossary",
+      "clics_homepage",
+      "clics_oucollaborate",
+      "clics_oucontent",
+      "clics_ouelluminate",
+      "clics_ouwiki",
+      "clics_page",
+      "clics_questionnaire",
+      "clics_quiz",
+      "clics_repeatactivity",
+      "clics_resource",
+      "clics_sharedsubpage",
+      "clics_subpage",
+      "clics_url",
+      "clics_ventana_1",
+      "clics_ventana_2",
+      "clics_ventana_3",
+      "clics_ventana_4",
+      "proporcion_dias_activos_28d",
+      "sin_actividad",
+      "dias_desde_ultima_actividad",
+      "tendencia_4s",
+      "cv_clics_4s",
+      "percentil_clics_total_cohorte",
+      "percentil_dias_activos_cohorte",
+      "percentil_clics_ventana_1_cohorte",
+      "n_evaluaciones_vencidas",
+      "n_entregadas",
+      "proporcion_entregadas",
+      "antelacion_media",
+      "n_entregas_tardias",
+      "n_cma_calificadas",
+      "nota_media_cma",
+      "n_convalidadas",
+      "nota_media_convalidada"
+    ],
+    "categoricas": [
+      "code_module",
+      "tipo_presentacion",
+      "region",
+      "highest_education"
+    ],
+    "imputar_mediana": [
+      "date_registration"
+    ]
+  },
+  "particion": {
+    "estrategia": "aleatoria estratificada por la etiqueta, por matrícula, dentro de las 15 presentaciones de entrenamiento (zhang2026); cada población se reparte por separado",
+    "entrenamiento": "80 % de las matrículas",
+    "reservado": "20 % de las matrículas",
+    "prueba": "2014J no se lee",
+    "semillas": {
+      "particion": 42,
+      "modelos": 42,
+      "bootstrap": 42
+    },
+    "nota": "un mismo estudiante puede tener matrículas a ambos lados (estudiantes_en_ambos_lados por población)"
+  },
+  "reentrenamiento": "sin nueva búsqueda (D38): hiperparámetros y método de calibración de exp-2026-10-27-01, ajustados en el 80 % con la receta del modelo final (D41-concreción): CalibratedClassifierCV con ensemble=False (D54) cuyas divisiones internas son los pliegues agrupados por presentación (D29-rev) de las filas del 80 %; el apilamiento, StackingClassifier con esas mismas divisiones y la salida del metamodelo, sin calibración adicional (D48, D52). En la población con fuga, los mismos modelos e hiperparámetros que exp-2026-10-29-01",
+  "comparacion": "por semana, población y modelo: ROC-AUC en el 20 % reservado; ROC-AUC out-of-fold de la partición agrupada por presentación registrada en el experimento de origen (todas las filas; SHA-256 del parquet comprobado y valor recalculado igual al registrado); en las mismas filas reservadas, la ROC-AUC out-of-fold agrupada y la diferencia pareada aleatoria − agrupada. IC de percentiles del 95 % sin ajustar, con 2000 réplicas bootstrap por estudiante (todas sus matrículas del reservado), las mismas para las dos particiones. El IC condiciona a los modelos ajustados y no recoge la variabilidad del reentrenamiento ni la del reparto aleatorio (una sola semilla). Sin interpretación",
+  "calibracion_definicion": "D37/D54: para cada pliegue externo, CalibratedClassifierCV (sigmoid = Platt, isotonic) con los otros 4 pliegues como divisiones internas y ensemble=False: el calibrador se ajusta con las predicciones out-of-fold de esas divisiones y el modelo base se reentrena con los 4 pliegues; método por Brier out-of-fold; métricas por pliegue y out-of-fold sobre las probabilidades calibradas",
+  "evaluado_en_prueba": false,
+  "momentos": [
+    {
+      "semana": 4,
+      "mejor_automl": "catboost",
+      "poblaciones": {
+        "principal": {
+          "oof_agrupada_de": "exp-2026-10-27-01",
+          "completa": {
+            "n": 18304,
+            "retiros": 3320,
+            "prevalencia": 0.1814
+          },
+          "entrenamiento_80": {
+            "n": 14643,
+            "retiros": 2656,
+            "prevalencia": 0.1814
+          },
+          "reservado_20": {
+            "n": 3661,
+            "retiros": 664,
+            "prevalencia": 0.1814
+          },
+          "estudiantes_en_ambos_lados": 337,
+          "modelos": [
+            {
+              "papel": "mejor_automl",
+              "modelo": "catboost",
+              "calibracion": "isotonica",
+              "roc_auc_reservado": 0.7275,
+              "roc_auc_reservado_ic": [
+                0.7065,
+                0.749
+              ],
+              "roc_auc_oof_agrupada_mismas_filas": 0.7033,
+              "roc_auc_oof_agrupada_mismas_filas_ic": [
+                0.6823,
+                0.7261
+              ],
+              "diferencia_aleatoria_menos_agrupada": 0.0242,
+              "diferencia_aleatoria_menos_agrupada_ic": [
+                0.0121,
+                0.0359
+              ],
+              "roc_auc_oof_agrupada_registrada": 0.6802,
+              "tiempo_s": 38.3
+            },
+            {
+              "papel": "rl_optimizada",
+              "modelo": "rl",
+              "calibracion": "platt",
+              "roc_auc_reservado": 0.7218,
+              "roc_auc_reservado_ic": [
+                0.7005,
+                0.7439
+              ],
+              "roc_auc_oof_agrupada_mismas_filas": 0.6952,
+              "roc_auc_oof_agrupada_mismas_filas_ic": [
+                0.6735,
+                0.719
+              ],
+              "diferencia_aleatoria_menos_agrupada": 0.0265,
+              "diferencia_aleatoria_menos_agrupada_ic": [
+                0.016,
+                0.0373
+              ],
+              "roc_auc_oof_agrupada_registrada": 0.6775,
+              "tiempo_s": 5.7
+            }
+          ]
+        },
+        "con_fuga": {
+          "oof_agrupada_de": "exp-2026-10-29-01",
+          "completa": {
+            "n": 19526,
+            "retiros": 4542,
+            "prevalencia": 0.2326
+          },
+          "entrenamiento_80": {
+            "n": 15620,
+            "retiros": 3633,
+            "prevalencia": 0.2326
+          },
+          "reservado_20": {
+            "n": 3906,
+            "retiros": 909,
+            "prevalencia": 0.2327
+          },
+          "estudiantes_en_ambos_lados": 383,
+          "modelos": [
+            {
+              "papel": "mejor_automl",
+              "modelo": "catboost",
+              "calibracion": "isotonica",
+              "roc_auc_reservado": 0.767,
+              "roc_auc_reservado_ic": [
+                0.7477,
+                0.7844
+              ],
+              "roc_auc_oof_agrupada_mismas_filas": 0.7475,
+              "roc_auc_oof_agrupada_mismas_filas_ic": [
+                0.7286,
+                0.7652
+              ],
+              "diferencia_aleatoria_menos_agrupada": 0.0195,
+              "diferencia_aleatoria_menos_agrupada_ic": [
+                0.0116,
+                0.0282
+              ],
+              "roc_auc_oof_agrupada_registrada": 0.748,
+              "tiempo_s": 39.4
+            },
+            {
+              "papel": "rl_optimizada",
+              "modelo": "rl",
+              "calibracion": "platt",
+              "roc_auc_reservado": 0.7644,
+              "roc_auc_reservado_ic": [
+                0.7455,
+                0.7824
+              ],
+              "roc_auc_oof_agrupada_mismas_filas": 0.7431,
+              "roc_auc_oof_agrupada_mismas_filas_ic": [
+                0.7238,
+                0.7617
+              ],
+              "diferencia_aleatoria_menos_agrupada": 0.0213,
+              "diferencia_aleatoria_menos_agrupada_ic": [
+                0.0144,
+                0.0284
+              ],
+              "roc_auc_oof_agrupada_registrada": 0.7439,
+              "tiempo_s": 5.9
+            }
+          ]
+        }
+      }
+    },
+    {
+      "semana": 12,
+      "mejor_automl": "apilamiento",
+      "poblaciones": {
+        "principal": {
+          "oof_agrupada_de": "exp-2026-10-27-01",
+          "completa": {
+            "n": 17146,
+            "retiros": 2154,
+            "prevalencia": 0.1256
+          },
+          "entrenamiento_80": {
+            "n": 13716,
+            "retiros": 1723,
+            "prevalencia": 0.1256
+          },
+          "reservado_20": {
+            "n": 3430,
+            "retiros": 431,
+            "prevalencia": 0.1257
+          },
+          "estudiantes_en_ambos_lados": 266,
+          "modelos": [
+            {
+              "papel": "mejor_automl",
+              "modelo": "apilamiento",
+              "calibracion": "salida del metamodelo logístico, sin calibración adicional (D52)",
+              "roc_auc_reservado": 0.7249,
+              "roc_auc_reservado_ic": [
+                0.7013,
+                0.7497
+              ],
+              "roc_auc_oof_agrupada_mismas_filas": 0.7183,
+              "roc_auc_oof_agrupada_mismas_filas_ic": [
+                0.693,
+                0.7457
+              ],
+              "diferencia_aleatoria_menos_agrupada": 0.0066,
+              "diferencia_aleatoria_menos_agrupada_ic": [
+                -0.0047,
+                0.017
+              ],
+              "roc_auc_oof_agrupada_registrada": 0.7082,
+              "tiempo_s": 107.7
+            },
+            {
+              "papel": "rl_optimizada",
+              "modelo": "rl",
+              "calibracion": "isotonica",
+              "roc_auc_reservado": 0.7157,
+              "roc_auc_reservado_ic": [
+                0.6914,
+                0.7409
+              ],
+              "roc_auc_oof_agrupada_mismas_filas": 0.7023,
+              "roc_auc_oof_agrupada_mismas_filas_ic": [
+                0.6769,
+                0.728
+              ],
+              "diferencia_aleatoria_menos_agrupada": 0.0134,
+              "diferencia_aleatoria_menos_agrupada_ic": [
+                0.0018,
+                0.0254
+              ],
+              "roc_auc_oof_agrupada_registrada": 0.6956,
+              "tiempo_s": 5.3
+            }
+          ]
+        },
+        "con_fuga": {
+          "oof_agrupada_de": "exp-2026-10-29-01",
+          "completa": {
+            "n": 19534,
+            "retiros": 4542,
+            "prevalencia": 0.2325
+          },
+          "entrenamiento_80": {
+            "n": 15627,
+            "retiros": 3634,
+            "prevalencia": 0.2325
+          },
+          "reservado_20": {
+            "n": 3907,
+            "retiros": 908,
+            "prevalencia": 0.2324
+          },
+          "estudiantes_en_ambos_lados": 410,
+          "modelos": [
+            {
+              "papel": "mejor_automl",
+              "modelo": "apilamiento",
+              "calibracion": "salida del metamodelo logístico, sin calibración adicional (D52)",
+              "roc_auc_reservado": 0.8335,
+              "roc_auc_reservado_ic": [
+                0.8176,
+                0.8488
+              ],
+              "roc_auc_oof_agrupada_mismas_filas": 0.8219,
+              "roc_auc_oof_agrupada_mismas_filas_ic": [
+                0.8058,
+                0.8374
+              ],
+              "diferencia_aleatoria_menos_agrupada": 0.0115,
+              "diferencia_aleatoria_menos_agrupada_ic": [
+                0.0066,
+                0.0164
+              ],
+              "roc_auc_oof_agrupada_registrada": 0.8266,
+              "tiempo_s": 123.6
+            },
+            {
+              "papel": "rl_optimizada",
+              "modelo": "rl",
+              "calibracion": "isotonica",
+              "roc_auc_reservado": 0.8229,
+              "roc_auc_reservado_ic": [
+                0.8073,
+                0.8387
+              ],
+              "roc_auc_oof_agrupada_mismas_filas": 0.8121,
+              "roc_auc_oof_agrupada_mismas_filas_ic": [
+                0.7965,
+                0.8274
+              ],
+              "diferencia_aleatoria_menos_agrupada": 0.0109,
+              "diferencia_aleatoria_menos_agrupada_ic": [
+                0.0058,
+                0.0158
+              ],
+              "roc_auc_oof_agrupada_registrada": 0.8183,
+              "tiempo_s": 6.2
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "metricas_test": null,
+  "motivos_null": {
+    "metricas_test": "comprobación solo con las presentaciones de entrenamiento; no lee 2014J"
+  },
+  "entorno": {
+    "python": "3.13.3",
+    "pandas": "3.1.0",
+    "numpy": "2.5.4",
+    "pyarrow": "26.0.0",
+    "scikit-learn": "1.9.1",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.10",
+    "scipy": "1.18.1",
+    "pytest": "9.1.1"
+  },
+  "hardware": {
+    "procesador": "AMD Ryzen 7 4800H with Radeon Graphics",
+    "nucleos_fisicos": 8,
+    "nucleos_logicos": 16,
+    "memoria_gb": 15.4,
+    "sistema": "Windows 11"
+  },
+  "n_jobs": {
+    "valor": 8,
+    "nivel": "n_jobs actúa dentro de cada modelo: hilos de rf, xgb, lgbm y catboost. Los ensayos de Optuna, los pliegues, la calibración y el apilamiento se ejecutan en serie. rl (liblinear) usa un hilo; gb (OpenMP) y mlp (BLAS de numpy) usan el paralelismo interno de su biblioteca, que n_jobs no controla"
+  },
+  "pruebas": {
+    "informe": "pruebas/exp-2026-11-26-02_pruebas.xml",
+    "superadas": 241,
+    "fallidas": 0,
+    "omitidas": 0
+  },
+  "tiempo_ejecucion_s": 1013.0,
+  "figuras": []
+}

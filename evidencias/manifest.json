@@ -1,6 +1,6 @@
 {
-  "generado": "2026-11-26T17:23:05",
-  "commit": "bbad809",
+  "generado": "2026-11-26T17:25:39",
+  "commit": "c8934f6",
   "experimentos": [
     "experimentos/exp-2026-10-05-01.json",
     "experimentos/exp-2026-10-05-02.json",
@@ -20,7 +20,8 @@
     "experimentos/exp-2026-10-30-01.json",
     "experimentos/exp-2026-11-03-01.json",
     "experimentos/exp-2026-11-25-01.json",
-    "experimentos/exp-2026-11-26-01_preregistro.json"
+    "experimentos/exp-2026-11-26-01_preregistro.json",
+    "experimentos/exp-2026-11-26-02.json"
   ],
   "figuras": [
     {
@@ -471,6 +472,11 @@
       "archivo": "pruebas/exp-2026-11-25-01_pruebas.xml",
       "descripcion": "JUnit de todas las pruebas de ml/tests en el commit del experimento",
       "experimento": "exp-2026-11-25-01"
+    },
+    {
+      "archivo": "pruebas/exp-2026-11-26-02_pruebas.xml",
+      "descripcion": "JUnit de todas las pruebas de ml/tests en el commit del experimento",
+      "experimento": "exp-2026-11-26-02"
     }
   ],
   "usabilidad": []
