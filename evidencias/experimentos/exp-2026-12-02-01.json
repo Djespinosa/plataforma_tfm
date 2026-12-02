@@ -1,0 +1,2916 @@
+{
+  "id": "exp-2026-12-02-01",
+  "tipo": "diagnostico_prueba",
+  "fecha": "2026-12-02T16:09:14",
+  "commit": "39f8f0b",
+  "descripcion": "Diagnóstico exploratorio, posterior a la prueba, de la caída de sensibilidad de la RL desplegada de las OOF a 2014J en exp-2026-11-27-02 (mejor AutoML como contraste): escalones y empates de la probabilidad calibrada, desplazamiento de las puntuaciones sin calibrar y calibradas, prevalencia, escenarios contrafactuales descriptivos (a: umbral oficial; b: umbral sobre la puntuación sin calibrar; c: Platt ajustado con las OOF en las semanas con isotónica; d: transferencia de la tasa de alerta OOF), OOF pasadas por el calibrador final (dentro de la muestra), desglose CCC frente al resto y, en la semana 0, distribución de clics_ventana_4 y alertas que cambiarían al acotar los SHAP a ±5. No reentrena ni modifica paquetes; no sustituye a la evaluación. Configuración: configs/diagnostico_prueba.json.",
+  "posterior_a_prueba": true,
+  "exploratorio": true,
+  "evaluacion_de": "exp-2026-11-27-02",
+  "evaluacion_commit": "21c1ab4",
+  "plan_evaluacion": {
+    "preregistro": "exp-2026-11-27-01",
+    "archivo": "evidencias/experimentos/exp-2026-11-27-01_preregistro.json",
+    "sha256": "8d1ac157adfa351a01708bc42a440525950fd7c0707cf9e0b7964f2cb2775bd4",
+    "commit": "f737481"
+  },
+  "modo": "prueba",
+  "conjunto_evaluado": "2014J",
+  "experimentos": {
+    "principal": "exp-2026-10-27-01",
+    "con_sensibles": "exp-2026-10-28-01",
+    "modelo_final": "exp-2026-10-29-03",
+    "modelos_finales": "exp-2026-11-25-01",
+    "fuga": "exp-2026-10-29-01",
+    "shap_validacion": "exp-2026-10-29-02"
+  },
+  "configuracion": {
+    "nombre": "diagnostico_prueba",
+    "descripcion": "Diagnóstico exploratorio, posterior a la prueba, de la caída de sensibilidad de la RL desplegada de las OOF a 2014J en exp-2026-11-27-02 (mejor AutoML como contraste): escalones y empates de la probabilidad calibrada, desplazamiento de las puntuaciones sin calibrar y calibradas, prevalencia, escenarios contrafactuales descriptivos (a: umbral oficial; b: umbral sobre la puntuación sin calibrar; c: Platt ajustado con las OOF en las semanas con isotónica; d: transferencia de la tasa de alerta OOF), OOF pasadas por el calibrador final (dentro de la muestra), desglose CCC frente al resto y, en la semana 0, distribución de clics_ventana_4 y alertas que cambiarían al acotar los SHAP a ±5. No reentrena ni modifica paquetes; no sustituye a la evaluación.",
+    "evaluacion_de": "exp-2026-11-27-02",
+    "semanas": [
+      0,
+      4,
+      8,
+      12
+    ],
+    "sensibilidad_minima_oof": 0.7,
+    "cuantiles": [
+      0.01,
+      0.05,
+      0.1,
+      0.25,
+      0.5,
+      0.75,
+      0.9,
+      0.95,
+      0.99
+    ],
+    "extremos": {
+      "semana": 0,
+      "variable": "clics_ventana_4"
+    }
+  },
+  "dataset": {
+    "nombre": "OULAD",
+    "version": "2017",
+    "licencia": "CC BY 4.0 (Kuzilek et al., 2017)",
+    "tablas_usadas": [
+      "courses.csv",
+      "studentInfo.csv",
+      "studentRegistration.csv",
+      "assessments.csv",
+      "studentAssessment.csv",
+      "vle.csv",
+      "studentVle.csv"
+    ],
+    "sha256": {
+      "courses.csv": "4f16eee7454b15e109b0a21a0e43be820e6846ed6f9301bb7feb5ab5ad737a75",
+      "studentInfo.csv": "815fbc3e2de29f79900bc63f0345a35db62c9146afaa1d86e7107b8b3beffc60",
+      "studentRegistration.csv": "bbc87a0de1fe2a9ec6decce1ca6c1a02cf17b54ad3bdcc673fc6413b41c61d47",
+      "assessments.csv": "9ce92381e4a0ac457f8e251b2eb2c179ed51e023ab30d1d671a0268bd62316ba",
+      "studentAssessment.csv": "b1839e17618a5de36b6d189a242d3123f7939a56c8c9ccef0c17b9199c614a6b",
+      "vle.csv": "d7a146497edd0e47ef536144b58796c07b554002d3753e848b8e4cd8a56f4c38",
+      "studentVle.csv": "52668253d876c5becbcb72185977152700cecab2942aca807fecc3dd54b937f0"
+    },
+    "cortes_sha256": {
+      "semana_0.parquet": "52b64439f6601b04f27ddf878a4453c3e38af446c0d2c51b0eed73cb01b61a1c",
+      "semana_0_sin_exclusion_retirados.parquet": "798274d4b635d2b1f62e8450c765a8e8f63edae78aa60e58d7201996e2b249fa",
+      "semana_4.parquet": "1678b4c811fc1e676d757cae2eb782c38214c8b1aca27ae5912e0744217ee1ee",
+      "semana_4_sin_exclusion_retirados.parquet": "c50ad926b1ee0f925ae02c2365daf09beea1bd424cd1a030a6758e71f05d77bc",
+      "semana_8.parquet": "1fba8c215aa58b96b49096c36c69c52fce38ca755995cceccdc287c545e4f76e",
+      "semana_8_sin_exclusion_retirados.parquet": "90c9ecb741e1bbcec6160ab28d2ceca401056fdf663c559c68276b6e54f5ce55",
+      "semana_12.parquet": "aea7eba703e29f0412746b681fa91226e88942059e0d75e890028640029ad8cf",
+      "semana_12_sin_exclusion_retirados.parquet": "62e25614364486baf1f643e5c5df3ad6bba959eb28eee5ee40f52fd5f3f54c68"
+    }
+  },
+  "evaluado_en_prueba": true,
+  "advertencia": "Diagnóstico exploratorio posterior a la prueba. El resultado oficial es el de exp-2026-11-27-02; ningún escenario es un resultado alternativo ni puede presentarse como cumplimiento del objetivo general. Sin reentrenar ni modificar paquetes. Sin interpretación",
+  "definiciones": {
+    "escalones": "valores distintos de la probabilidad calibrada; valor_inferior/valor_superior: el valor distinto observado en prueba inmediatamente por debajo/encima del umbral; en las OOF, p_<modelo> mezcla los 5 calibradores anidados de los pliegues",
+    "percentil_umbral": "porcentaje de valores por debajo del umbral (100 − tasa de alerta × 100)",
+    "puntuacion_sin_calibrar": "probabilidad del modelo base sin calibrar (en las OOF, la de los modelos de cada pliegue; en prueba, la del modelo final)",
+    "intervalos": "sin IC: estimaciones puntuales descriptivas"
+  },
+  "momentos": [
+    {
+      "semana": 0,
+      "mejor_automl": "apilamiento",
+      "prevalencia": {
+        "oof": 0.2161,
+        "prueba": 0.2775,
+        "n_oof": 19023,
+        "n_prueba": 10147
+      },
+      "modelos": {
+        "rl_desplegada": {
+          "modelo": "rl",
+          "calibracion": "isotonica",
+          "umbral_oficial": 0.213612,
+          "umbral_oficial_exacto": 0.21361185983827494,
+          "roc_auc_oof": 0.6456,
+          "roc_auc_prueba": 0.6736,
+          "escalones": {
+            "distintos_oof": 194,
+            "distintos_prueba": 83,
+            "niveles_calibrador_final": 36,
+            "umbral_es_nivel_del_calibrador_final": false,
+            "prueba_en_umbral": 0.0,
+            "oof_en_umbral": 0.0341,
+            "valor_inferior": 0.20800696257615317,
+            "prueba_en_valor_inferior": 0.0434,
+            "valor_superior": 0.2149122807017544,
+            "prueba_en_valor_superior": 0.0092
+          },
+          "desplazamiento": {
+            "sin_calibrar": {
+              "umbral": 0.1815457784622344,
+              "oof": {
+                "n": 19023,
+                "faltantes": 0,
+                "media": 0.202739,
+                "min": 4.283732744782212e-08,
+                "max": 0.998426837209178,
+                "cuantiles": {
+                  "0.01": 0.03604601789276521,
+                  "0.05": 0.06212236469166197,
+                  "0.1": 0.08345163374396031,
+                  "0.25": 0.13030505318469043,
+                  "0.5": 0.1880448994421165,
+                  "0.75": 0.2603253365557229,
+                  "0.9": 0.3394018680413357,
+                  "0.95": 0.3932890496089785,
+                  "0.99": 0.5031492935596064
+                },
+                "percentil_umbral": 47.24
+              },
+              "prueba": {
+                "n": 10147,
+                "faltantes": 0,
+                "media": 0.196515,
+                "min": 1.6322163244020454e-172,
+                "max": 0.7872956167383033,
+                "cuantiles": {
+                  "0.01": 6.298654191449126e-34,
+                  "0.05": 7.329916711011079e-07,
+                  "0.1": 0.03870335803709835,
+                  "0.25": 0.1079334783029301,
+                  "0.5": 0.17756706823909293,
+                  "0.75": 0.27211071326321923,
+                  "0.9": 0.3705112178918839,
+                  "0.95": 0.43160383132422664,
+                  "0.99": 0.5484811938068562
+                },
+                "percentil_umbral": 51.21
+              }
+            },
+            "calibrada": {
+              "umbral": 0.21361185983827494,
+              "oof": {
+                "n": 19023,
+                "faltantes": 0,
+                "media": 0.221068,
+                "min": 0.0,
+                "max": 0.625,
+                "cuantiles": {
+                  "0.01": 0.09068219633943428,
+                  "0.05": 0.12049549549549549,
+                  "0.1": 0.1338531513970111,
+                  "0.25": 0.14750762970498474,
+                  "0.5": 0.21766561514195584,
+                  "0.75": 0.2765676567656765,
+                  "0.9": 0.3186646433990895,
+                  "0.95": 0.35060975609756095,
+                  "0.99": 0.4672897196261682
+                },
+                "percentil_umbral": 46.51
+              },
+              "prueba": {
+                "n": 10147,
+                "faltantes": 0,
+                "media": 0.208904,
+                "min": 0.0,
+                "max": 0.6666666666666666,
+                "cuantiles": {
+                  "0.01": 0.0,
+                  "0.05": 0.0,
+                  "0.1": 0.08313679245283018,
+                  "0.25": 0.13172043010752688,
+                  "0.5": 0.19694072657743786,
+                  "0.75": 0.2790808999521302,
+                  "0.9": 0.36270190895741555,
+                  "0.95": 0.43842364532019706,
+                  "0.99": 0.5
+                },
+                "percentil_umbral": 55.37
+              }
+            }
+          },
+          "calibrador_final_en_oof": {
+            "umbral": 0.213612,
+            "umbral_exacto": 0.21361185983827494,
+            "sensibilidad": 0.6463,
+            "precision": 0.2967,
+            "tasa_alerta": 0.4708,
+            "tasa_falsos_positivos": 0.4224,
+            "matriz_confusion": [
+              [
+                8613,
+                6299
+              ],
+              [
+                1454,
+                2657
+              ]
+            ],
+            "desglose": {
+              "CCC": {
+                "umbral": 0.213612,
+                "umbral_exacto": 0.21361185983827494,
+                "sensibilidad": 0.8676,
+                "precision": 0.4234,
+                "tasa_alerta": 0.7618,
+                "tasa_falsos_positivos": 0.6992,
+                "matriz_confusion": [
+                  [
+                    311,
+                    723
+                  ],
+                  [
+                    81,
+                    531
+                  ]
+                ],
+                "n": 1646,
+                "prevalencia": 0.3718
+              },
+              "resto": {
+                "umbral": 0.213612,
+                "umbral_exacto": 0.21361185983827494,
+                "sensibilidad": 0.6076,
+                "precision": 0.276,
+                "tasa_alerta": 0.4432,
+                "tasa_falsos_positivos": 0.4018,
+                "matriz_confusion": [
+                  [
+                    8302,
+                    5576
+                  ],
+                  [
+                    1373,
+                    2126
+                  ]
+                ],
+                "n": 17377,
+                "prevalencia": 0.2014
+              }
+            },
+            "x_thresholds_entre_oof": true,
+            "entrada_calibrador": "log-odds (decision_function)",
+            "nota": "OOF sin calibrar de entrenamiento (de los modelos de cada pliegue, en la entrada_calibrador) pasadas por el calibrador del modelo final, con el umbral oficial. El calibrador final se ajustó con esas mismas OOF (CalibratedClassifierCV ensemble=False, D54): es una medida dentro de la muestra. Propósito: separar el efecto del cambio de calibrador (5 calibradores anidados → 1 final) del efecto de la cohorte"
+          },
+          "escenarios": {
+            "a_umbral_oficial": {
+              "umbral": 0.213612,
+              "umbral_exacto": 0.21361185983827494,
+              "sensibilidad": 0.6399,
+              "precision": 0.3979,
+              "tasa_alerta": 0.4463,
+              "tasa_falsos_positivos": 0.372,
+              "matriz_confusion": [
+                [
+                  4604,
+                  2727
+                ],
+                [
+                  1014,
+                  1802
+                ]
+              ],
+              "desglose": {
+                "CCC": {
+                  "umbral": 0.213612,
+                  "umbral_exacto": 0.21361185983827494,
+                  "sensibilidad": 0.9783,
+                  "precision": 0.3817,
+                  "tasa_alerta": 0.9492,
+                  "tasa_falsos_positivos": 0.9321,
+                  "matriz_confusion": [
+                    [
+                      96,
+                      1317
+                    ],
+                    [
+                      18,
+                      813
+                    ]
+                  ],
+                  "n": 2244,
+                  "prevalencia": 0.3703
+                },
+                "resto": {
+                  "umbral": 0.213612,
+                  "umbral_exacto": 0.21361185983827494,
+                  "sensibilidad": 0.4982,
+                  "precision": 0.4123,
+                  "tasa_alerta": 0.3036,
+                  "tasa_falsos_positivos": 0.2383,
+                  "matriz_confusion": [
+                    [
+                      4508,
+                      1410
+                    ],
+                    [
+                      996,
+                      989
+                    ]
+                  ],
+                  "n": 7903,
+                  "prevalencia": 0.2512
+                }
+              },
+              "brier": 0.1899,
+              "media_p": 0.2089,
+              "reproduce_evaluacion": true
+            },
+            "b_umbral_sin_calibrar": {
+              "umbral": 0.181546,
+              "umbral_exacto": 0.1815457784622344,
+              "sensibilidad": 0.68,
+              "precision": 0.3868,
+              "tasa_alerta": 0.4879,
+              "tasa_falsos_positivos": 0.4141,
+              "matriz_confusion": [
+                [
+                  4295,
+                  3036
+                ],
+                [
+                  901,
+                  1915
+                ]
+              ],
+              "desglose": {
+                "CCC": {
+                  "umbral": 0.181546,
+                  "umbral_exacto": 0.1815457784622344,
+                  "sensibilidad": 0.9868,
+                  "precision": 0.3786,
+                  "tasa_alerta": 0.9652,
+                  "tasa_falsos_positivos": 0.9526,
+                  "matriz_confusion": [
+                    [
+                      67,
+                      1346
+                    ],
+                    [
+                      11,
+                      820
+                    ]
+                  ],
+                  "n": 2244,
+                  "prevalencia": 0.3703
+                },
+                "resto": {
+                  "umbral": 0.181546,
+                  "umbral_exacto": 0.1815457784622344,
+                  "sensibilidad": 0.5516,
+                  "precision": 0.3932,
+                  "tasa_alerta": 0.3524,
+                  "tasa_falsos_positivos": 0.2856,
+                  "matriz_confusion": [
+                    [
+                      4228,
+                      1690
+                    ],
+                    [
+                      890,
+                      1095
+                    ]
+                  ],
+                  "n": 7903,
+                  "prevalencia": 0.2512
+                }
+              },
+              "punto_operacion_oof": {
+                "umbral": 0.181546,
+                "umbral_exacto": 0.1815457784622344,
+                "sensibilidad": 0.7001,
+                "precision": 0.2868,
+                "tasa_alerta": 0.5276,
+                "tasa_falsos_positivos": 0.48,
+                "matriz_confusion": [
+                  [
+                    7754,
+                    7158
+                  ],
+                  [
+                    1233,
+                    2878
+                  ]
+                ]
+              }
+            },
+            "c_platt": {
+              "umbral": 0.202026,
+              "umbral_exacto": 0.2020261257929552,
+              "sensibilidad": 0.68,
+              "precision": 0.3868,
+              "tasa_alerta": 0.4879,
+              "tasa_falsos_positivos": 0.4141,
+              "matriz_confusion": [
+                [
+                  4295,
+                  3036
+                ],
+                [
+                  901,
+                  1915
+                ]
+              ],
+              "desglose": {
+                "CCC": {
+                  "umbral": 0.202026,
+                  "umbral_exacto": 0.2020261257929552,
+                  "sensibilidad": 0.9868,
+                  "precision": 0.3786,
+                  "tasa_alerta": 0.9652,
+                  "tasa_falsos_positivos": 0.9526,
+                  "matriz_confusion": [
+                    [
+                      67,
+                      1346
+                    ],
+                    [
+                      11,
+                      820
+                    ]
+                  ],
+                  "n": 2244,
+                  "prevalencia": 0.3703
+                },
+                "resto": {
+                  "umbral": 0.202026,
+                  "umbral_exacto": 0.2020261257929552,
+                  "sensibilidad": 0.5516,
+                  "precision": 0.3932,
+                  "tasa_alerta": 0.3524,
+                  "tasa_falsos_positivos": 0.2856,
+                  "matriz_confusion": [
+                    [
+                      4228,
+                      1690
+                    ],
+                    [
+                      890,
+                      1095
+                    ]
+                  ],
+                  "n": 7903,
+                  "prevalencia": 0.2512
+                }
+              },
+              "brier": 0.191,
+              "media_p": 0.2065,
+              "punto_operacion_oof": {
+                "umbral": 0.202026,
+                "umbral_exacto": 0.2020261257929552,
+                "sensibilidad": 0.7001,
+                "precision": 0.2868,
+                "tasa_alerta": 0.5276,
+                "tasa_falsos_positivos": 0.48,
+                "matriz_confusion": [
+                  [
+                    7754,
+                    7158
+                  ],
+                  [
+                    1233,
+                    2878
+                  ]
+                ]
+              },
+              "platt": {
+                "a": -0.7918341585750961,
+                "b": 0.18124815577378514
+              },
+              "alertas_identicas_a_b": true,
+              "nota": "Platt ajustado solo con las OOF sin calibrar de entrenamiento (log-odds de los modelos de cada pliegue; _SigmoidCalibration de scikit-learn, el de CalibratedClassifierCV method='sigmoid') y aplicado a los log-odds del modelo final; umbral D45 sobre esas OOF calibradas con Platt. Es monótono en la puntuación sin calibrar: equivale a (b) en sensibilidad, precisión y tasa de alerta; solo cambian el Brier y la calibración. Sin reentrenar ningún modelo"
+            },
+            "d_tasa_alerta_oof": {
+              "umbral": 0.196941,
+              "umbral_exacto": 0.19694072657743786,
+              "sensibilidad": 0.6982,
+              "precision": 0.3792,
+              "tasa_alerta": 0.511,
+              "tasa_falsos_positivos": 0.4391,
+              "matriz_confusion": [
+                [
+                  4112,
+                  3219
+                ],
+                [
+                  850,
+                  1966
+                ]
+              ],
+              "desglose": {
+                "CCC": {
+                  "umbral": 0.196941,
+                  "umbral_exacto": 0.19694072657743786,
+                  "sensibilidad": 0.9904,
+                  "precision": 0.3767,
+                  "tasa_alerta": 0.9737,
+                  "tasa_falsos_positivos": 0.9639,
+                  "matriz_confusion": [
+                    [
+                      51,
+                      1362
+                    ],
+                    [
+                      8,
+                      823
+                    ]
+                  ],
+                  "n": 2244,
+                  "prevalencia": 0.3703
+                },
+                "resto": {
+                  "umbral": 0.196941,
+                  "umbral_exacto": 0.19694072657743786,
+                  "sensibilidad": 0.5758,
+                  "precision": 0.381,
+                  "tasa_alerta": 0.3796,
+                  "tasa_falsos_positivos": 0.3138,
+                  "matriz_confusion": [
+                    [
+                      4061,
+                      1857
+                    ],
+                    [
+                      842,
+                      1143
+                    ]
+                  ],
+                  "n": 7903,
+                  "prevalencia": 0.2512
+                }
+              },
+              "tasa_alerta_oof": 0.5349,
+              "nota": "umbral = valor observado de la probabilidad calibrada en prueba cuya tasa de alerta es la más cercana a la OOF; usa las puntuaciones de prueba"
+            }
+          },
+          "motivos_null": {}
+        },
+        "mejor_automl": {
+          "modelo": "apilamiento",
+          "calibracion": null,
+          "umbral_oficial": 0.193416,
+          "umbral_oficial_exacto": 0.19341554107072997,
+          "roc_auc_oof": 0.6507,
+          "roc_auc_prueba": 0.6839,
+          "escalones": {
+            "distintos_oof": 18822,
+            "distintos_prueba": 10049,
+            "niveles_calibrador_final": null,
+            "umbral_es_nivel_del_calibrador_final": null,
+            "prueba_en_umbral": 0.0,
+            "oof_en_umbral": 0.0001,
+            "valor_inferior": 0.1934110430434399,
+            "prueba_en_valor_inferior": 0.0001,
+            "valor_superior": 0.19342607025558275,
+            "prueba_en_valor_superior": 0.0001
+          },
+          "desplazamiento": {
+            "sin_calibrar": null,
+            "calibrada": {
+              "umbral": 0.19341554107072997,
+              "oof": {
+                "n": 19023,
+                "faltantes": 0,
+                "media": 0.214838,
+                "min": 0.06411839016664343,
+                "max": 0.6429706425818484,
+                "cuantiles": {
+                  "0.01": 0.09582656135817243,
+                  "0.05": 0.11186056672431444,
+                  "0.1": 0.1230462771805166,
+                  "0.25": 0.14788616754740352,
+                  "0.5": 0.19878992575678497,
+                  "0.75": 0.263862437571284,
+                  "0.9": 0.3324303824385249,
+                  "0.95": 0.3755953488037662,
+                  "0.99": 0.45060888105681596
+                },
+                "percentil_umbral": 47.23
+              },
+              "prueba": {
+                "n": 10147,
+                "faltantes": 0,
+                "media": 0.202536,
+                "min": 0.058019890340701805,
+                "max": 0.7098108883334902,
+                "cuantiles": {
+                  "0.01": 0.07829473990488432,
+                  "0.05": 0.08993550303000941,
+                  "0.1": 0.09849307489372115,
+                  "0.25": 0.12600360654294004,
+                  "0.5": 0.18233864185407178,
+                  "0.75": 0.2536194509975614,
+                  "0.9": 0.3390692793683942,
+                  "0.95": 0.3945087408839059,
+                  "0.99": 0.5076912013663233
+                },
+                "percentil_umbral": 54.77
+              }
+            }
+          },
+          "calibrador_final_en_oof": null,
+          "escenarios": {
+            "a_umbral_oficial": {
+              "umbral": 0.193416,
+              "umbral_exacto": 0.19341554107072997,
+              "sensibilidad": 0.6523,
+              "precision": 0.4003,
+              "tasa_alerta": 0.4523,
+              "tasa_falsos_positivos": 0.3754,
+              "matriz_confusion": [
+                [
+                  4579,
+                  2752
+                ],
+                [
+                  979,
+                  1837
+                ]
+              ],
+              "desglose": {
+                "CCC": {
+                  "umbral": 0.193416,
+                  "umbral_exacto": 0.19341554107072997,
+                  "sensibilidad": 0.8688,
+                  "precision": 0.4034,
+                  "tasa_alerta": 0.7977,
+                  "tasa_falsos_positivos": 0.7558,
+                  "matriz_confusion": [
+                    [
+                      345,
+                      1068
+                    ],
+                    [
+                      109,
+                      722
+                    ]
+                  ],
+                  "n": 2244,
+                  "prevalencia": 0.3703
+                },
+                "resto": {
+                  "umbral": 0.193416,
+                  "umbral_exacto": 0.19341554107072997,
+                  "sensibilidad": 0.5617,
+                  "precision": 0.3984,
+                  "tasa_alerta": 0.3542,
+                  "tasa_falsos_positivos": 0.2846,
+                  "matriz_confusion": [
+                    [
+                      4234,
+                      1684
+                    ],
+                    [
+                      870,
+                      1115
+                    ]
+                  ],
+                  "n": 7903,
+                  "prevalencia": 0.2512
+                }
+              },
+              "brier": 0.1892,
+              "media_p": 0.2025,
+              "reproduce_evaluacion": true
+            },
+            "b_umbral_sin_calibrar": null,
+            "c_platt": null,
+            "d_tasa_alerta_oof": {
+              "umbral": 0.176316,
+              "umbral_exacto": 0.17631625585077343,
+              "sensibilidad": 0.7159,
+              "precision": 0.3765,
+              "tasa_alerta": 0.5277,
+              "tasa_falsos_positivos": 0.4555,
+              "matriz_confusion": [
+                [
+                  3992,
+                  3339
+                ],
+                [
+                  800,
+                  2016
+                ]
+              ],
+              "desglose": {
+                "CCC": {
+                  "umbral": 0.176316,
+                  "umbral_exacto": 0.17631625585077343,
+                  "sensibilidad": 0.9242,
+                  "precision": 0.392,
+                  "tasa_alerta": 0.873,
+                  "tasa_falsos_positivos": 0.8429,
+                  "matriz_confusion": [
+                    [
+                      222,
+                      1191
+                    ],
+                    [
+                      63,
+                      768
+                    ]
+                  ],
+                  "n": 2244,
+                  "prevalencia": 0.3703
+                },
+                "resto": {
+                  "umbral": 0.176316,
+                  "umbral_exacto": 0.17631625585077343,
+                  "sensibilidad": 0.6287,
+                  "precision": 0.3675,
+                  "tasa_alerta": 0.4297,
+                  "tasa_falsos_positivos": 0.363,
+                  "matriz_confusion": [
+                    [
+                      3770,
+                      2148
+                    ],
+                    [
+                      737,
+                      1248
+                    ]
+                  ],
+                  "n": 7903,
+                  "prevalencia": 0.2512
+                }
+              },
+              "tasa_alerta_oof": 0.5277,
+              "nota": "umbral = valor observado de la probabilidad calibrada en prueba cuya tasa de alerta es la más cercana a la OOF; usa las puntuaciones de prueba"
+            }
+          },
+          "motivos_null": {
+            "b_umbral_sin_calibrar": "apilamiento: sin calibración (D52), la puntuación sin calibrar es la calibrada",
+            "c_platt": "apilamiento: sin calibración (D52), la puntuación sin calibrar es la calibrada",
+            "calibrador_final_en_oof": "apilamiento: sin calibrador (D52)"
+          }
+        }
+      },
+      "extremos": {
+        "variable": "clics_ventana_4",
+        "sin_escalar": {
+          "oof": {
+            "n": 19023,
+            "faltantes": 0,
+            "media": 0.000578,
+            "min": 0.0,
+            "max": 11.0,
+            "cuantiles": {
+              "0.01": 0.0,
+              "0.05": 0.0,
+              "0.1": 0.0,
+              "0.25": 0.0,
+              "0.5": 0.0,
+              "0.75": 0.0,
+              "0.9": 0.0,
+              "0.95": 0.0,
+              "0.99": 0.0
+            }
+          },
+          "prueba": {
+            "n": 10147,
+            "faltantes": 0,
+            "media": 4.454026,
+            "min": 0.0,
+            "max": 592.0,
+            "cuantiles": {
+              "0.01": 0.0,
+              "0.05": 0.0,
+              "0.1": 0.0,
+              "0.25": 0.0,
+              "0.5": 0.0,
+              "0.75": 0.0,
+              "0.9": 2.0,
+              "0.95": 19.0,
+              "0.99": 112.07999999999811
+            }
+          }
+        },
+        "escalada": {
+          "oof": {
+            "n": 19023,
+            "faltantes": 0,
+            "media": -0.0,
+            "min": -0.007250566019403197,
+            "max": 137.9202668210876,
+            "cuantiles": {
+              "0.01": -0.007250566019403197,
+              "0.05": -0.007250566019403197,
+              "0.1": -0.007250566019403197,
+              "0.25": -0.007250566019403197,
+              "0.5": -0.007250566019403197,
+              "0.75": -0.007250566019403197,
+              "0.9": -0.007250566019403197,
+              "0.95": -0.007250566019403197,
+              "0.99": -0.007250566019403197
+            }
+          },
+          "prueba": {
+            "n": 10147,
+            "faltantes": 0,
+            "media": 55.841179,
+            "min": -0.007250566019403197,
+            "max": 7423.00095790374,
+            "cuantiles": {
+              "0.01": -0.007250566019403197,
+              "0.05": -0.007250566019403197,
+              "0.1": -0.007250566019403197,
+              "0.25": -0.007250566019403197,
+              "0.5": -0.007250566019403197,
+              "0.75": -0.007250566019403197,
+              "0.9": 25.070479868000053,
+              "0.95": 238.23118855716544,
+              "0.99": 1405.3487629564072
+            }
+          },
+          "escalador": "el del preprocesado del modelo final (ajustado con todo el entrenamiento)"
+        },
+        "fuera_de_rango_entrenamiento": {
+          "min_entrenamiento": 0.0,
+          "max_entrenamiento": 11.0,
+          "por_encima": 646,
+          "por_debajo": 0,
+          "proporcion": 0.0637
+        },
+        "filas_con_extremo_en_la_variable": 754,
+        "con_extremos_en_la_evaluacion": 758,
+        "recorte": {
+          "limite": 5.0,
+          "filas_con_extremo": 758,
+          "alertadas": 4529,
+          "cambian_al_acotar": 0,
+          "dejan_de_alertar": 0,
+          "pasan_a_alertar": 0,
+          "nota": "contrafactual: cada SHAP acotado a ±límite frente al mismo umbral en Σ SHAP; no es un modelo alternativo"
+        }
+      }
+    },
+    {
+      "semana": 4,
+      "mejor_automl": "catboost",
+      "prevalencia": {
+        "oof": 0.1814,
+        "prueba": 0.1856,
+        "n_oof": 18304,
+        "n_prueba": 9124
+      },
+      "modelos": {
+        "rl_desplegada": {
+          "modelo": "rl",
+          "calibracion": "platt",
+          "umbral_oficial": 0.150952,
+          "umbral_oficial_exacto": 0.1509521567841299,
+          "roc_auc_oof": 0.6775,
+          "roc_auc_prueba": 0.6856,
+          "escalones": {
+            "distintos_oof": 18285,
+            "distintos_prueba": 9122,
+            "niveles_calibrador_final": null,
+            "umbral_es_nivel_del_calibrador_final": null,
+            "prueba_en_umbral": 0.0,
+            "oof_en_umbral": 0.0001,
+            "valor_inferior": 0.15093206088442684,
+            "prueba_en_valor_inferior": 0.0001,
+            "valor_superior": 0.1509573113858092,
+            "prueba_en_valor_superior": 0.0001
+          },
+          "desplazamiento": {
+            "sin_calibrar": {
+              "umbral": 0.44293732318817136,
+              "oof": {
+                "n": 18304,
+                "faltantes": 0,
+                "media": 0.460892,
+                "min": 0.0005262576960734725,
+                "max": 0.9482350779665554,
+                "cuantiles": {
+                  "0.01": 0.1569183130282377,
+                  "0.05": 0.2429093179169362,
+                  "0.1": 0.2833375469426045,
+                  "0.25": 0.3483029793135718,
+                  "0.5": 0.43675343862537275,
+                  "0.75": 0.5551612423310434,
+                  "0.9": 0.6965313535429594,
+                  "0.95": 0.7563712633428008,
+                  "0.99": 0.8473827100601683
+                },
+                "percentil_umbral": 51.55
+              },
+              "prueba": {
+                "n": 9124,
+                "faltantes": 0,
+                "media": 0.432301,
+                "min": 0.06513286631644585,
+                "max": 0.9960392245883295,
+                "cuantiles": {
+                  "0.01": 0.17892370420874437,
+                  "0.05": 0.23524788965490975,
+                  "0.1": 0.26568573909878324,
+                  "0.25": 0.32899527259531647,
+                  "0.5": 0.4162299315385223,
+                  "0.75": 0.5137355861511042,
+                  "0.9": 0.6299788972840749,
+                  "0.95": 0.7083815591366609,
+                  "0.99": 0.8013779321061625
+                },
+                "percentil_umbral": 57.53
+              }
+            },
+            "calibrada": {
+              "umbral": 0.1509521567841299,
+              "oof": {
+                "n": 18304,
+                "faltantes": 0,
+                "media": 0.176374,
+                "min": 0.0001265750757281047,
+                "max": 0.7536765897450408,
+                "cuantiles": {
+                  "0.01": 0.045975227420102134,
+                  "0.05": 0.07539828557665716,
+                  "0.1": 0.08863460894794636,
+                  "0.25": 0.11189597435644019,
+                  "0.5": 0.1497055669771318,
+                  "0.75": 0.215273799449558,
+                  "0.9": 0.3111303584872798,
+                  "0.95": 0.36996215991560527,
+                  "0.99": 0.4866352732671277
+                },
+                "percentil_umbral": 50.64
+              },
+              "prueba": {
+                "n": 9124,
+                "faltantes": 0,
+                "media": 0.162215,
+                "min": 0.018742327080645084,
+                "max": 0.9746725483410494,
+                "cuantiles": {
+                  "0.01": 0.05220798966902872,
+                  "0.05": 0.07052227038129623,
+                  "0.1": 0.08106552890649094,
+                  "0.25": 0.10473393146915425,
+                  "0.5": 0.14210826784183384,
+                  "0.75": 0.19268565788424513,
+                  "0.9": 0.27102115461752274,
+                  "0.95": 0.3408890019141523,
+                  "0.99": 0.45312369734953367
+                },
+                "percentil_umbral": 55.15
+              }
+            }
+          },
+          "calibrador_final_en_oof": {
+            "umbral": 0.150952,
+            "umbral_exacto": 0.1509521567841299,
+            "sensibilidad": 0.7226,
+            "precision": 0.259,
+            "tasa_alerta": 0.5061,
+            "tasa_falsos_positivos": 0.4582,
+            "matriz_confusion": [
+              [
+                8119,
+                6865
+              ],
+              [
+                921,
+                2399
+              ]
+            ],
+            "desglose": {
+              "CCC": {
+                "umbral": 0.150952,
+                "umbral_exacto": 0.1509521567841299,
+                "sensibilidad": 0.963,
+                "precision": 0.359,
+                "tasa_alerta": 0.8238,
+                "tasa_falsos_positivos": 0.762,
+                "matriz_confusion": [
+                  [
+                    247,
+                    791
+                  ],
+                  [
+                    17,
+                    443
+                  ]
+                ],
+                "n": 1498,
+                "prevalencia": 0.3071
+              },
+              "resto": {
+                "umbral": 0.150952,
+                "umbral_exacto": 0.1509521567841299,
+                "sensibilidad": 0.6839,
+                "precision": 0.2436,
+                "tasa_alerta": 0.4778,
+                "tasa_falsos_positivos": 0.4355,
+                "matriz_confusion": [
+                  [
+                    7872,
+                    6074
+                  ],
+                  [
+                    904,
+                    1956
+                  ]
+                ],
+                "n": 16806,
+                "prevalencia": 0.1702
+              }
+            },
+            "x_thresholds_entre_oof": null,
+            "entrada_calibrador": "log-odds (decision_function)",
+            "nota": "OOF sin calibrar de entrenamiento (de los modelos de cada pliegue, en la entrada_calibrador) pasadas por el calibrador del modelo final, con el umbral oficial. El calibrador final se ajustó con esas mismas OOF (CalibratedClassifierCV ensemble=False, D54): es una medida dentro de la muestra. Propósito: separar el efecto del cambio de calibrador (5 calibradores anidados → 1 final) del efecto de la cohorte"
+          },
+          "escenarios": {
+            "a_umbral_oficial": {
+              "umbral": 0.150952,
+              "umbral_exacto": 0.1509521567841299,
+              "sensibilidad": 0.6675,
+              "precision": 0.2761,
+              "tasa_alerta": 0.4485,
+              "tasa_falsos_positivos": 0.3986,
+              "matriz_confusion": [
+                [
+                  4469,
+                  2962
+                ],
+                [
+                  563,
+                  1130
+                ]
+              ],
+              "desglose": {
+                "CCC": {
+                  "umbral": 0.150952,
+                  "umbral_exacto": 0.1509521567841299,
+                  "sensibilidad": 0.7965,
+                  "precision": 0.3641,
+                  "tasa_alerta": 0.6263,
+                  "tasa_falsos_positivos": 0.5581,
+                  "matriz_confusion": [
+                    [
+                      628,
+                      793
+                    ],
+                    [
+                      116,
+                      454
+                    ]
+                  ],
+                  "n": 1991,
+                  "prevalencia": 0.2863
+                },
+                "resto": {
+                  "umbral": 0.150952,
+                  "umbral_exacto": 0.1509521567841299,
+                  "sensibilidad": 0.602,
+                  "precision": 0.2376,
+                  "tasa_alerta": 0.3989,
+                  "tasa_falsos_positivos": 0.3609,
+                  "matriz_confusion": [
+                    [
+                      3841,
+                      2169
+                    ],
+                    [
+                      447,
+                      676
+                    ]
+                  ],
+                  "n": 7133,
+                  "prevalencia": 0.1574
+                }
+              },
+              "brier": 0.1398,
+              "media_p": 0.1622,
+              "reproduce_evaluacion": true
+            },
+            "b_umbral_sin_calibrar": {
+              "umbral": 0.442937,
+              "umbral_exacto": 0.44293732318817136,
+              "sensibilidad": 0.6491,
+              "precision": 0.2836,
+              "tasa_alerta": 0.4247,
+              "tasa_falsos_positivos": 0.3736,
+              "matriz_confusion": [
+                [
+                  4655,
+                  2776
+                ],
+                [
+                  594,
+                  1099
+                ]
+              ],
+              "desglose": {
+                "CCC": {
+                  "umbral": 0.442937,
+                  "umbral_exacto": 0.44293732318817136,
+                  "sensibilidad": 0.7789,
+                  "precision": 0.3709,
+                  "tasa_alerta": 0.6012,
+                  "tasa_falsos_positivos": 0.5299,
+                  "matriz_confusion": [
+                    [
+                      668,
+                      753
+                    ],
+                    [
+                      126,
+                      444
+                    ]
+                  ],
+                  "n": 1991,
+                  "prevalencia": 0.2863
+                },
+                "resto": {
+                  "umbral": 0.442937,
+                  "umbral_exacto": 0.44293732318817136,
+                  "sensibilidad": 0.5833,
+                  "precision": 0.2446,
+                  "tasa_alerta": 0.3754,
+                  "tasa_falsos_positivos": 0.3366,
+                  "matriz_confusion": [
+                    [
+                      3987,
+                      2023
+                    ],
+                    [
+                      468,
+                      655
+                    ]
+                  ],
+                  "n": 7133,
+                  "prevalencia": 0.1574
+                }
+              },
+              "punto_operacion_oof": {
+                "umbral": 0.442937,
+                "umbral_exacto": 0.44293732318817136,
+                "sensibilidad": 0.7015,
+                "precision": 0.2626,
+                "tasa_alerta": 0.4845,
+                "tasa_falsos_positivos": 0.4364,
+                "matriz_confusion": [
+                  [
+                    8445,
+                    6539
+                  ],
+                  [
+                    991,
+                    2329
+                  ]
+                ]
+              }
+            },
+            "c_platt": null,
+            "d_tasa_alerta_oof": {
+              "umbral": 0.143135,
+              "umbral_exacto": 0.14313537274648955,
+              "sensibilidad": 0.7035,
+              "precision": 0.2644,
+              "tasa_alerta": 0.4936,
+              "tasa_falsos_positivos": 0.4458,
+              "matriz_confusion": [
+                [
+                  4118,
+                  3313
+                ],
+                [
+                  502,
+                  1191
+                ]
+              ],
+              "desglose": {
+                "CCC": {
+                  "umbral": 0.143135,
+                  "umbral_exacto": 0.14313537274648955,
+                  "sensibilidad": 0.8211,
+                  "precision": 0.354,
+                  "tasa_alerta": 0.664,
+                  "tasa_falsos_positivos": 0.601,
+                  "matriz_confusion": [
+                    [
+                      567,
+                      854
+                    ],
+                    [
+                      102,
+                      468
+                    ]
+                  ],
+                  "n": 1991,
+                  "prevalencia": 0.2863
+                },
+                "resto": {
+                  "umbral": 0.143135,
+                  "umbral_exacto": 0.14313537274648955,
+                  "sensibilidad": 0.6438,
+                  "precision": 0.2272,
+                  "tasa_alerta": 0.4461,
+                  "tasa_falsos_positivos": 0.4092,
+                  "matriz_confusion": [
+                    [
+                      3551,
+                      2459
+                    ],
+                    [
+                      400,
+                      723
+                    ]
+                  ],
+                  "n": 7133,
+                  "prevalencia": 0.1574
+                }
+              },
+              "tasa_alerta_oof": 0.4936,
+              "nota": "umbral = valor observado de la probabilidad calibrada en prueba cuya tasa de alerta es la más cercana a la OOF; usa las puntuaciones de prueba"
+            }
+          },
+          "motivos_null": {
+            "c_platt": "la calibración de esta semana ya es Platt"
+          }
+        },
+        "mejor_automl": {
+          "modelo": "catboost",
+          "calibracion": "isotonica",
+          "umbral_oficial": 0.156884,
+          "umbral_oficial_exacto": 0.1568836712913554,
+          "roc_auc_oof": 0.6802,
+          "roc_auc_prueba": 0.6898,
+          "escalones": {
+            "distintos_oof": 196,
+            "distintos_prueba": 67,
+            "niveles_calibrador_final": 43,
+            "umbral_es_nivel_del_calibrador_final": false,
+            "prueba_en_umbral": 0.0,
+            "oof_en_umbral": 0.0158,
+            "valor_inferior": 0.13708686499356815,
+            "prueba_en_valor_inferior": 0.0001,
+            "valor_superior": 0.15985790408525755,
+            "prueba_en_valor_superior": 0.0525
+          },
+          "desplazamiento": {
+            "sin_calibrar": {
+              "umbral": 0.15364848469069647,
+              "oof": {
+                "n": 18304,
+                "faltantes": 0,
+                "media": 0.172007,
+                "min": 0.02874789076275213,
+                "max": 0.6676073947440871,
+                "cuantiles": {
+                  "0.01": 0.05034363412572126,
+                  "0.05": 0.07061964929946841,
+                  "0.1": 0.08623017355935428,
+                  "0.25": 0.11235915573186359,
+                  "0.5": 0.1498233839709065,
+                  "0.75": 0.21157792035579953,
+                  "0.9": 0.294322262277455,
+                  "0.95": 0.34379937130870264,
+                  "0.99": 0.4419487468598253
+                },
+                "percentil_umbral": 52.15
+              },
+              "prueba": {
+                "n": 9124,
+                "faltantes": 0,
+                "media": 0.164848,
+                "min": 0.02821575410963683,
+                "max": 0.6982206413659428,
+                "cuantiles": {
+                  "0.01": 0.04240234688655335,
+                  "0.05": 0.06322075485502555,
+                  "0.1": 0.07681206026258454,
+                  "0.25": 0.10183918530030465,
+                  "0.5": 0.14090655741907926,
+                  "0.75": 0.20383534956467342,
+                  "0.9": 0.2938190818434984,
+                  "0.95": 0.3497434324926332,
+                  "0.99": 0.458971344480749
+                },
+                "percentil_umbral": 57.18
+              }
+            },
+            "calibrada": {
+              "umbral": 0.1568836712913554,
+              "oof": {
+                "n": 18304,
+                "faltantes": 0,
+                "media": 0.177525,
+                "min": 0.0,
+                "max": 1.0,
+                "cuantiles": {
+                  "0.01": 0.04294478527607362,
+                  "0.05": 0.06,
+                  "0.1": 0.08262350936967632,
+                  "0.25": 0.09937050359712231,
+                  "0.5": 0.153337342152736,
+                  "0.75": 0.23914699162223915,
+                  "0.9": 0.33271719038817,
+                  "0.95": 0.375,
+                  "0.99": 0.4260869565217391
+                },
+                "percentil_umbral": 51.79
+              },
+              "prueba": {
+                "n": 9124,
+                "faltantes": 0,
+                "media": 0.17224,
+                "min": 0.0,
+                "max": 1.0,
+                "cuantiles": {
+                  "0.01": 0.037037037037037035,
+                  "0.05": 0.04666666666666667,
+                  "0.1": 0.06512605042016807,
+                  "0.25": 0.09567901234567901,
+                  "0.5": 0.1331227436823105,
+                  "0.75": 0.22578241430700446,
+                  "0.9": 0.32504780114722753,
+                  "0.95": 0.35914958238420647,
+                  "0.99": 0.4970059880239522
+                },
+                "percentil_umbral": 53.72
+              }
+            }
+          },
+          "calibrador_final_en_oof": {
+            "umbral": 0.156884,
+            "umbral_exacto": 0.1568836712913554,
+            "sensibilidad": 0.7386,
+            "precision": 0.2589,
+            "tasa_alerta": 0.5175,
+            "tasa_falsos_positivos": 0.4685,
+            "matriz_confusion": [
+              [
+                7964,
+                7020
+              ],
+              [
+                868,
+                2452
+              ]
+            ],
+            "desglose": {
+              "CCC": {
+                "umbral": 0.156884,
+                "umbral_exacto": 0.1568836712913554,
+                "sensibilidad": 0.9587,
+                "precision": 0.3603,
+                "tasa_alerta": 0.8171,
+                "tasa_falsos_positivos": 0.7543,
+                "matriz_confusion": [
+                  [
+                    255,
+                    783
+                  ],
+                  [
+                    19,
+                    441
+                  ]
+                ],
+                "n": 1498,
+                "prevalencia": 0.3071
+              },
+              "resto": {
+                "umbral": 0.156884,
+                "umbral_exacto": 0.1568836712913554,
+                "sensibilidad": 0.7031,
+                "precision": 0.2438,
+                "tasa_alerta": 0.4908,
+                "tasa_falsos_positivos": 0.4472,
+                "matriz_confusion": [
+                  [
+                    7709,
+                    6237
+                  ],
+                  [
+                    849,
+                    2011
+                  ]
+                ],
+                "n": 16806,
+                "prevalencia": 0.1702
+              }
+            },
+            "x_thresholds_entre_oof": true,
+            "entrada_calibrador": "probabilidad sin calibrar",
+            "nota": "OOF sin calibrar de entrenamiento (de los modelos de cada pliegue, en la entrada_calibrador) pasadas por el calibrador del modelo final, con el umbral oficial. El calibrador final se ajustó con esas mismas OOF (CalibratedClassifierCV ensemble=False, D54): es una medida dentro de la muestra. Propósito: separar el efecto del cambio de calibrador (5 calibradores anidados → 1 final) del efecto de la cohorte"
+          },
+          "escenarios": {
+            "a_umbral_oficial": {
+              "umbral": 0.156884,
+              "umbral_exacto": 0.1568836712913554,
+              "sensibilidad": 0.6769,
+              "precision": 0.2714,
+              "tasa_alerta": 0.4628,
+              "tasa_falsos_positivos": 0.4141,
+              "matriz_confusion": [
+                [
+                  4354,
+                  3077
+                ],
+                [
+                  547,
+                  1146
+                ]
+              ],
+              "desglose": {
+                "CCC": {
+                  "umbral": 0.156884,
+                  "umbral_exacto": 0.1568836712913554,
+                  "sensibilidad": 0.8053,
+                  "precision": 0.3617,
+                  "tasa_alerta": 0.6374,
+                  "tasa_falsos_positivos": 0.57,
+                  "matriz_confusion": [
+                    [
+                      611,
+                      810
+                    ],
+                    [
+                      111,
+                      459
+                    ]
+                  ],
+                  "n": 1991,
+                  "prevalencia": 0.2863
+                },
+                "resto": {
+                  "umbral": 0.156884,
+                  "umbral_exacto": 0.1568836712913554,
+                  "sensibilidad": 0.6118,
+                  "precision": 0.2326,
+                  "tasa_alerta": 0.4141,
+                  "tasa_falsos_positivos": 0.3772,
+                  "matriz_confusion": [
+                    [
+                      3743,
+                      2267
+                    ],
+                    [
+                      436,
+                      687
+                    ]
+                  ],
+                  "n": 7133,
+                  "prevalencia": 0.1574
+                }
+              },
+              "brier": 0.1384,
+              "media_p": 0.1722,
+              "reproduce_evaluacion": true
+            },
+            "b_umbral_sin_calibrar": {
+              "umbral": 0.153648,
+              "umbral_exacto": 0.15364848469069647,
+              "sensibilidad": 0.6533,
+              "precision": 0.2831,
+              "tasa_alerta": 0.4282,
+              "tasa_falsos_positivos": 0.3769,
+              "matriz_confusion": [
+                [
+                  4630,
+                  2801
+                ],
+                [
+                  587,
+                  1106
+                ]
+              ],
+              "desglose": {
+                "CCC": {
+                  "umbral": 0.153648,
+                  "umbral_exacto": 0.15364848469069647,
+                  "sensibilidad": 0.7912,
+                  "precision": 0.3743,
+                  "tasa_alerta": 0.6052,
+                  "tasa_falsos_positivos": 0.5306,
+                  "matriz_confusion": [
+                    [
+                      667,
+                      754
+                    ],
+                    [
+                      119,
+                      451
+                    ]
+                  ],
+                  "n": 1991,
+                  "prevalencia": 0.2863
+                },
+                "resto": {
+                  "umbral": 0.153648,
+                  "umbral_exacto": 0.15364848469069647,
+                  "sensibilidad": 0.5833,
+                  "precision": 0.2424,
+                  "tasa_alerta": 0.3788,
+                  "tasa_falsos_positivos": 0.3406,
+                  "matriz_confusion": [
+                    [
+                      3963,
+                      2047
+                    ],
+                    [
+                      468,
+                      655
+                    ]
+                  ],
+                  "n": 7133,
+                  "prevalencia": 0.1574
+                }
+              },
+              "punto_operacion_oof": {
+                "umbral": 0.153648,
+                "umbral_exacto": 0.15364848469069647,
+                "sensibilidad": 0.7006,
+                "precision": 0.2656,
+                "tasa_alerta": 0.4785,
+                "tasa_falsos_positivos": 0.4293,
+                "matriz_confusion": [
+                  [
+                    8551,
+                    6433
+                  ],
+                  [
+                    994,
+                    2326
+                  ]
+                ]
+              }
+            },
+            "c_platt": null,
+            "d_tasa_alerta_oof": {
+              "umbral": 0.137087,
+              "umbral_exacto": 0.13708686499356815,
+              "sensibilidad": 0.6769,
+              "precision": 0.2713,
+              "tasa_alerta": 0.463,
+              "tasa_falsos_positivos": 0.4142,
+              "matriz_confusion": [
+                [
+                  4353,
+                  3078
+                ],
+                [
+                  547,
+                  1146
+                ]
+              ],
+              "desglose": {
+                "CCC": {
+                  "umbral": 0.137087,
+                  "umbral_exacto": 0.13708686499356815,
+                  "sensibilidad": 0.8053,
+                  "precision": 0.3617,
+                  "tasa_alerta": 0.6374,
+                  "tasa_falsos_positivos": 0.57,
+                  "matriz_confusion": [
+                    [
+                      611,
+                      810
+                    ],
+                    [
+                      111,
+                      459
+                    ]
+                  ],
+                  "n": 1991,
+                  "prevalencia": 0.2863
+                },
+                "resto": {
+                  "umbral": 0.137087,
+                  "umbral_exacto": 0.13708686499356815,
+                  "sensibilidad": 0.6118,
+                  "precision": 0.2325,
+                  "tasa_alerta": 0.4143,
+                  "tasa_falsos_positivos": 0.3774,
+                  "matriz_confusion": [
+                    [
+                      3742,
+                      2268
+                    ],
+                    [
+                      436,
+                      687
+                    ]
+                  ],
+                  "n": 7133,
+                  "prevalencia": 0.1574
+                }
+              },
+              "tasa_alerta_oof": 0.4821,
+              "nota": "umbral = valor observado de la probabilidad calibrada en prueba cuya tasa de alerta es la más cercana a la OOF; usa las puntuaciones de prueba"
+            }
+          },
+          "motivos_null": {
+            "c_platt": "solo para la RL desplegada en las semanas con isotónica"
+          }
+        }
+      }
+    },
+    {
+      "semana": 8,
+      "mejor_automl": "apilamiento",
+      "prevalencia": {
+        "oof": 0.1498,
+        "prueba": 0.1545,
+        "n_oof": 17629,
+        "n_prueba": 8790
+      },
+      "modelos": {
+        "rl_desplegada": {
+          "modelo": "rl",
+          "calibracion": "platt",
+          "umbral_oficial": 0.132519,
+          "umbral_oficial_exacto": 0.13251862516178345,
+          "roc_auc_oof": 0.6937,
+          "roc_auc_prueba": 0.7049,
+          "escalones": {
+            "distintos_oof": 17619,
+            "distintos_prueba": 8788,
+            "niveles_calibrador_final": null,
+            "umbral_es_nivel_del_calibrador_final": null,
+            "prueba_en_umbral": 0.0,
+            "oof_en_umbral": 0.0001,
+            "valor_inferior": 0.13248791624452835,
+            "prueba_en_valor_inferior": 0.0001,
+            "valor_superior": 0.1325194433971257,
+            "prueba_en_valor_superior": 0.0001
+          },
+          "desplazamiento": {
+            "sin_calibrar": {
+              "umbral": 0.45838351951843537,
+              "oof": {
+                "n": 17629,
+                "faltantes": 0,
+                "media": 0.451129,
+                "min": 2.2833425892480134e-06,
+                "max": 0.995260954678362,
+                "cuantiles": {
+                  "0.01": 0.15722221344128146,
+                  "0.05": 0.21445530093047757,
+                  "0.1": 0.2499522675472994,
+                  "0.25": 0.3269926831945763,
+                  "0.5": 0.43573747239965865,
+                  "0.75": 0.5631098577981479,
+                  "0.9": 0.6788697128968044,
+                  "0.95": 0.7343729026075216,
+                  "0.99": 0.8435299430021005
+                },
+                "percentil_umbral": 55.39
+              },
+              "prueba": {
+                "n": 8790,
+                "faltantes": 0,
+                "media": 0.442068,
+                "min": 0.0945504299588495,
+                "max": 0.9535610120921149,
+                "cuantiles": {
+                  "0.01": 0.2010074729115329,
+                  "0.05": 0.23987788757322967,
+                  "0.1": 0.2710079127208529,
+                  "0.25": 0.33179683640263874,
+                  "0.5": 0.42227636644960076,
+                  "0.75": 0.5349551744090173,
+                  "0.9": 0.6479886500236752,
+                  "0.95": 0.7079449992864006,
+                  "0.99": 0.8033960200154147
+                },
+                "percentil_umbral": 58.86
+              }
+            },
+            "calibrada": {
+              "umbral": 0.13251862516178345,
+              "oof": {
+                "n": 17629,
+                "faltantes": 0,
+                "media": 0.148082,
+                "min": 6.591365446477877e-07,
+                "max": 0.9644244752448822,
+                "cuantiles": {
+                  "0.01": 0.03689943108886136,
+                  "0.05": 0.052151711643325785,
+                  "0.1": 0.06307849840185996,
+                  "0.25": 0.08707768904931605,
+                  "0.5": 0.12357757251978631,
+                  "0.75": 0.18745289787426409,
+                  "0.9": 0.2634811752741253,
+                  "0.95": 0.3161090106587171,
+                  "0.99": 0.4616681814422261
+                },
+                "percentil_umbral": 54.76
+              },
+              "prueba": {
+                "n": 8790,
+                "faltantes": 0,
+                "media": 0.141649,
+                "min": 0.021190581623314858,
+                "max": 0.7625301928859238,
+                "cuantiles": {
+                  "0.01": 0.047406091140206726,
+                  "0.05": 0.05809201288674104,
+                  "0.1": 0.06718276466235942,
+                  "0.25": 0.08652670239405964,
+                  "0.5": 0.12017116470474393,
+                  "0.75": 0.17342609306539797,
+                  "0.9": 0.246664820899287,
+                  "0.95": 0.29818423002973016,
+                  "0.99": 0.41056987937731526
+                },
+                "percentil_umbral": 57.24
+              }
+            }
+          },
+          "calibrador_final_en_oof": {
+            "umbral": 0.132519,
+            "umbral_exacto": 0.13251862516178345,
+            "sensibilidad": 0.7122,
+            "precision": 0.2308,
+            "tasa_alerta": 0.4624,
+            "tasa_falsos_positivos": 0.4183,
+            "matriz_confusion": [
+              [
+                8718,
+                6270
+              ],
+              [
+                760,
+                1881
+              ]
+            ],
+            "desglose": {
+              "CCC": {
+                "umbral": 0.132519,
+                "umbral_exacto": 0.13251862516178345,
+                "sensibilidad": 0.9533,
+                "precision": 0.2684,
+                "tasa_alerta": 0.8389,
+                "tasa_falsos_positivos": 0.8035,
+                "matriz_confusion": [
+                  [
+                    204,
+                    834
+                  ],
+                  [
+                    15,
+                    306
+                  ]
+                ],
+                "n": 1359,
+                "prevalencia": 0.2362
+              },
+              "resto": {
+                "umbral": 0.132519,
+                "umbral_exacto": 0.13251862516178345,
+                "sensibilidad": 0.6789,
+                "precision": 0.2246,
+                "tasa_alerta": 0.4309,
+                "tasa_falsos_positivos": 0.3897,
+                "matriz_confusion": [
+                  [
+                    8514,
+                    5436
+                  ],
+                  [
+                    745,
+                    1575
+                  ]
+                ],
+                "n": 16270,
+                "prevalencia": 0.1426
+              }
+            },
+            "x_thresholds_entre_oof": null,
+            "entrada_calibrador": "log-odds (decision_function)",
+            "nota": "OOF sin calibrar de entrenamiento (de los modelos de cada pliegue, en la entrada_calibrador) pasadas por el calibrador del modelo final, con el umbral oficial. El calibrador final se ajustó con esas mismas OOF (CalibratedClassifierCV ensemble=False, D54): es una medida dentro de la muestra. Propósito: separar el efecto del cambio de calibrador (5 calibradores anidados → 1 final) del efecto de la cohorte"
+          },
+          "escenarios": {
+            "a_umbral_oficial": {
+              "umbral": 0.132519,
+              "umbral_exacto": 0.13251862516178345,
+              "sensibilidad": 0.6973,
+              "precision": 0.2519,
+              "tasa_alerta": 0.4276,
+              "tasa_falsos_positivos": 0.3784,
+              "matriz_confusion": [
+                [
+                  4620,
+                  2812
+                ],
+                [
+                  411,
+                  947
+                ]
+              ],
+              "desglose": {
+                "CCC": {
+                  "umbral": 0.132519,
+                  "umbral_exacto": 0.13251862516178345,
+                  "sensibilidad": 0.8422,
+                  "precision": 0.2935,
+                  "tasa_alerta": 0.6679,
+                  "tasa_falsos_positivos": 0.6151,
+                  "matriz_confusion": [
+                    [
+                      547,
+                      874
+                    ],
+                    [
+                      68,
+                      363
+                    ]
+                  ],
+                  "n": 1852,
+                  "prevalencia": 0.2327
+                },
+                "resto": {
+                  "umbral": 0.132519,
+                  "umbral_exacto": 0.13251862516178345,
+                  "sensibilidad": 0.63,
+                  "precision": 0.2316,
+                  "tasa_alerta": 0.3635,
+                  "tasa_falsos_positivos": 0.3224,
+                  "matriz_confusion": [
+                    [
+                      4073,
+                      1938
+                    ],
+                    [
+                      343,
+                      584
+                    ]
+                  ],
+                  "n": 6938,
+                  "prevalencia": 0.1336
+                }
+              },
+              "brier": 0.1208,
+              "media_p": 0.1416,
+              "reproduce_evaluacion": true
+            },
+            "b_umbral_sin_calibrar": {
+              "umbral": 0.458384,
+              "umbral_exacto": 0.45838351951843537,
+              "sensibilidad": 0.6856,
+              "precision": 0.2575,
+              "tasa_alerta": 0.4114,
+              "tasa_falsos_positivos": 0.3613,
+              "matriz_confusion": [
+                [
+                  4747,
+                  2685
+                ],
+                [
+                  427,
+                  931
+                ]
+              ],
+              "desglose": {
+                "CCC": {
+                  "umbral": 0.458384,
+                  "umbral_exacto": 0.45838351951843537,
+                  "sensibilidad": 0.8399,
+                  "precision": 0.2984,
+                  "tasa_alerta": 0.655,
+                  "tasa_falsos_positivos": 0.5989,
+                  "matriz_confusion": [
+                    [
+                      570,
+                      851
+                    ],
+                    [
+                      69,
+                      362
+                    ]
+                  ],
+                  "n": 1852,
+                  "prevalencia": 0.2327
+                },
+                "resto": {
+                  "umbral": 0.458384,
+                  "umbral_exacto": 0.45838351951843537,
+                  "sensibilidad": 0.6138,
+                  "precision": 0.2368,
+                  "tasa_alerta": 0.3464,
+                  "tasa_falsos_positivos": 0.3051,
+                  "matriz_confusion": [
+                    [
+                      4177,
+                      1834
+                    ],
+                    [
+                      358,
+                      569
+                    ]
+                  ],
+                  "n": 6938,
+                  "prevalencia": 0.1336
+                }
+              },
+              "punto_operacion_oof": {
+                "umbral": 0.458384,
+                "umbral_exacto": 0.45838351951843537,
+                "sensibilidad": 0.7009,
+                "precision": 0.2354,
+                "tasa_alerta": 0.4461,
+                "tasa_falsos_positivos": 0.4012,
+                "matriz_confusion": [
+                  [
+                    8975,
+                    6013
+                  ],
+                  [
+                    790,
+                    1851
+                  ]
+                ]
+              }
+            },
+            "c_platt": null,
+            "d_tasa_alerta_oof": {
+              "umbral": 0.127955,
+              "umbral_exacto": 0.1279551058627807,
+              "sensibilidad": 0.7128,
+              "precision": 0.2434,
+              "tasa_alerta": 0.4524,
+              "tasa_falsos_positivos": 0.4049,
+              "matriz_confusion": [
+                [
+                  4423,
+                  3009
+                ],
+                [
+                  390,
+                  968
+                ]
+              ],
+              "desglose": {
+                "CCC": {
+                  "umbral": 0.127955,
+                  "umbral_exacto": 0.1279551058627807,
+                  "sensibilidad": 0.8585,
+                  "precision": 0.2895,
+                  "tasa_alerta": 0.6901,
+                  "tasa_falsos_positivos": 0.639,
+                  "matriz_confusion": [
+                    [
+                      513,
+                      908
+                    ],
+                    [
+                      61,
+                      370
+                    ]
+                  ],
+                  "n": 1852,
+                  "prevalencia": 0.2327
+                },
+                "resto": {
+                  "umbral": 0.127955,
+                  "umbral_exacto": 0.1279551058627807,
+                  "sensibilidad": 0.6451,
+                  "precision": 0.2216,
+                  "tasa_alerta": 0.389,
+                  "tasa_falsos_positivos": 0.3495,
+                  "matriz_confusion": [
+                    [
+                      3910,
+                      2101
+                    ],
+                    [
+                      329,
+                      598
+                    ]
+                  ],
+                  "n": 6938,
+                  "prevalencia": 0.1336
+                }
+              },
+              "tasa_alerta_oof": 0.4524,
+              "nota": "umbral = valor observado de la probabilidad calibrada en prueba cuya tasa de alerta es la más cercana a la OOF; usa las puntuaciones de prueba"
+            }
+          },
+          "motivos_null": {
+            "c_platt": "la calibración de esta semana ya es Platt"
+          }
+        },
+        "mejor_automl": {
+          "modelo": "apilamiento",
+          "calibracion": null,
+          "umbral_oficial": 0.13441,
+          "umbral_oficial_exacto": 0.13440973167949916,
+          "roc_auc_oof": 0.6941,
+          "roc_auc_prueba": 0.7121,
+          "escalones": {
+            "distintos_oof": 17619,
+            "distintos_prueba": 8788,
+            "niveles_calibrador_final": null,
+            "umbral_es_nivel_del_calibrador_final": null,
+            "prueba_en_umbral": 0.0,
+            "oof_en_umbral": 0.0001,
+            "valor_inferior": 0.13439161496472557,
+            "prueba_en_valor_inferior": 0.0001,
+            "valor_superior": 0.134461974021099,
+            "prueba_en_valor_superior": 0.0001
+          },
+          "desplazamiento": {
+            "sin_calibrar": null,
+            "calibrada": {
+              "umbral": 0.13440973167949916,
+              "oof": {
+                "n": 17629,
+                "faltantes": 0,
+                "media": 0.147937,
+                "min": 0.02399882907715669,
+                "max": 0.48876938568429285,
+                "cuantiles": {
+                  "0.01": 0.03741669995329287,
+                  "0.05": 0.047142306524087865,
+                  "0.1": 0.05676872543349111,
+                  "0.25": 0.07963392140981242,
+                  "0.5": 0.1229438556377455,
+                  "0.75": 0.20192581485648603,
+                  "0.9": 0.2769380449550654,
+                  "0.95": 0.3178056264996473,
+                  "0.99": 0.3874696628846867
+                },
+                "percentil_umbral": 54.56
+              },
+              "prueba": {
+                "n": 8790,
+                "faltantes": 0,
+                "media": 0.147693,
+                "min": 0.03149396182620867,
+                "max": 0.5084584512804542,
+                "cuantiles": {
+                  "0.01": 0.04250204617619039,
+                  "0.05": 0.05289601472336264,
+                  "0.1": 0.06069736507833727,
+                  "0.25": 0.0813669139910355,
+                  "0.5": 0.1223438634549888,
+                  "0.75": 0.19408989740761545,
+                  "0.9": 0.2769366139633032,
+                  "0.95": 0.3262693412632121,
+                  "0.99": 0.39645587594897214
+                },
+                "percentil_umbral": 55.7
+              }
+            }
+          },
+          "calibrador_final_en_oof": null,
+          "escenarios": {
+            "a_umbral_oficial": {
+              "umbral": 0.13441,
+              "umbral_exacto": 0.13440973167949916,
+              "sensibilidad": 0.7062,
+              "precision": 0.2463,
+              "tasa_alerta": 0.443,
+              "tasa_falsos_positivos": 0.3949,
+              "matriz_confusion": [
+                [
+                  4497,
+                  2935
+                ],
+                [
+                  399,
+                  959
+                ]
+              ],
+              "desglose": {
+                "CCC": {
+                  "umbral": 0.13441,
+                  "umbral_exacto": 0.13440973167949916,
+                  "sensibilidad": 0.8817,
+                  "precision": 0.2868,
+                  "tasa_alerta": 0.7154,
+                  "tasa_falsos_positivos": 0.665,
+                  "matriz_confusion": [
+                    [
+                      476,
+                      945
+                    ],
+                    [
+                      51,
+                      380
+                    ]
+                  ],
+                  "n": 1852,
+                  "prevalencia": 0.2327
+                },
+                "resto": {
+                  "umbral": 0.13441,
+                  "umbral_exacto": 0.13440973167949916,
+                  "sensibilidad": 0.6246,
+                  "precision": 0.2254,
+                  "tasa_alerta": 0.3703,
+                  "tasa_falsos_positivos": 0.3311,
+                  "matriz_confusion": [
+                    [
+                      4021,
+                      1990
+                    ],
+                    [
+                      348,
+                      579
+                    ]
+                  ],
+                  "n": 6938,
+                  "prevalencia": 0.1336
+                }
+              },
+              "brier": 0.1197,
+              "media_p": 0.1477,
+              "reproduce_evaluacion": true
+            },
+            "b_umbral_sin_calibrar": null,
+            "c_platt": null,
+            "d_tasa_alerta_oof": {
+              "umbral": 0.131814,
+              "umbral_exacto": 0.13181448031022389,
+              "sensibilidad": 0.7158,
+              "precision": 0.2434,
+              "tasa_alerta": 0.4544,
+              "tasa_falsos_positivos": 0.4066,
+              "matriz_confusion": [
+                [
+                  4410,
+                  3022
+                ],
+                [
+                  386,
+                  972
+                ]
+              ],
+              "desglose": {
+                "CCC": {
+                  "umbral": 0.131814,
+                  "umbral_exacto": 0.13181448031022389,
+                  "sensibilidad": 0.8933,
+                  "precision": 0.2854,
+                  "tasa_alerta": 0.7284,
+                  "tasa_falsos_positivos": 0.6784,
+                  "matriz_confusion": [
+                    [
+                      457,
+                      964
+                    ],
+                    [
+                      46,
+                      385
+                    ]
+                  ],
+                  "n": 1852,
+                  "prevalencia": 0.2327
+                },
+                "resto": {
+                  "umbral": 0.131814,
+                  "umbral_exacto": 0.13181448031022389,
+                  "sensibilidad": 0.6332,
+                  "precision": 0.2219,
+                  "tasa_alerta": 0.3812,
+                  "tasa_falsos_positivos": 0.3424,
+                  "matriz_confusion": [
+                    [
+                      3953,
+                      2058
+                    ],
+                    [
+                      340,
+                      587
+                    ]
+                  ],
+                  "n": 6938,
+                  "prevalencia": 0.1336
+                }
+              },
+              "tasa_alerta_oof": 0.4544,
+              "nota": "umbral = valor observado de la probabilidad calibrada en prueba cuya tasa de alerta es la más cercana a la OOF; usa las puntuaciones de prueba"
+            }
+          },
+          "motivos_null": {
+            "b_umbral_sin_calibrar": "apilamiento: sin calibración (D52), la puntuación sin calibrar es la calibrada",
+            "c_platt": "apilamiento: sin calibración (D52), la puntuación sin calibrar es la calibrada",
+            "calibrador_final_en_oof": "apilamiento: sin calibrador (D52)"
+          }
+        }
+      }
+    },
+    {
+      "semana": 12,
+      "mejor_automl": "apilamiento",
+      "prevalencia": {
+        "oof": 0.1256,
+        "prueba": 0.1235,
+        "n_oof": 17146,
+        "n_prueba": 8480
+      },
+      "modelos": {
+        "rl_desplegada": {
+          "modelo": "rl",
+          "calibracion": "isotonica",
+          "umbral_oficial": 0.117117,
+          "umbral_oficial_exacto": 0.11711711711711711,
+          "roc_auc_oof": 0.6956,
+          "roc_auc_prueba": 0.7003,
+          "escalones": {
+            "distintos_oof": 176,
+            "distintos_prueba": 37,
+            "niveles_calibrador_final": 29,
+            "umbral_es_nivel_del_calibrador_final": false,
+            "prueba_en_umbral": 0.0,
+            "oof_en_umbral": 0.0108,
+            "valor_inferior": 0.10810810810810811,
+            "prueba_en_valor_inferior": 0.0018,
+            "valor_superior": 0.15050377833753148,
+            "prueba_en_valor_superior": 0.0993
+          },
+          "desplazamiento": {
+            "sin_calibrar": {
+              "umbral": 0.4680271763311078,
+              "oof": {
+                "n": 17146,
+                "faltantes": 0,
+                "media": 0.445842,
+                "min": 1.760091788777023e-18,
+                "max": 0.9860342329152573,
+                "cuantiles": {
+                  "0.01": 0.08454679387038688,
+                  "0.05": 0.16073087046886145,
+                  "0.1": 0.2084158341176235,
+                  "0.25": 0.29693922105620263,
+                  "0.5": 0.43338215002031205,
+                  "0.75": 0.5808385603916395,
+                  "0.9": 0.7109165814364384,
+                  "0.95": 0.77929400127773,
+                  "0.99": 0.8818834104546976
+                },
+                "percentil_umbral": 56.18
+              },
+              "prueba": {
+                "n": 8480,
+                "faltantes": 0,
+                "media": 0.442312,
+                "min": 0.05151779534510642,
+                "max": 0.9610457859160789,
+                "cuantiles": {
+                  "0.01": 0.14153124350039262,
+                  "0.05": 0.2237340151430779,
+                  "0.1": 0.264912496819268,
+                  "0.25": 0.3327710221515819,
+                  "0.5": 0.4224838359726435,
+                  "0.75": 0.5402897779963604,
+                  "0.9": 0.653670745609331,
+                  "0.95": 0.7183922206484521,
+                  "0.99": 0.8158499385567008
+                },
+                "percentil_umbral": 60.65
+              }
+            },
+            "calibrada": {
+              "umbral": 0.11711711711711711,
+              "oof": {
+                "n": 17146,
+                "faltantes": 0,
+                "media": 0.126548,
+                "min": 0.0,
+                "max": 0.5,
+                "cuantiles": {
+                  "0.01": 0.031221303948576674,
+                  "0.05": 0.0400266844563042,
+                  "0.1": 0.04909090909090909,
+                  "0.25": 0.06524064171122997,
+                  "0.5": 0.10518518518518519,
+                  "0.75": 0.16245666171371972,
+                  "0.9": 0.227994227994228,
+                  "0.95": 0.2905405405405405,
+                  "0.99": 0.39062499999999994
+                },
+                "percentil_umbral": 55.11
+              },
+              "prueba": {
+                "n": 8480,
+                "faltantes": 0,
+                "media": 0.118086,
+                "min": 0.027131782945736434,
+                "max": 0.375,
+                "cuantiles": {
+                  "0.01": 0.03421727972626176,
+                  "0.05": 0.0456989247311828,
+                  "0.1": 0.04661654135338346,
+                  "0.25": 0.06958128078817732,
+                  "0.5": 0.09876543209876543,
+                  "0.75": 0.15050377833753148,
+                  "0.9": 0.19787234042553192,
+                  "0.95": 0.22833723653395785,
+                  "0.99": 0.3564154786150713
+                },
+                "percentil_umbral": 65.68
+              }
+            }
+          },
+          "calibrador_final_en_oof": {
+            "umbral": 0.117117,
+            "umbral_exacto": 0.11711711711711711,
+            "sensibilidad": 0.6667,
+            "precision": 0.2105,
+            "tasa_alerta": 0.3979,
+            "tasa_falsos_positivos": 0.3593,
+            "matriz_confusion": [
+              [
+                9606,
+                5386
+              ],
+              [
+                718,
+                1436
+              ]
+            ],
+            "desglose": {
+              "CCC": {
+                "umbral": 0.117117,
+                "umbral_exacto": 0.11711711711711711,
+                "sensibilidad": 0.9502,
+                "precision": 0.229,
+                "tasa_alerta": 0.8337,
+                "tasa_falsos_positivos": 0.8044,
+                "matriz_confusion": [
+                  [
+                    203,
+                    835
+                  ],
+                  [
+                    13,
+                    248
+                  ]
+                ],
+                "n": 1299,
+                "prevalencia": 0.2009
+              },
+              "resto": {
+                "umbral": 0.117117,
+                "umbral_exacto": 0.11711711711711711,
+                "sensibilidad": 0.6276,
+                "precision": 0.207,
+                "tasa_alerta": 0.3622,
+                "tasa_falsos_positivos": 0.3261,
+                "matriz_confusion": [
+                  [
+                    9403,
+                    4551
+                  ],
+                  [
+                    705,
+                    1188
+                  ]
+                ],
+                "n": 15847,
+                "prevalencia": 0.1195
+              }
+            },
+            "x_thresholds_entre_oof": true,
+            "entrada_calibrador": "log-odds (decision_function)",
+            "nota": "OOF sin calibrar de entrenamiento (de los modelos de cada pliegue, en la entrada_calibrador) pasadas por el calibrador del modelo final, con el umbral oficial. El calibrador final se ajustó con esas mismas OOF (CalibratedClassifierCV ensemble=False, D54): es una medida dentro de la muestra. Propósito: separar el efecto del cambio de calibrador (5 calibradores anidados → 1 final) del efecto de la cohorte"
+          },
+          "escenarios": {
+            "a_umbral_oficial": {
+              "umbral": 0.117117,
+              "umbral_exacto": 0.11711711711711711,
+              "sensibilidad": 0.5941,
+              "precision": 0.2137,
+              "tasa_alerta": 0.3432,
+              "tasa_falsos_positivos": 0.3078,
+              "matriz_confusion": [
+                [
+                  5145,
+                  2288
+                ],
+                [
+                  425,
+                  622
+                ]
+              ],
+              "desglose": {
+                "CCC": {
+                  "umbral": 0.117117,
+                  "umbral_exacto": 0.11711711711711711,
+                  "sensibilidad": 0.7651,
+                  "precision": 0.2646,
+                  "tasa_alerta": 0.5476,
+                  "tasa_falsos_positivos": 0.4968,
+                  "matriz_confusion": [
+                    [
+                      715,
+                      706
+                    ],
+                    [
+                      78,
+                      254
+                    ]
+                  ],
+                  "n": 1753,
+                  "prevalencia": 0.1894
+                },
+                "resto": {
+                  "umbral": 0.117117,
+                  "umbral_exacto": 0.11711711711711711,
+                  "sensibilidad": 0.5147,
+                  "precision": 0.1887,
+                  "tasa_alerta": 0.2899,
+                  "tasa_falsos_positivos": 0.2631,
+                  "matriz_confusion": [
+                    [
+                      4430,
+                      1582
+                    ],
+                    [
+                      347,
+                      368
+                    ]
+                  ],
+                  "n": 6727,
+                  "prevalencia": 0.1063
+                }
+              },
+              "brier": 0.1016,
+              "media_p": 0.1181,
+              "reproduce_evaluacion": true
+            },
+            "b_umbral_sin_calibrar": {
+              "umbral": 0.468027,
+              "umbral_exacto": 0.4680271763311078,
+              "sensibilidad": 0.6447,
+              "precision": 0.2023,
+              "tasa_alerta": 0.3935,
+              "tasa_falsos_positivos": 0.3581,
+              "matriz_confusion": [
+                [
+                  4771,
+                  2662
+                ],
+                [
+                  372,
+                  675
+                ]
+              ],
+              "desglose": {
+                "CCC": {
+                  "umbral": 0.468027,
+                  "umbral_exacto": 0.4680271763311078,
+                  "sensibilidad": 0.8163,
+                  "precision": 0.2519,
+                  "tasa_alerta": 0.6138,
+                  "tasa_falsos_positivos": 0.5665,
+                  "matriz_confusion": [
+                    [
+                      616,
+                      805
+                    ],
+                    [
+                      61,
+                      271
+                    ]
+                  ],
+                  "n": 1753,
+                  "prevalencia": 0.1894
+                },
+                "resto": {
+                  "umbral": 0.468027,
+                  "umbral_exacto": 0.4680271763311078,
+                  "sensibilidad": 0.565,
+                  "precision": 0.1787,
+                  "tasa_alerta": 0.3361,
+                  "tasa_falsos_positivos": 0.3089,
+                  "matriz_confusion": [
+                    [
+                      4155,
+                      1857
+                    ],
+                    [
+                      311,
+                      404
+                    ]
+                  ],
+                  "n": 6727,
+                  "prevalencia": 0.1063
+                }
+              },
+              "punto_operacion_oof": {
+                "umbral": 0.468027,
+                "umbral_exacto": 0.4680271763311078,
+                "sensibilidad": 0.7001,
+                "precision": 0.2007,
+                "tasa_alerta": 0.4382,
+                "tasa_falsos_positivos": 0.4006,
+                "matriz_confusion": [
+                  [
+                    8986,
+                    6006
+                  ],
+                  [
+                    646,
+                    1508
+                  ]
+                ]
+              }
+            },
+            "c_platt": {
+              "umbral": 0.116352,
+              "umbral_exacto": 0.11635157465129235,
+              "sensibilidad": 0.6447,
+              "precision": 0.2023,
+              "tasa_alerta": 0.3935,
+              "tasa_falsos_positivos": 0.3581,
+              "matriz_confusion": [
+                [
+                  4771,
+                  2662
+                ],
+                [
+                  372,
+                  675
+                ]
+              ],
+              "desglose": {
+                "CCC": {
+                  "umbral": 0.116352,
+                  "umbral_exacto": 0.11635157465129235,
+                  "sensibilidad": 0.8163,
+                  "precision": 0.2519,
+                  "tasa_alerta": 0.6138,
+                  "tasa_falsos_positivos": 0.5665,
+                  "matriz_confusion": [
+                    [
+                      616,
+                      805
+                    ],
+                    [
+                      61,
+                      271
+                    ]
+                  ],
+                  "n": 1753,
+                  "prevalencia": 0.1894
+                },
+                "resto": {
+                  "umbral": 0.116352,
+                  "umbral_exacto": 0.11635157465129235,
+                  "sensibilidad": 0.565,
+                  "precision": 0.1787,
+                  "tasa_alerta": 0.3361,
+                  "tasa_falsos_positivos": 0.3089,
+                  "matriz_confusion": [
+                    [
+                      4155,
+                      1857
+                    ],
+                    [
+                      311,
+                      404
+                    ]
+                  ],
+                  "n": 6727,
+                  "prevalencia": 0.1063
+                }
+              },
+              "brier": 0.1018,
+              "media_p": 0.1176,
+              "punto_operacion_oof": {
+                "umbral": 0.116352,
+                "umbral_exacto": 0.11635157465129235,
+                "sensibilidad": 0.7001,
+                "precision": 0.2007,
+                "tasa_alerta": 0.4382,
+                "tasa_falsos_positivos": 0.4006,
+                "matriz_confusion": [
+                  [
+                    8986,
+                    6006
+                  ],
+                  [
+                    646,
+                    1508
+                  ]
+                ]
+              },
+              "platt": {
+                "a": -0.7920232718605533,
+                "b": 1.926011566128827
+              },
+              "alertas_identicas_a_b": true,
+              "nota": "Platt ajustado solo con las OOF sin calibrar de entrenamiento (log-odds de los modelos de cada pliegue; _SigmoidCalibration de scikit-learn, el de CalibratedClassifierCV method='sigmoid') y aplicado a los log-odds del modelo final; umbral D45 sobre esas OOF calibradas con Platt. Es monótono en la puntuación sin calibrar: equivale a (b) en sensibilidad, precisión y tasa de alerta; solo cambian el Brier y la calibración. Sin reentrenar ningún modelo"
+            },
+            "d_tasa_alerta_oof": {
+              "umbral": 0.099491,
+              "umbral_exacto": 0.09949114124451537,
+              "sensibilidad": 0.6495,
+              "precision": 0.2025,
+              "tasa_alerta": 0.396,
+              "tasa_falsos_positivos": 0.3603,
+              "matriz_confusion": [
+                [
+                  4755,
+                  2678
+                ],
+                [
+                  367,
+                  680
+                ]
+              ],
+              "desglose": {
+                "CCC": {
+                  "umbral": 0.099491,
+                  "umbral_exacto": 0.09949114124451537,
+                  "sensibilidad": 0.8253,
+                  "precision": 0.2528,
+                  "tasa_alerta": 0.6184,
+                  "tasa_falsos_positivos": 0.57,
+                  "matriz_confusion": [
+                    [
+                      611,
+                      810
+                    ],
+                    [
+                      58,
+                      274
+                    ]
+                  ],
+                  "n": 1753,
+                  "prevalencia": 0.1894
+                },
+                "resto": {
+                  "umbral": 0.099491,
+                  "umbral_exacto": 0.09949114124451537,
+                  "sensibilidad": 0.5678,
+                  "precision": 0.1785,
+                  "tasa_alerta": 0.338,
+                  "tasa_falsos_positivos": 0.3107,
+                  "matriz_confusion": [
+                    [
+                      4144,
+                      1868
+                    ],
+                    [
+                      309,
+                      406
+                    ]
+                  ],
+                  "n": 6727,
+                  "prevalencia": 0.1063
+                }
+              },
+              "tasa_alerta_oof": 0.4489,
+              "nota": "umbral = valor observado de la probabilidad calibrada en prueba cuya tasa de alerta es la más cercana a la OOF; usa las puntuaciones de prueba"
+            }
+          },
+          "motivos_null": {}
+        },
+        "mejor_automl": {
+          "modelo": "apilamiento",
+          "calibracion": null,
+          "umbral_oficial": 0.118074,
+          "umbral_oficial_exacto": 0.11807356264847682,
+          "roc_auc_oof": 0.7082,
+          "roc_auc_prueba": 0.7143,
+          "escalones": {
+            "distintos_oof": 17139,
+            "distintos_prueba": 8479,
+            "niveles_calibrador_final": null,
+            "umbral_es_nivel_del_calibrador_final": null,
+            "prueba_en_umbral": 0.0,
+            "oof_en_umbral": 0.0001,
+            "valor_inferior": 0.11806208215889658,
+            "prueba_en_valor_inferior": 0.0001,
+            "valor_superior": 0.11807386542354975,
+            "prueba_en_valor_superior": 0.0001
+          },
+          "desplazamiento": {
+            "sin_calibrar": null,
+            "calibrada": {
+              "umbral": 0.11807356264847682,
+              "oof": {
+                "n": 17146,
+                "faltantes": 0,
+                "media": 0.128241,
+                "min": 0.020982928700159355,
+                "max": 0.6334045600727833,
+                "cuantiles": {
+                  "0.01": 0.03047879971295325,
+                  "0.05": 0.03853534541874388,
+                  "0.1": 0.04506001536942761,
+                  "0.25": 0.06379149514624533,
+                  "0.5": 0.10206121469267077,
+                  "0.75": 0.17013334669433827,
+                  "0.9": 0.25010348462318377,
+                  "0.95": 0.30349212243093815,
+                  "0.99": 0.4016960046707391
+                },
+                "percentil_umbral": 57.2
+              },
+              "prueba": {
+                "n": 8480,
+                "faltantes": 0,
+                "media": 0.121197,
+                "min": 0.0218441413945106,
+                "max": 0.5220195062934697,
+                "cuantiles": {
+                  "0.01": 0.0326130370124155,
+                  "0.05": 0.041999313909766176,
+                  "0.1": 0.048797044425961555,
+                  "0.25": 0.06603680990358031,
+                  "0.5": 0.09580173935741583,
+                  "0.75": 0.15752516374370631,
+                  "0.9": 0.23185308018829054,
+                  "0.95": 0.2802009302735746,
+                  "0.99": 0.3623063055469866
+                },
+                "percentil_umbral": 61.26
+              }
+            }
+          },
+          "calibrador_final_en_oof": null,
+          "escenarios": {
+            "a_umbral_oficial": {
+              "umbral": 0.118074,
+              "umbral_exacto": 0.11807356264847682,
+              "sensibilidad": 0.6571,
+              "precision": 0.2094,
+              "tasa_alerta": 0.3874,
+              "tasa_falsos_positivos": 0.3494,
+              "matriz_confusion": [
+                [
+                  4836,
+                  2597
+                ],
+                [
+                  359,
+                  688
+                ]
+              ],
+              "desglose": {
+                "CCC": {
+                  "umbral": 0.118074,
+                  "umbral_exacto": 0.11807356264847682,
+                  "sensibilidad": 0.8223,
+                  "precision": 0.2638,
+                  "tasa_alerta": 0.5904,
+                  "tasa_falsos_positivos": 0.5362,
+                  "matriz_confusion": [
+                    [
+                      659,
+                      762
+                    ],
+                    [
+                      59,
+                      273
+                    ]
+                  ],
+                  "n": 1753,
+                  "prevalencia": 0.1894
+                },
+                "resto": {
+                  "umbral": 0.118074,
+                  "umbral_exacto": 0.11807356264847682,
+                  "sensibilidad": 0.5804,
+                  "precision": 0.1844,
+                  "tasa_alerta": 0.3345,
+                  "tasa_falsos_positivos": 0.3052,
+                  "matriz_confusion": [
+                    [
+                      4177,
+                      1835
+                    ],
+                    [
+                      300,
+                      415
+                    ]
+                  ],
+                  "n": 6727,
+                  "prevalencia": 0.1063
+                }
+              },
+              "brier": 0.1002,
+              "media_p": 0.1212,
+              "reproduce_evaluacion": true
+            },
+            "b_umbral_sin_calibrar": null,
+            "c_platt": null,
+            "d_tasa_alerta_oof": {
+              "umbral": 0.109377,
+              "umbral_exacto": 0.10937720639693635,
+              "sensibilidad": 0.6867,
+              "precision": 0.1981,
+              "tasa_alerta": 0.4279,
+              "tasa_falsos_positivos": 0.3915,
+              "matriz_confusion": [
+                [
+                  4523,
+                  2910
+                ],
+                [
+                  328,
+                  719
+                ]
+              ],
+              "desglose": {
+                "CCC": {
+                  "umbral": 0.109377,
+                  "umbral_exacto": 0.10937720639693635,
+                  "sensibilidad": 0.8434,
+                  "precision": 0.2518,
+                  "tasa_alerta": 0.6343,
+                  "tasa_falsos_positivos": 0.5855,
+                  "matriz_confusion": [
+                    [
+                      589,
+                      832
+                    ],
+                    [
+                      52,
+                      280
+                    ]
+                  ],
+                  "n": 1753,
+                  "prevalencia": 0.1894
+                },
+                "resto": {
+                  "umbral": 0.109377,
+                  "umbral_exacto": 0.10937720639693635,
+                  "sensibilidad": 0.614,
+                  "precision": 0.1744,
+                  "tasa_alerta": 0.3742,
+                  "tasa_falsos_positivos": 0.3456,
+                  "matriz_confusion": [
+                    [
+                      3934,
+                      2078
+                    ],
+                    [
+                      276,
+                      439
+                    ]
+                  ],
+                  "n": 6727,
+                  "prevalencia": 0.1063
+                }
+              },
+              "tasa_alerta_oof": 0.428,
+              "nota": "umbral = valor observado de la probabilidad calibrada en prueba cuya tasa de alerta es la más cercana a la OOF; usa las puntuaciones de prueba"
+            }
+          },
+          "motivos_null": {
+            "b_umbral_sin_calibrar": "apilamiento: sin calibración (D52), la puntuación sin calibrar es la calibrada",
+            "c_platt": "apilamiento: sin calibración (D52), la puntuación sin calibrar es la calibrada",
+            "calibrador_final_en_oof": "apilamiento: sin calibrador (D52)"
+          }
+        }
+      }
+    }
+  ],
+  "entorno": {
+    "python": "3.13.3",
+    "pandas": "3.1.0",
+    "numpy": "2.5.4",
+    "pyarrow": "26.0.0",
+    "scikit-learn": "1.9.1",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "catboost": "1.2.10",
+    "shap": "0.54.1",
+    "joblib": "1.6.0",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "pytest": "9.1.1"
+  },
+  "hardware": {
+    "procesador": "AMD Ryzen 7 4800H with Radeon Graphics",
+    "nucleos_fisicos": 8,
+    "nucleos_logicos": 16,
+    "memoria_gb": 15.4,
+    "sistema": "Windows 11"
+  },
+  "pruebas": {
+    "informe": "pruebas/exp-2026-12-02-01_pruebas.xml",
+    "superadas": 252,
+    "fallidas": 0,
+    "omitidas": 0
+  },
+  "tiempo_ejecucion_s": 830.6,
+  "figuras": []
+}
