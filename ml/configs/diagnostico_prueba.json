@@ -1,0 +1,9 @@
+{
+  "nombre": "diagnostico_prueba",
+  "descripcion": "Diagnóstico exploratorio, posterior a la prueba, de la caída de sensibilidad de la RL desplegada de las OOF a 2014J en exp-2026-11-27-02 (mejor AutoML como contraste): escalones y empates de la probabilidad calibrada, desplazamiento de las puntuaciones sin calibrar y calibradas, prevalencia, escenarios contrafactuales descriptivos (a: umbral oficial; b: umbral sobre la puntuación sin calibrar; c: Platt ajustado con las OOF en las semanas con isotónica; d: transferencia de la tasa de alerta OOF), OOF pasadas por el calibrador final (dentro de la muestra), desglose CCC frente al resto y, en la semana 0, distribución de clics_ventana_4 y alertas que cambiarían al acotar los SHAP a ±5. No reentrena ni modifica paquetes; no sustituye a la evaluación.",
+  "evaluacion_de": "exp-2026-11-27-02",
+  "semanas": [0, 4, 8, 12],
+  "sensibilidad_minima_oof": 0.70,
+  "cuantiles": [0.01, 0.05, 0.1, 0.25, 0.5, 0.75, 0.9, 0.95, 0.99],
+  "extremos": {"semana": 0, "variable": "clics_ventana_4"}
+}

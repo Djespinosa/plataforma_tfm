@@ -323,6 +323,27 @@ paquetes_sha256, tiempo_s}`:
 supera_referencias_en_todos_los_momentos, por_semana: [{semana, roc_auc, sensibilidad, cumple_roc_auc,
 cumple_sensibilidad}]}`. Figuras: `<id>_roc_pr.png`, `<id>_calibracion.png` y `<id>_delta.png`.
 
+## `tipo: "diagnostico_prueba"` (`ml/diagnostico_prueba.py`, posterior a la prueba)
+
+Diagnóstico exploratorio de una evaluación en prueba ya hecha; no la sustituye ni la corrige, no reentrena ni modifica
+paquetes. Solo relee 2014J si la evaluación citada tiene `evaluado_en_prueba: true`, `modo: "prueba"` y sus
+`ejecucion.intentos` coinciden con `data/procesado/prueba/intentos.json`; el escenario (a) debe reproducir su punto de
+operación y su ROC-AUC. Campos: `posterior_a_prueba: true`, `exploratorio: true`, `evaluacion_de`, `evaluacion_commit`,
+`plan_evaluacion` (el de la evaluación citada: el diagnóstico no es una configuración preregistrada), `modo`,
+`conjunto_evaluado`, `experimentos`, `configuracion`, `dataset`, `evaluado_en_prueba`, `advertencia`, `definiciones`,
+`momentos`, `hardware` y `pruebas` (JUnit). Sin IC: estimaciones puntuales descriptivas.
+
+Por momento `{semana, mejor_automl, prevalencia: {oof, prueba, n_oof, n_prueba}, modelos, extremos?}`; `modelos` por papel
+(`rl_desplegada`, `mejor_automl`): `{modelo, calibracion, umbral_oficial, umbral_oficial_exacto, roc_auc_oof,
+roc_auc_prueba, escalones, desplazamiento: {sin_calibrar, calibrada}, escenarios, calibrador_final_en_oof, motivos_null}`.
+`escenarios`: `a_umbral_oficial` (con `brier`, `media_p` y `reproduce_evaluacion`), `b_umbral_sin_calibrar`, `c_platt`
+(RL en las semanas con isotónica; Platt ajustado solo con las OOF sin calibrar de entrenamiento, `alertas_identicas_a_b`)
+y `d_tasa_alerta_oof`, cada uno con el esquema de `punto_operacion` y `desglose` CCC frente al resto; `null` con su motivo
+en `motivos_null` si no aplica. `calibrador_final_en_oof`: OOF sin calibrar de entrenamiento por el calibrador final con
+el umbral oficial (dentro de la muestra) y `x_thresholds_entre_oof` (isotónica). `extremos` (semana de
+`configuracion.extremos`, RL): distribución de la variable sin escalar y escalada, `fuera_de_rango_entrenamiento`,
+`filas_con_extremo_en_la_variable` y `recorte` (alertas que cambian al acotar cada SHAP a ±5, método de `shap_analisis.py`).
+
 ## Informes de pruebas de la API (`pruebas/api-<fecha>-NN_*`)
 
 `api/exportar_pruebas.py` (docs/diseno-api.md §10), sin experimento asociado: `_pruebas.xml` (JUnit de todo `api/tests`
@@ -386,6 +407,8 @@ requisito y descripción; falla si la tabla del script no coincide con las rutas
 - Los valores `0` de los ejemplos son marcadores: se rellenan con resultados reales, nunca a mano.
 - No borrar experimentos antiguos citados en la memoria; añadir nuevos con otro `id`.
 - De 2014J, hasta la evaluación final de la Entrega 3, solo se exportan recuentos descriptivos: nunca predicciones ni métricas.
+- Un `diagnostico_prueba` lleva `posterior_a_prueba: true` y el `plan_evaluacion` de la evaluación que diagnostica; no es
+  otra evaluación ni un resultado alternativo.
 - Ningún experimento con `evaluado_en_prueba: true` sin `plan_evaluacion` cuyo preregistro, sin `pendientes`, esté
   confirmado en el commit del experimento o en uno anterior (`plan_evaluacion.commit`).
 - Sin datos personales del autor en ningún archivo exportado.
