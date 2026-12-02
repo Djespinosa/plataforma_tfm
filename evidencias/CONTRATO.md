@@ -387,6 +387,12 @@ scripts.diagrama_arquitectura`, desde un árbol limpio, añade o sustituye en `a
 tablas y disparadores de D-2, desde `api/tablas.py` y la migración) y `arquitectura/endpoints.md` (método, ruta,
 requisito y descripción; falla si la tabla del script no coincide con las rutas registradas en Flask).
 
+## `version.json` (versión final citable)
+
+`{etiqueta, commit_codigo, version, notas}`: nombre de la etiqueta anotada de git (sin entregas ni fechas), último commit
+que cambia algo fuera de `evidencias/` (el código que la etiqueta contiene) y versión de la plataforma. La etiqueta se
+pone sobre el commit que añade o cambia este archivo, que por eso no puede registrar su propio hash.
+
 ## `manifest.json`
 
 ```json

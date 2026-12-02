@@ -1,0 +1,10 @@
+{
+  "etiqueta": "v1.1.0",
+  "commit_codigo": "d15d3c5",
+  "version": "1.1.0",
+  "notas": {
+    "etiqueta": "anotada, sobre el commit que añade este archivo (un commit no puede contener su propio hash); commit_codigo es el último commit que cambia algo fuera de evidencias/, idéntico al código de la etiqueta",
+    "web_package_json": "web/package.json conserva \"version\": \"0.0.0\" (la interfaz no se modificó); la versión de la plataforma es la de este archivo",
+    "etiquetas_anteriores": "v1.0-entrega2 y v1.0.1-entrega2 se conservan"
+  }
+}
