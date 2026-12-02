@@ -10,7 +10,8 @@ Lectura primaria (D20): inflación = ROC-AUC del modelo con fuga en su població
 Complementaria: el modelo con fuga en las filas comunes frente al principal (pareada, DeLong informativo). Descomposición:
 inflación = [fuga(su población) − fuga(comunes)] (evaluar con los retirados) + [fuga(comunes) − principal] (entrenar con
 ellos). Los tres IC salen del mismo bootstrap por estudiante sobre la población con fuga. Como los hiperparámetros se
-buscaron sin fuga, la inflación es una cota inferior (D38). Solo validación cruzada: 2014J no se lee.
+buscaron sin fuga, la inflación es una estimación previsiblemente sesgada a la baja (D38). Solo validación cruzada: 2014J
+no se lee.
 
 Uso:
     python ml/sensibilidad_fuga.py ml/configs/sin_exclusion_retirados.json

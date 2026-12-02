@@ -8,8 +8,8 @@ excluirlas, con IC bootstrap pareado y p de DeLong.
 
 Salvaguarda de D38: si en algún momento excluirlas cuesta ≥ 0,02 (estimación puntual) en algún candidato, o entre el
 mejor candidato de cada variante, la configuración principal debería pasar a ser "con" y repetirse la búsqueda; el
-script lo registra y lo avisa, no cambia nada por su cuenta. La ventaja medida es una cota inferior (la búsqueda se
-hizo sin sensibles). Solo validación cruzada: 2014J no se lee.
+script lo registra y lo avisa, no cambia nada por su cuenta. La ventaja medida es una estimación previsiblemente
+sesgada a la baja (la búsqueda se hizo sin sensibles). Solo validación cruzada: 2014J no se lee.
 
 Uso:
     python ml/variante.py ml/configs/con_sensibles.json
@@ -267,7 +267,8 @@ def main() -> None:
         "particion": principal["particion"],
         "reentrenamiento": "sin nueva búsqueda (D38): hiperparámetros de cada familia y momento tomados de "
                            f"{principal['id']}; mismos pliegues, filas y semillas; apilamiento (D48) con los modelos "
-                           "de la variante. La ventaja de 'con' es una cota inferior (búsqueda hecha sin sensibles)",
+                           "de la variante. La ventaja de 'con' es una estimación previsiblemente sesgada a la baja "
+                           "(búsqueda hecha sin sensibles)",
         "comparacion": "por modelo, ROC-AUC out-of-fold calibrada con − sin sensibles sobre las mismas filas; las "
                        f"predicciones 'sin' son las de {principal['id']} (SHA-256 comprobado); IC bootstrap pareado "
                        "del 95 % sin ajustar y p de DeLong, que solo se informa",
