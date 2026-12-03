@@ -1,0 +1,36 @@
+{
+  "id": "ux-2026-12-03-03",
+  "tipo": "comprobacion_2014j",
+  "fecha": "2026-12-03T14:38:00",
+  "commit": "6edb0bb",
+  "commit_codigo": "6edb0bb",
+  "descripcion": "Filas de la cohorte de prueba 2014J en cada CSV usado en las evidencias del cierre de la interfaz (salvaguarda de procedimiento U-1, no una garantía: la API es genérica)",
+  "criterio": "alguna celda igual a «2014J», sin distinguir mayúsculas ni espacios, en cualquier columna",
+  "csv": [
+    {
+      "ruta": "data/procesado/demo/entrenamiento_semana_4.csv",
+      "sha256": "d157df0679aaad3bb1d33ddbd92a8b4d99153b5aea18517cd6867c1c4ef612c6",
+      "filas": 18304,
+      "filas_2014j": 0
+    },
+    {
+      "ruta": "data/procesado/demo/semana_12_2014B.csv",
+      "sha256": "a0d98791512f79d901b9f11b8cb045f6219ecfb6e6e2acbab09da491c13e8eed",
+      "filas": 6019,
+      "filas_2014j": 0
+    },
+    {
+      "ruta": "data/procesado/demo/semana_4_2014B.csv",
+      "sha256": "d633e9d337551e6a22bb4495ba4e6c868b62aadd181dfd5e512d6852f5e86357",
+      "filas": 6506,
+      "filas_2014j": 0
+    },
+    {
+      "ruta": "data/procesado/sintetico/sintetico_entrenamiento.csv",
+      "sha256": "5e0560a13413f8beabac8f272b3533afce343a9a5506bc385b2619c3c48c04e0",
+      "filas": 1200,
+      "filas_2014j": 0
+    }
+  ],
+  "filas_2014j_total": 0
+}

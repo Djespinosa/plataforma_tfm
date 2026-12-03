@@ -1,6 +1,6 @@
 {
-  "generado": "2026-12-03T13:53:45",
-  "commit": "925754c",
+  "generado": "2026-12-03T14:38:00",
+  "commit": "6edb0bb",
   "experimentos": [
     "experimentos/exp-2026-10-05-01.json",
     "experimentos/exp-2026-10-05-02.json",
@@ -525,6 +525,12 @@
       "descripcion": "Vectores de referencia de la no regresión (código de v1.1.0)",
       "informe": "ux-2026-12-03-02",
       "commit": "925754c"
+    },
+    {
+      "archivo": "usabilidad/linea-base/ux-2026-12-03-03_sin_2014j.json",
+      "descripcion": "Comprobación de que los CSV usados no tienen filas de 2014J",
+      "informe": "ux-2026-12-03-03",
+      "commit": "6edb0bb"
     }
   ]
 }
