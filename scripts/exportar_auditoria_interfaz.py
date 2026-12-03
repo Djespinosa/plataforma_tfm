@@ -215,7 +215,7 @@ def main() -> None:
         {"archivo": f"usabilidad/{args.carpeta}/{id_}_indice.md",
          "descripcion": "Índice de capturas de la interfaz (vista, ruta, commit y datos)", "informe": id_,
          "commit": commit}])
-    print(f"{id_}: {len(vistas)} vistas; Lighthouse mínimo {auditoria['resumen']['lighthouse_min']}; "
+    print(f"{id_}: {auditoria['resumen']['vistas']} vistas; Lighthouse mínimo {auditoria['resumen']['lighthouse_min']}; "
           f"críticas de axe {auditoria['resumen']['axe_criticas']}")
 
 
