@@ -18,8 +18,8 @@ from pathlib import Path
 
 import pandas as pd
 
-from evidencias import EVIDENCIAS, commit_codigo, comprobar_arbol_limpio, escribir_json
-from scripts.ux_comun import describir_csv, registrar, siguiente_id
+from scripts.ux_comun import describir_csv, registrar, siguiente_id  # primero: importa api, que pone ml/ en sys.path
+from evidencias import EVIDENCIAS, commit_codigo, comprobar_arbol_limpio, escribir_json  # noqa: E402
 
 COHORTE_PRUEBA = "2014J"
 

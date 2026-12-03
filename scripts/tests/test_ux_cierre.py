@@ -94,3 +94,16 @@ def test_conjunto_sintetico_determinista_ficticio_y_con_retiros_en_el_grupo_rese
     reservado = a[a["curso_periodo"].isin(COHORTE_RESERVADA)]
     assert set(reservado["se_retiro"]) == {"Sí", "No"} and set(a["se_retiro"]) == {"Sí", "No"}
     assert (a["tareas_entregadas"] <= a["tareas_vencidas"]).all()
+
+
+@pytest.mark.parametrize("modulo", ["scripts.comprobar_2014j", "scripts.no_regresion_interfaz",
+                                    "scripts.exportar_auditoria_interfaz", "scripts.datos_sinteticos"])
+def test_los_scripts_arrancan_en_un_proceso_nuevo(modulo):
+    # En pytest api ya está importado; en un proceso nuevo «evidencias» podría resolverse como la carpeta evidencias/.
+    import subprocess
+    import sys
+
+    from api import RAIZ
+
+    r = subprocess.run([sys.executable, "-m", modulo, "--help"], cwd=RAIZ, capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr
