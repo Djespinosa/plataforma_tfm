@@ -990,3 +990,79 @@ importantes antes de la congelación).
 | Revisión del diagrama de arquitectura | `scripts/diagrama_arquitectura.py`: en un ensayo con `--salida` sin `manifest.json`, `registrar()` crea las secciones sin `generado` ni `commit` delante (no aplica el orden de `ml/evidencias.actualizar_manifest`); en `evidencias/` no ocurre |
 | Revisión de la exportación de pruebas web | `scripts/exportar_pruebas_web.py`: si falla el segundo `shutil.move` o la escritura del manifest queda un archivo sin entrada (mismo riesgo que `api/exportar_pruebas.py`); sin prueba de `main` (nada escrito si fallan las pruebas; dos entradas con `id`); la comprobación de rutas distingue mayúsculas y un nombre de prueba con `hostname=` abortaría (falso positivo); `siguiente_id` y `limpiar_junit` duplican en parte los de la API |
 | Revisión de la corrección posterior a la congelación (2026-11-04) | `ml/variante.py` (docstring y texto del JSON), `ml/sensibilidad_fuga.py` y `ml/configs/sin_exclusion_retirados.json` siguen diciendo «cota inferior»: alinearlos con D38-concreción-sensibles y D38-concreción-D20 antes de la próxima exportación de esos experimentos (no cambia ninguna evidencia ya exportada) |
+
+## 14. Cierre: textos, diccionario de variables y guía (2026-12-02)
+
+Encargo: `prompt-plataforma-cierre-e3.md` (versión 2); decisiones D10-rev y U-1 a U-8 en `docs/diseno-web.md` §15.1.
+**Ningún número cambia**: los cambios de esta sección son de texto, de lectura del CSV (U-3, sin efecto en los CSV de
+coma) y de metadatos; la no regresión lo demuestra con todos los paquetes que la API puede servir. **Sin rutas nuevas**:
+siguen siendo 19; algunas respuestas ganan campos (aditivos) y `evidencias/arquitectura/endpoints.md` se regenera.
+
+### 14.1 Textos en el dominio (B1, U-2)
+
+`api/textos.py` pasa al vocabulario del retiro estudiantil (estudiante o matrícula, retiro, columna que indica si el
+estudiante se retiró, grupo reservado para la comprobación final, semana del curso). Los `ErrorValidacion` de
+`ml/automl/validacion.py` que llegan al usuario se reescriben igual (solo cadenas). Tabla antes → después en
+`evidencias/usabilidad/textos_antes_despues.md`. `api/tests/test_textos.py` cubre todos los textos nuevos.
+
+### 14.2 Diccionario de variables (B2, U-6)
+
+- Formato único: `{columna: {nombre, descripcion, unidad}}` (unidad opcional; `null` si no la hay).
+- **Modelo de datos:** una columna nueva, `experimento.diccionario` (JSONB, admite `NULL`), con su migración de Alembic.
+  Ninguna tabla nueva ni ningún otro cambio. Se guarda en el experimento (no en `configuracion`, que en los importados es
+  copia del JSON de origen) y lo heredan sus modelos; `reintentar` lo copia.
+- Experimentos web: campo opcional `diccionario` en `POST /api/experimentos` y en `/validacion` (solo columnas del
+  conjunto; texto sin `CARACTERES_NO_ADMITIDOS`). La interfaz lo rellena con campos por columna o leyendo en el navegador
+  un CSV `columna,nombre,descripcion,unidad` (sin ruta nueva).
+- Importados: `flask --app api importar-paquetes … --diccionario <csv>` con el mismo formato genérico. El de OULAD,
+  `scripts/diccionario_oulad.csv`, se genera del catálogo `exp-2026-10-23-02` (variables de los modelos) y sus nombres los
+  revisa el estudiante; una prueba exige que cubra exactamente las columnas de los paquetes desplegados. La API no
+  contiene nombres de OULAD.
+- Respuestas: `GET /api/modelos/<id>`, explicación global, explicación local y lote añaden `nombre`, `descripcion` y
+  `unidad` por variable; sin diccionario, `nombre` = la columna.
+
+### 14.3 Lectura del CSV y avisos de la carga (B4, U-3)
+
+- U-3 en `tablas_csv.leer_csv` (también lo usa la estimación): con «;», las columnas cuyos valores no vacíos cumplen
+  `^-?\d+(,\d+)?$` se leen como número con coma decimal; sin millares. Aviso con las columnas interpretadas.
+- Avisos nuevos (nunca bloquean): posible fuga por el nombre de la columna (`final`, `resultado`, `baja`, `nota_final`,
+  `unregistration`, `final_result`…), posible identificador (todos los valores distintos, también numéricos) y posible
+  dato personal por el nombre (nombre, apellido, correo, email, documento, dni, teléfono) o por valores con forma de
+  correo. Cada aviso dice qué pasa, dónde y qué hacer, y remite a la guía.
+- Resumen: al cargar, «N filas y M columnas»; en `/validacion`, con la columna del retiro y la de grupo ya elegidas,
+  `resumen_texto` («1245 estudiantes de 6 cursos; el 18 % se retiró») y los avisos de la columna del retiro (valores
+  distintos, filas sin valor que no se usarán).
+
+### 14.4 Ficha de evaluación, lista y explicación en frases (B6, B7, U-4, U-5, U-8)
+
+- `GET /api/experimentos/<id>/evaluacion` añade `ficha` (lista de frases): modelo usado y razón de la elección (desde
+  `motivo` y el contraste, sin «por qué»), sensibilidad, precisión y tasa de alerta juntas, calibración solo con U-5 (la
+  curva es la de las OOF con los calibradores anidados de cada pliegue, la que ya guardan el entrenamiento web y el
+  importador desde `p_<modelo>`), el origen de las cifras (validación con cursos anteriores), la equidad si hay variables
+  sensibles y el aviso fijo:
+  «La capacidad del modelo para ordenar a los estudiantes suele mantenerse en un curso nuevo, pero la proporción de
+  retiros que se marcan y el número de estudiantes marcados pueden cambiar: el umbral de alerta se fijó con cursos
+  anteriores. Conviene revisar el umbral con los primeros resultados del curso.» (borrador, lo valida el estudiante).
+  Nombra el entrenamiento por su nombre o por el `momento` del modelo, nunca «semana k» inventada (U-8).
+- `GET /api/predicciones/<lote>` añade `encabezado_texto` («De 312 estudiantes, 41 (13 %) quedan marcados para
+  seguimiento con el umbral de este modelo»).
+- Explicación local: `resumen` con frases «Lo que más eleva la estimación del modelo: …» / «Lo que más la reduce: …», con
+  nombre llano, valor y unidad, y la escala U-4; la escala del modelo y la nota de la puntuación sin calibrar quedan en el
+  detalle.
+- Métricas siempre de validación (OOF); nada de 2014J.
+
+### 14.5 Seguimiento (B5)
+
+`ETAPAS` en lenguaje llano («Probando siete tipos de modelos…», «Ajustando las probabilidades…»).
+
+### 14.6 Scripts de evidencia del cierre (`scripts/`)
+
+- `comprobar_2014j.py` (U-1): lista de CSV usados en capturas, vectores y pruebas, su SHA-256 y «filas de 2014J: 0»
+  (busca el valor en todas las columnas de texto); JSON en `evidencias/usabilidad/`.
+- `no_regresion_interfaz.py` (A3 y D1): vectores de probabilidad, alerta y SHAP sobre los CSV de `data/procesado/demo/`
+  de los paquetes que la API sirve (la RL desplegada de las cuatro semanas, por el mismo camino que la API) y, con las
+  mismas funciones de `api/servicios` y `ml/automl`, los de la variante con variables sensibles (el importador los omite
+  por `desplegado: False`) y cualquier otro paquete de `data/procesado/modelos/` que el importador aceptara; referencia
+  con v1.1.0 y comparación final con diferencia máxima absoluta 0 (`diseno-web.md` §15.4).
+- `capturas_auditoria` (Node, en `web/`): capturas a 2× con Playwright, axe con `@axe-core/playwright` y Lighthouse en
+  local, por vista.

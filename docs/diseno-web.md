@@ -21,8 +21,10 @@ accesibilidad, Lighthouse y usabilidad; WCAG 2.1 AA se aplica desde el primer in
 Invariantes del `frontend`:
 1. Solo habla con `/api` por HTTP/JSON. No calcula métricas, umbrales ni contribuciones: ordenar, filtrar, paginar y
    formatear números (porcentaje, coma decimal) no son cálculos de modelado.
-2. Nada de OULAD en `web/` (D10): ni nombres de columnas, ni presentaciones, ni «retiro». El dominio se nombra con el
-   vocabulario genérico de la API: «casos», «clase positiva», «marcados para seguimiento».
+2. Nada de OULAD en `web/` (**D10-rev**, 2026-12-02): ni nombres de columnas ni presentaciones de OULAD. La interfaz se
+   orienta a la detección temprana del retiro estudiantil y habla de estudiantes, matrículas, cursos y retiro (§15); el
+   motor sigue aceptando cualquier CSV tabular. Los nombres llanos de las variables llegan siempre por la API (diccionario
+   de `docs/diseno-api.md` §14), nunca escritos en `web/`. *(Antes, D10: vocabulario genérico «casos», «clase positiva».)*
 3. Ninguna petición sale del equipo: sin CDN, fuentes externas ni analítica (`"cli": {"analytics": false}`).
 4. Ningún texto de la API se reescribe: avisos, lecturas, `motivo_texto`, textos del punto de operación y mensajes de
    error se muestran tal cual. Interpolación normal de Angular; nunca `[innerHTML]` ni `bypassSecurityTrust*`.
@@ -261,8 +263,8 @@ CSV».
   - `avisos.escala` y `avisos.causalidad` (la nota fija), siempre visibles.
 - Detalle: tabla `todas`, valor base y log-odds con `escala`.
 - La vista también muestra `aviso_rendimiento` (D-4; ajuste A-1 del §11).
-- Los nombres de variable se muestran como vienen en el CSV: la plataforma es genérica (D10) y no tiene etiquetas
-  llanas por columna (limitación para la memoria).
+- Los nombres de variable se muestran con el nombre llano del diccionario del modelo si lo hay (§15, B2) y, si no, como
+  vienen en el CSV. *(Hasta v1.1.0 no había diccionario: limitación resuelta en el cierre.)*
 
 ## 7. Accesibilidad (WCAG 2.1 AA desde el principio)
 
@@ -416,3 +418,51 @@ orden; I-9 solo entra si están I-0 a I-8.
 
 Tras confirmarlas, se resumen en «Decisiones técnicas» de la skill `arquitectura` y en su sección «Interfaz Angular»;
 este documento no las escribe allí, por indicación del encargo.
+
+## 15. Cierre: rediseño de la experiencia de usuario (2026-12-02)
+
+Encargo: `prompt-plataforma-cierre-e3.md` (versión 2). Punto de partida `v1.1.0` (HEAD `f839dbb`, código `d15d3c5`);
+etiqueta final propuesta `v1.2.0`. **Ningún número cambia** (motor, modelos, umbrales, probabilidades, explicaciones,
+experimentos); lo demuestra la prueba de no regresión (§15.4). Sin evaluación con usuarios: OE6 se retiró y OE5 sigue
+siendo una verificación técnica.
+
+### 15.1 Decisiones del estudiante (2026-12-02)
+
+| Id | Decisión |
+|---|---|
+| D10-rev | Interfaz en el dominio del retiro estudiantil (estudiante, matrícula, curso, retiro, semana del curso) con el motor genérico; sin nombres de columnas ni presentaciones de OULAD en `web/`; lo técnico queda en «Ver el detalle técnico» |
+| U-1 | Salvaguarda de 2014J por procedimiento (opción a): comprobación en `scripts/` de que ningún CSV usado en capturas, vectores o pruebas contiene filas de 2014J, exportada a `evidencias/` con el SHA-256 de cada CSV; la vista del grupo reservado se captura con un conjunto sintético marcado como tal. Nada específico de OULAD en la API |
+| U-2 | Los mensajes visibles de `ml/automl/validacion.py` se reescriben (solo cadenas; ningún SHA-256 registrado cubre el archivo) |
+| U-3 | Decimal con coma solo si el separador detectado es «;» y en columnas cuyos valores no vacíos cumplen `^-?\d+(,\d+)?$`, sin millares; aviso en la carga con lo interpretado |
+| U-4 | Escala propia del resumen local por \|contribución\| en log-odds: «aumenta/reduce mucho» ≥ 1,0 (multiplica las odds, razón de probabilidades, por unas 2,7); «algo» entre 0,3 y 1,0; «poco» < 0,3. Declarada en la ayuda; el detalle técnico mantiene la escala del modelo y recuerda que las contribuciones se calculan sobre la puntuación sin calibrar y que su suma no es la probabilidad mostrada |
+| U-5 | Frase de calibración de la ficha solo si el tramo de la curva OOF (calibradores anidados de cada pliegue, nunca el calibrador final aplicado a esas OOF) más cercano al 30 % tiene ≥ 30 matrículas y \|estimado − observado\| ≤ 5 puntos; dice el tramo real («alrededor del X %») y se rotula como lectura de la validación con cursos anteriores. La calcula la API |
+| U-6 | Valores con su unidad («12 días»), sin combinar columnas |
+| U-7 | Playwright, `@axe-core/playwright` y Lighthouse como dependencias de desarrollo de `web/`; Lighthouse en local (CLI o Node), sin PageSpeed ni servicios en línea y sin telemetría. Sustituye a W-10 (capturas manuales): capturas automáticas a escala 2× |
+| U-8 | La plataforma no conoce la semana: la ficha y el encabezado de la lista usan el nombre que el usuario dio al entrenamiento (en los importados, el `momento` del modelo) |
+
+### 15.2 Rutas nuevas de la interfaz (sin rutas nuevas en la API)
+
+`/guia` (cómo preparar sus datos, con las plantillas ficticias en `public/plantillas/`), `/glosario` y `/acerca` (qué hace
+y qué no hace la plataforma), enlazadas desde el inicio, la carga, la estimación y la cabecera. Contenido estático en
+`textos.ts`; las cifras de la guía (mínimo por clase, tamaño máximo, filas por estimación, separadores) se leen de la API
+cuando las expone y, si no, se citan sin número.
+
+### 15.3 Componentes y textos
+
+- Icono de ayuda accesible (botón con `aria-expanded` y `aria-describedby`, operable por teclado) junto a cada término
+  del glosario.
+- Ficha de evaluación (B6), resumen local en frases (B7) y encabezado de la lista: frases construidas en la API con
+  plantillas deterministas (`api/textos.py`); la web las muestra tal cual (invariante 4).
+- Todos los textos nuevos pasan las pruebas de vocabulario (también «por qué» y «motivo»), incluidas la guía y la ficha.
+- Las capturas con estimaciones de 2014B conservan el aviso de que las filas pueden haber formado parte del entrenamiento.
+
+### 15.4 Evidencias del cierre
+
+Línea base en `evidencias/usabilidad/linea-base/` (capturas, índice, Lighthouse, axe y vectores de referencia de todos
+los paquetes desplegados, sin y con variables sensibles), reinspección en `evidencias/usabilidad/final/`, capturas finales en
+`evidencias/capturas/`, comprobación de 2014J y no regresión (diferencia máxima absoluta 0 en probabilidades; si por coma
+flotante no fuera exactamente 0, se consulta al estudiante antes de aceptar ≤ 1e-12). Esquemas en `evidencias/CONTRATO.md`.
+
+### 15.5 Orden
+
+Fase 0 (diseño) → fase 1 (línea base) → B1, B2, B6, B7 → B4, B5 → C y D1 → B3, B8, B9, B10 → cierre (D2, D3).
