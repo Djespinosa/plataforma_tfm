@@ -1,0 +1,242 @@
+{
+  "id": "ux-2026-12-03-02",
+  "tipo": "no_regresion_referencia",
+  "fecha": "2026-12-03T13:53:45",
+  "commit": "925754c",
+  "commit_codigo": "925754c",
+  "experimento_paquetes": "exp-2026-10-29-03",
+  "excluidos": [
+    {
+      "archivo": "exp-2026-11-25-01_con_fuga_mejor_automl_semana_0.joblib",
+      "motivo": "desplegado: False y de exp-2026-11-25-01; el importador lo omite y la API no lo sirve"
+    },
+    {
+      "archivo": "exp-2026-11-25-01_con_fuga_mejor_automl_semana_12.joblib",
+      "motivo": "desplegado: False y de exp-2026-11-25-01; el importador lo omite y la API no lo sirve"
+    },
+    {
+      "archivo": "exp-2026-11-25-01_con_fuga_mejor_automl_semana_4.joblib",
+      "motivo": "desplegado: False y de exp-2026-11-25-01; el importador lo omite y la API no lo sirve"
+    },
+    {
+      "archivo": "exp-2026-11-25-01_con_fuga_mejor_automl_semana_8.joblib",
+      "motivo": "desplegado: False y de exp-2026-11-25-01; el importador lo omite y la API no lo sirve"
+    },
+    {
+      "archivo": "exp-2026-11-25-01_con_fuga_rl_desplegada_semana_0.joblib",
+      "motivo": "desplegado: False y de exp-2026-11-25-01; el importador lo omite y la API no lo sirve"
+    },
+    {
+      "archivo": "exp-2026-11-25-01_con_fuga_rl_desplegada_semana_12.joblib",
+      "motivo": "desplegado: False y de exp-2026-11-25-01; el importador lo omite y la API no lo sirve"
+    },
+    {
+      "archivo": "exp-2026-11-25-01_con_fuga_rl_desplegada_semana_4.joblib",
+      "motivo": "desplegado: False y de exp-2026-11-25-01; el importador lo omite y la API no lo sirve"
+    },
+    {
+      "archivo": "exp-2026-11-25-01_con_fuga_rl_desplegada_semana_8.joblib",
+      "motivo": "desplegado: False y de exp-2026-11-25-01; el importador lo omite y la API no lo sirve"
+    },
+    {
+      "archivo": "exp-2026-11-25-01_principal_mayoritaria_semana_0.joblib",
+      "motivo": "desplegado: False y de exp-2026-11-25-01; el importador lo omite y la API no lo sirve"
+    },
+    {
+      "archivo": "exp-2026-11-25-01_principal_mayoritaria_semana_12.joblib",
+      "motivo": "desplegado: False y de exp-2026-11-25-01; el importador lo omite y la API no lo sirve"
+    },
+    {
+      "archivo": "exp-2026-11-25-01_principal_mayoritaria_semana_4.joblib",
+      "motivo": "desplegado: False y de exp-2026-11-25-01; el importador lo omite y la API no lo sirve"
+    },
+    {
+      "archivo": "exp-2026-11-25-01_principal_mayoritaria_semana_8.joblib",
+      "motivo": "desplegado: False y de exp-2026-11-25-01; el importador lo omite y la API no lo sirve"
+    },
+    {
+      "archivo": "exp-2026-11-25-01_principal_mejor_automl_semana_0.joblib",
+      "motivo": "desplegado: False y de exp-2026-11-25-01; el importador lo omite y la API no lo sirve"
+    },
+    {
+      "archivo": "exp-2026-11-25-01_principal_mejor_automl_semana_12.joblib",
+      "motivo": "desplegado: False y de exp-2026-11-25-01; el importador lo omite y la API no lo sirve"
+    },
+    {
+      "archivo": "exp-2026-11-25-01_principal_mejor_automl_semana_4.joblib",
+      "motivo": "desplegado: False y de exp-2026-11-25-01; el importador lo omite y la API no lo sirve"
+    },
+    {
+      "archivo": "exp-2026-11-25-01_principal_mejor_automl_semana_8.joblib",
+      "motivo": "desplegado: False y de exp-2026-11-25-01; el importador lo omite y la API no lo sirve"
+    },
+    {
+      "archivo": "exp-2026-11-25-01_principal_rl_defecto_semana_0.joblib",
+      "motivo": "desplegado: False y de exp-2026-11-25-01; el importador lo omite y la API no lo sirve"
+    },
+    {
+      "archivo": "exp-2026-11-25-01_principal_rl_defecto_semana_12.joblib",
+      "motivo": "desplegado: False y de exp-2026-11-25-01; el importador lo omite y la API no lo sirve"
+    },
+    {
+      "archivo": "exp-2026-11-25-01_principal_rl_defecto_semana_4.joblib",
+      "motivo": "desplegado: False y de exp-2026-11-25-01; el importador lo omite y la API no lo sirve"
+    },
+    {
+      "archivo": "exp-2026-11-25-01_principal_rl_defecto_semana_8.joblib",
+      "motivo": "desplegado: False y de exp-2026-11-25-01; el importador lo omite y la API no lo sirve"
+    }
+  ],
+  "entorno": {
+    "python": "3.13.3",
+    "pandas": "3.1.0",
+    "numpy": "2.5.4",
+    "scikit-learn": "1.9.1",
+    "shap": "0.54.1",
+    "joblib": "1.6.0"
+  },
+  "descripcion": "Vectores de referencia (probabilidad calibrada, alerta, log-odds sin calibrar, valor base y SHAP por variable) de los paquetes desplegados y de su variante con variables sensibles sobre los CSV de demostración (2014B; para la variante, las mismas filas de los cortes; filas que pueden haber formado parte del entrenamiento: comprueban que nada cambia, no miden rendimiento)",
+  "codigo_base": {
+    "etiqueta": "v1.1.0",
+    "cambios_en_api_ml_web_src": []
+  },
+  "camino": "tablas_csv.leer_csv → tablas_csv.coaccionar → explicacion.predecir → explicacion.explicar (el de POST /api/modelos/{id}/predicciones)",
+  "paquetes": [
+    {
+      "paquete": "exp-2026-10-29-03_con_sensibles_semana_0.joblib",
+      "sha256": "33f6ac5da135ee4fe9ca75df09f49a8594223407da9717a617a1d863a6dde516",
+      "semana": 0,
+      "variante": "con_sensibles",
+      "desplegado": false,
+      "csv": {
+        "ruta": "exp-2026-10-23-02: semana_0.parquet, partición de entrenamiento, 2014B (CSV en memoria con las columnas del paquete; el CSV de demostración no trae las variables sensibles)",
+        "sha256": "52b64439f6601b04f27ddf878a4453c3e38af446c0d2c51b0eed73cb01b61a1c",
+        "filas_2014j": 0
+      },
+      "filas": 6789,
+      "vectores": {
+        "ruta": "data/procesado/no_regresion/ux-2026-12-03-02_exp-2026-10-29-03_con_sensibles_semana_0.parquet",
+        "sha256": "b8e680485d12fbe39fde9efebb91ce00456423a0c448c76dddbe3094cb667e34"
+      }
+    },
+    {
+      "paquete": "exp-2026-10-29-03_con_sensibles_semana_12.joblib",
+      "sha256": "226e3d1dbbe6db42c5185e5fe5cd59b805ee1b34415cbcffa5ae5fa47aabf11a",
+      "semana": 12,
+      "variante": "con_sensibles",
+      "desplegado": false,
+      "csv": {
+        "ruta": "exp-2026-10-23-02: semana_12.parquet, partición de entrenamiento, 2014B (CSV en memoria con las columnas del paquete; el CSV de demostración no trae las variables sensibles)",
+        "sha256": "aea7eba703e29f0412746b681fa91226e88942059e0d75e890028640029ad8cf",
+        "filas_2014j": 0
+      },
+      "filas": 6019,
+      "vectores": {
+        "ruta": "data/procesado/no_regresion/ux-2026-12-03-02_exp-2026-10-29-03_con_sensibles_semana_12.parquet",
+        "sha256": "7a8928ec1f7d8783c71560c47dcec1b37a7289f1d571a736ead02ffcc7883df3"
+      }
+    },
+    {
+      "paquete": "exp-2026-10-29-03_con_sensibles_semana_4.joblib",
+      "sha256": "41b426d121b8cdc24b468612a5c77f9a1715f85245266056e56dbeb1de8d5b11",
+      "semana": 4,
+      "variante": "con_sensibles",
+      "desplegado": false,
+      "csv": {
+        "ruta": "exp-2026-10-23-02: semana_4.parquet, partición de entrenamiento, 2014B (CSV en memoria con las columnas del paquete; el CSV de demostración no trae las variables sensibles)",
+        "sha256": "1678b4c811fc1e676d757cae2eb782c38214c8b1aca27ae5912e0744217ee1ee",
+        "filas_2014j": 0
+      },
+      "filas": 6506,
+      "vectores": {
+        "ruta": "data/procesado/no_regresion/ux-2026-12-03-02_exp-2026-10-29-03_con_sensibles_semana_4.parquet",
+        "sha256": "beaab72d3c34507266e79b24db7e32f56d65b25c30b9d9926ff0ab589d68cf1a"
+      }
+    },
+    {
+      "paquete": "exp-2026-10-29-03_con_sensibles_semana_8.joblib",
+      "sha256": "dc6e5cea184998da5bb82b909b17cc9a849e176821fe7593c5484910ee718187",
+      "semana": 8,
+      "variante": "con_sensibles",
+      "desplegado": false,
+      "csv": {
+        "ruta": "exp-2026-10-23-02: semana_8.parquet, partición de entrenamiento, 2014B (CSV en memoria con las columnas del paquete; el CSV de demostración no trae las variables sensibles)",
+        "sha256": "1fba8c215aa58b96b49096c36c69c52fce38ca755995cceccdc287c545e4f76e",
+        "filas_2014j": 0
+      },
+      "filas": 6207,
+      "vectores": {
+        "ruta": "data/procesado/no_regresion/ux-2026-12-03-02_exp-2026-10-29-03_con_sensibles_semana_8.parquet",
+        "sha256": "e14027bab0bbe1150d7d9e87ac9036aa284f121ca936e83a68c55c963ffa5670"
+      }
+    },
+    {
+      "paquete": "exp-2026-10-29-03_semana_0.joblib",
+      "sha256": "abd5bf8d892cf8f921ce8ff1821055e4a00e179364cfd7395cdf5e3818769a80",
+      "semana": 0,
+      "variante": "principal",
+      "desplegado": true,
+      "csv": {
+        "ruta": "data/procesado/demo/semana_0_2014B.csv",
+        "sha256": "86521014fdb14288c8b6f143fbc49fcf255c68acf01a74a6bd363b87dac25220",
+        "filas_2014j": 0
+      },
+      "filas": 6789,
+      "vectores": {
+        "ruta": "data/procesado/no_regresion/ux-2026-12-03-02_exp-2026-10-29-03_semana_0.parquet",
+        "sha256": "9f6c4269b804e34a460a9387aac70a021a63f295f57cb3a64ea2686ab04ba345"
+      }
+    },
+    {
+      "paquete": "exp-2026-10-29-03_semana_12.joblib",
+      "sha256": "ee5b8d00509ec2028be94779494f80999726793aa6542cb6dd6c3abfef1bd367",
+      "semana": 12,
+      "variante": "principal",
+      "desplegado": true,
+      "csv": {
+        "ruta": "data/procesado/demo/semana_12_2014B.csv",
+        "sha256": "a0d98791512f79d901b9f11b8cb045f6219ecfb6e6e2acbab09da491c13e8eed",
+        "filas_2014j": 0
+      },
+      "filas": 6019,
+      "vectores": {
+        "ruta": "data/procesado/no_regresion/ux-2026-12-03-02_exp-2026-10-29-03_semana_12.parquet",
+        "sha256": "8729fe39c07d6ad90757d132f2824d52c1e51163825ef259476f024ec95b7e57"
+      }
+    },
+    {
+      "paquete": "exp-2026-10-29-03_semana_4.joblib",
+      "sha256": "c0fd920e9c6f333daf29eac156bc443c89851c7dadbe6392bf0a8d997375c388",
+      "semana": 4,
+      "variante": "principal",
+      "desplegado": true,
+      "csv": {
+        "ruta": "data/procesado/demo/semana_4_2014B.csv",
+        "sha256": "d633e9d337551e6a22bb4495ba4e6c868b62aadd181dfd5e512d6852f5e86357",
+        "filas_2014j": 0
+      },
+      "filas": 6506,
+      "vectores": {
+        "ruta": "data/procesado/no_regresion/ux-2026-12-03-02_exp-2026-10-29-03_semana_4.parquet",
+        "sha256": "7f0a40e6cf5476c6c08fc4ef5c234b99d710b94ff116e801fb1fc8cb165f1e75"
+      }
+    },
+    {
+      "paquete": "exp-2026-10-29-03_semana_8.joblib",
+      "sha256": "78655fd4ec4829d47fce120fe6172b26503ba69e25366fa447301cb8d244a3f6",
+      "semana": 8,
+      "variante": "principal",
+      "desplegado": true,
+      "csv": {
+        "ruta": "data/procesado/demo/semana_8_2014B.csv",
+        "sha256": "124462e28a94694bfca7d66c8bfcd7b23bfdcdda23072e0050027647f315fa16",
+        "filas_2014j": 0
+      },
+      "filas": 6207,
+      "vectores": {
+        "ruta": "data/procesado/no_regresion/ux-2026-12-03-02_exp-2026-10-29-03_semana_8.parquet",
+        "sha256": "3fe4bcf13eb57ead3c37221e78521693b0a5d4c12c25b93da20f1672c6b7674f"
+      }
+    }
+  ]
+}

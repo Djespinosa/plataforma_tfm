@@ -1,6 +1,6 @@
 {
-  "generado": "2026-12-03T10:28:27",
-  "commit": "129409d",
+  "generado": "2026-12-03T13:53:45",
+  "commit": "925754c",
   "experimentos": [
     "experimentos/exp-2026-10-05-01.json",
     "experimentos/exp-2026-10-05-02.json",
@@ -519,6 +519,12 @@
       "descripcion": "Índice de capturas de la interfaz (vista, ruta, commit y datos)",
       "informe": "ux-2026-12-03-01",
       "commit": "129409d"
+    },
+    {
+      "archivo": "usabilidad/linea-base/ux-2026-12-03-02_vectores.json",
+      "descripcion": "Vectores de referencia de la no regresión (código de v1.1.0)",
+      "informe": "ux-2026-12-03-02",
+      "commit": "925754c"
     }
   ]
 }
