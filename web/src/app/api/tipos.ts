@@ -216,6 +216,8 @@ export interface Lote {
     creado_en: string;
   };
   filas: FilaLote[];
+  /** «De 312 estudiantes, 41 (13 %) quedan marcados…» (B7). */
+  encabezado_texto: string;
   textos: { probabilidad: string };
   aviso_rendimiento: string;
   aviso_decision: string;
@@ -258,6 +260,9 @@ export interface ExplicacionLocal {
   explicador: Explicador;
   aumentan: Contribucion[];
   reducen: Contribucion[];
+  /** Resumen en frases con la escala U-4 («la eleva mucho / algo / poco») y la declaración de esa escala (B7). */
+  resumen: string[];
+  escala_resumen: string;
   resto: { n_variables: number; suma: number };
   todas: Contribucion[];
   sin_contribucion: SinContribucion[];

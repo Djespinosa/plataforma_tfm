@@ -1073,11 +1073,16 @@ estudiante se retiró, grupo reservado para la comprobación final, semana del c
   evaluados en el grupo reservado no se pueden modificar). Sustituye a `TEXTO_CALIBRACION`, que era una frase fija.
 - La interfaz abre el resumen con la ficha («En pocas palabras») y deja de repetir el motivo y las tres cifras; el umbral
   sigue debajo y `motivo_detalle` en el detalle técnico. `motivo_texto` se mantiene en la API.
-- `GET /api/predicciones/<lote>` añade `encabezado_texto` («De 312 estudiantes, 41 (13 %) quedan marcados para
-  seguimiento con el umbral de este modelo»).
-- Explicación local: `resumen` con frases «Lo que más eleva la estimación del modelo: …» / «Lo que más la reduce: …», con
-  nombre llano, valor y unidad, y la escala U-4; la escala del modelo y la nota de la puntuación sin calibrar quedan en el
-  detalle.
+- `GET /api/predicciones/<lote>` añade `encabezado_texto` (B7, implementado; `textos.texto_encabezado_lote`): «De 312
+  estudiantes, 41 (13 %) quedan marcados para seguimiento con el umbral de alerta de este modelo» (singular para 1; «menos
+  del 1 %» si redondea a 0 sin serlo; miles como en la interfaz). La interfaz añade debajo una línea sobre qué es el umbral.
+- Explicación local (B7, implementado): `resumen` (lista de frases, `textos.texto_resumen_local`) con «Lo que más eleva la
+  estimación del modelo: {nombre}: {valor} (la eleva mucho|algo|poco[; inusualmente grande]); …» y «Lo que más la reduce:
+  …», sobre los mismos `aumentan` y `reducen` (5 de mayor |φ|), con nombre llano, valor y unidad; si ninguna contribución
+  es distinta de 0, `RESUMEN_SIN_CONTRIBUCIONES`. Escala U-4 (`textos.GRADOS`): «mucho» si |φ| ≥ 1,0 (multiplica las odds
+  por unas 2,7), «algo» si 0,3 ≤ |φ| < 1,0 (odds × 1,35 a 2,7), «poco» si < 0,3; `escala_resumen` la declara. La interfaz
+  sustituye las dos listas con cifras por estas frases; las barras se mantienen; la escala del modelo (`avisos.escala`), la
+  suma del resto y `escala_resumen` pasan al detalle técnico; la nota fija de causalidad sigue debajo del resumen.
 - Métricas siempre de validación (OOF); nada de 2014J.
 
 ### 14.5 Seguimiento (B5)

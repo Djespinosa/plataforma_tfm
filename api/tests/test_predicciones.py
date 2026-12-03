@@ -62,6 +62,7 @@ def test_prediccion_lineal_igual_que_predecir_y_explicar(app, cliente, importado
     assert [f["probabilidad"] for f in lote["filas"]] == esperada["probabilidad"].tolist()
     assert [f["alerta"] for f in lote["filas"]] == esperada["alerta"].tolist()
     assert [f["identificador"] for f in lote["filas"]] == [f"A-{i}" for i in range(40)]
+    assert lote["encabezado_texto"] == explicaciones.textos.texto_encabezado_lote(40, int(esperada["alerta"].sum()))
     assert all("sugerencia" not in f for f in lote["filas"])  # RF-11: la plataforma no propone actuaciones
     assert lote["textos"] == {"probabilidad": "Probabilidad estimada por el modelo"}
 

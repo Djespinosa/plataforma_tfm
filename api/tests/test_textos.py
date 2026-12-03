@@ -25,7 +25,8 @@ NOTA = re.search(r'Nota fija bajo la explicación: "([^"]+)"', SKILL.read_text(e
 NOTA = " ".join(NOTA.split())
 # Valor de ejemplo para cada anotación de los parámetros de las funciones de textos.py.
 EJEMPLOS = {"str": "x", "object": "x", "int": 3, "float": 0.25, "float | None": 0.25, "list[str]": ["a", "b"],
-            "str | None": "x", "dict[str, float | None]": {"a": 0.1, "b": None}}
+            "str | None": "x", "dict[str, float | None]": {"a": 0.1, "b": None},
+            "list[dict]": [{"nombre": "x", "valor": "1", "contribucion": 0.5, "extrema": True}]}
 
 
 def cadenas(valor):

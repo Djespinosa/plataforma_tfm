@@ -80,3 +80,39 @@ def test_ficha_de_un_importado(app, cliente, entorno):  # noqa: F811
     sin_curva = next(m for m in modelos if m["momento"] == "semana 12")
     assert sin_curva["calibracion"]["lectura"] is None and sin_curva["calibracion"]["lectura_motivo"] is None
     assert len(sin_curva["ficha"]) >= 4
+
+
+# ---- B7: encabezado de la lista y resumen local en frases (U-4) ----
+
+@pytest.mark.parametrize("contribucion, esperado", [
+    (1.0, "mucho"), (-2.5, "mucho"), (0.999, "algo"), (0.3, "algo"), (-0.3, "algo"), (0.299, "poco"), (0.0, "poco")])
+def test_grados_de_la_escala_u4(contribucion, esperado):
+    assert textos.grado(contribucion) == esperado
+
+
+def test_resumen_local_en_frases():
+    from api.servicios import explicaciones
+    contribuciones = {"a": 0.5, "b": -6.0, "c": 0.1, "d": -0.2, "e": 1.3, "vacia": 0.0}
+    valores = {"a": 12.0, "b": 0.8333333, "c": "x", "d": None, "e": 3, "vacia": None}
+    nombres = {"a": {"nombre": "Días sin conexión", "unidad": "día|días"}, "e": {"nombre": "Tareas", "unidad": None}}
+    local = explicaciones.local(contribuciones, valores, ["vacia"], nombres)
+    assert local["resumen"] == [
+        "Lo que más eleva la estimación del modelo: Tareas: 3 (la eleva mucho); Días sin conexión: 12 días (la eleva "
+        "algo); c: x (la eleva poco).",
+        "Lo que más la reduce: b: 0,8333 (la reduce mucho; inusualmente grande); d: sin dato (la reduce poco)."]
+    assert local["escala_resumen"] == textos.ESCALA_RESUMEN
+    solo_suben = explicaciones.local({"a": 0.4}, {"a": 1.0}, [])
+    assert solo_suben["resumen"] == ["Lo que más eleva la estimación del modelo: a: 1 (la eleva algo)."]
+    assert explicaciones.local({"a": 0.0}, {"a": 1.0}, [])["resumen"] == [textos.RESUMEN_SIN_CONTRIBUCIONES]
+
+
+@pytest.mark.parametrize("n_filas, n_alertas, esperado", [
+    (312, 41, "De 312 estudiantes, 41 (13 %) quedan marcados para seguimiento con el umbral de alerta de este modelo."),
+    (300, 1, "De 300 estudiantes, 1 (menos del 1 %) queda marcado para seguimiento con el umbral de alerta de este "
+             "modelo."),
+    (1, 0, "De 1 estudiante, 0 (0 %) quedan marcados para seguimiento con el umbral de alerta de este modelo."),
+    (12000, 1560, "De 12 000 estudiantes, 1560 (13 %) quedan marcados para seguimiento con el umbral de alerta de este "
+                  "modelo."),
+])
+def test_encabezado_de_la_lista(n_filas, n_alertas, esperado):
+    assert textos.texto_encabezado_lote(n_filas, n_alertas) == esperado

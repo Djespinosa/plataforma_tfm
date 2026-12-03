@@ -108,6 +108,11 @@ def coma(valor: float, decimales: int = 2) -> str:
     return f"{valor:.{decimales}f}".replace(".", ",")
 
 
+def miles(n: int) -> str:
+    """Entero con espacio de miles a partir de 10 000, como formato.miles de la interfaz."""
+    return f"{n:,}".replace(",", " ") if n >= 10000 else str(n)
+
+
 def nombre_modelo(modelo: str) -> str:
     return NOMBRES_MODELOS.get(modelo, modelo)
 
@@ -241,6 +246,42 @@ AVISO_ESCALA = ("Las contribuciones están en la escala interna del modelo (log-
 AVISO_CAUSALIDAD = ("Estos factores describen cómo llegó el modelo a su estimación. No son causas comprobadas ni "
                     "sustituyen el conocimiento del equipo docente sobre el estudiante. La probabilidad es una "
                     "estimación, no una certeza, y la decisión corresponde siempre a las personas.")
+# Resumen local en frases (B7, U-4): escala propia por |contribución| en log-odds.
+GRADOS = ((1.0, "mucho"), (0.3, "algo"), (0.0, "poco"))
+RESUMEN_SIN_CONTRIBUCIONES = "Ningún dato cambia la estimación del modelo respecto a la de un estudiante medio."
+ESCALA_RESUMEN = ("En el resumen en frases, «mucho» corresponde a una contribución de al menos 1,0 en la escala del "
+                  "modelo (multiplica por unas 2,7 la razón entre la probabilidad de retirarse y la de no hacerlo), "
+                  "«algo» a una de entre 0,3 y 1,0 y «poco» a una menor de 0,3.")
+
+
+def grado(contribucion: float) -> str:
+    return next(palabra for corte, palabra in GRADOS if abs(contribucion) >= corte)
+
+
+def texto_resumen_local(aumentan: list[dict], reducen: list[dict]) -> list[str]:
+    """Frases «Lo que más eleva / reduce la estimación del modelo: …» con nombre llano, valor y grado U-4; cada elemento
+    es {nombre, valor, contribucion, extrema}."""
+    def partes(items: list[dict], verbo: str) -> str:
+        return "; ".join(f"{i['nombre']}: {i['valor']} ({verbo} {grado(i['contribucion'])}"
+                         f"{'; inusualmente grande' if i['extrema'] else ''})" for i in items)
+    frases = []
+    if aumentan:
+        frases.append(f"Lo que más eleva la estimación del modelo: {partes(aumentan, 'la eleva')}.")
+    if reducen:
+        frases.append(f"Lo que más la reduce: {partes(reducen, 'la reduce')}.")
+    return frases or [RESUMEN_SIN_CONTRIBUCIONES]
+
+
+def texto_encabezado_lote(n_filas: int, n_alertas: int) -> str:
+    """Encabezado de la lista (B7); la plataforma no conoce la semana, así que habla del umbral «de este modelo»."""
+    porcentaje = round(100 * n_alertas / n_filas)
+    cifra = "menos del 1 %" if n_alertas and not porcentaje else f"{porcentaje} %"
+    estudiantes = "estudiante" if n_filas == 1 else "estudiantes"
+    verbo = "queda marcado" if n_alertas == 1 else "quedan marcados"
+    return (f"De {miles(n_filas)} {estudiantes}, {miles(n_alertas)} ({cifra}) {verbo} para seguimiento con el umbral de "
+            "alerta de este modelo.")
+
+
 AVISO_EXTREMA = ("Algunas contribuciones son inusualmente grandes (más de 5 unidades en la escala del modelo). Suelen "
                  "aparecer cuando el valor del dato es poco habitual en comparación con los cursos usados para "
                  "entrenar; "

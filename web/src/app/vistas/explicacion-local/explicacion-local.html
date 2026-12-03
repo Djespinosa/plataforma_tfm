@@ -19,41 +19,11 @@
 
   <section aria-labelledby="factores">
     <h2 id="factores">{{ t.explicacionLocal.factores }}</h2>
-    <div class="factores">
-      <div>
-        <h3>{{ t.explicacionLocal.aumentan }}</h3>
-        @if (r.aumentan.length) {
-          <ul>
-            @for (c of r.aumentan; track c.variable) {
-              <li>
-                {{ c.nombre }}: {{ c.valor }} ({{ contribucion(c.contribucion) }})
-                @if (c.extrema) { <strong>{{ t.explicacionLocal.extrema }}</strong> }
-              </li>
-            }
-          </ul>
-        } @else {
-          <p>{{ t.explicacionLocal.ninguna }}</p>
-        }
-      </div>
-      <div>
-        <h3>{{ t.explicacionLocal.reducen }}</h3>
-        @if (r.reducen.length) {
-          <ul>
-            @for (c of r.reducen; track c.variable) {
-              <li>
-                {{ c.nombre }}: {{ c.valor }} ({{ contribucion(c.contribucion) }})
-                @if (c.extrema) { <strong>{{ t.explicacionLocal.extrema }}</strong> }
-              </li>
-            }
-          </ul>
-        } @else {
-          <p>{{ t.explicacionLocal.ninguna }}</p>
-        }
-      </div>
+    <div class="resumen-local">
+      @for (frase of r.resumen; track $index) {
+        <p>{{ frase }}</p>
+      }
     </div>
-    @if (resto()) {
-      <p>{{ resto() }}</p>
-    }
     @if (barras().length) {
       <app-grafico-barras [barras]="barras()" [conSigno]="true" [titulo]="t.explicacionLocal.grafico"
                           [descripcion]="t.explicacionLocal.graficoDescripcion"
@@ -63,7 +33,6 @@
     @if (r.avisos.extrema) {
       <app-aviso tipo="cautela"><p>{{ r.avisos.extrema }}</p></app-aviso>
     }
-    <app-aviso><p>{{ r.avisos.escala }}</p></app-aviso>
     <app-aviso><p>{{ r.avisos.causalidad }}</p></app-aviso>
   </section>
 
@@ -80,6 +49,11 @@
 
   <details>
     <summary>{{ t.detalleTecnico }}</summary>
+    <p>{{ r.avisos.escala }}</p>
+    <p>{{ r.escala_resumen }}</p>
+    @if (resto()) {
+      <p>{{ resto() }}</p>
+    }
     <dl class="datos">
       <dt>{{ t.explicacionLocal.escala }}</dt>
       <dd>{{ r.escala }}</dd>

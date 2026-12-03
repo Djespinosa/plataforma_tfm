@@ -24,6 +24,8 @@ const RESPUESTA: Respuesta = {
     { ...N, variable: 'x2', nombre: 'x2', valor: 'sin dato', contribucion: 6.1, extrema: true },
   ],
   reducen: [{ ...N, variable: 'c', nombre: 'Edición', valor: 'Febrero', contribucion: -0.25, extrema: false }],
+  resumen: ['texto de la API: lo que más la eleva', 'texto de la API: lo que más la reduce'],
+  escala_resumen: 'texto de la API: escala del resumen',
   resto: { n_variables: 3, suma: -0.05 },
   todas: [],
   sin_contribucion: [{ ...N, variable: 'z', nombre: 'Dato zeta', motivo: 'texto de la API: sin contribución' }],
@@ -55,10 +57,14 @@ describe('ExplicacionLocal', () => {
     const texto = html.textContent ?? '';
     expect(texto).toContain('Probabilidad estimada de retiro: 34 %');
     expect(texto).toContain(TEXTOS.lote.marcado);
-    const listas = [...html.querySelectorAll('.factores ul')].map((ul) => ul.textContent?.replace(/\s+/g, ' '));
-    expect(listas[0]).toContain('Días sin conexión: 12 días (+0,800)');
-    expect(listas[0]).toContain(`x2: sin dato (+6,100) ${TEXTOS.explicacionLocal.extrema}`);
-    expect(listas[1]).toContain('Edición: Febrero (−0,250)');
+    // Resumen en frases de la API (B7); la escala del modelo, el resto y la escala U-4 solo en el detalle técnico.
+    const frases = [...html.querySelectorAll('.resumen-local p')].map((p) => p.textContent?.trim());
+    expect(frases).toEqual(RESPUESTA.resumen);
+    const detalle = html.querySelector('details:not(figure details)')?.textContent ?? '';
+    for (const t of [RESPUESTA.avisos.escala, RESPUESTA.escala_resumen, 'Otros 3 datos suman −0,050']) {
+      expect(detalle).toContain(t);
+    }
+    expect(texto.replace(detalle, '')).not.toContain(RESPUESTA.avisos.escala);
     expect(texto).toContain('Dato zeta: texto de la API: sin contribución');
     expect(texto).toContain('Otros 3 datos suman −0,050 en la escala del modelo.');
     for (const aviso of [RESPUESTA.aviso_rendimiento, RESPUESTA.avisos.escala, RESPUESTA.avisos.causalidad,

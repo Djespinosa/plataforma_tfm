@@ -115,6 +115,7 @@ def lote(lote_id: int):
                  "explicaciones": _modo_explicaciones(modelo), "creado_en": fecha_iso(lote.creado_en)},
         "filas": [{"fila": p.fila, "identificador": p.identificador, "probabilidad": p.probabilidad, "alerta": p.alerta}
                   for p in filas],
+        "encabezado_texto": textos.texto_encabezado_lote(lote.n_filas, lote.n_alertas),
         "textos": {"probabilidad": textos.TEXTO_PROBABILIDAD},
         "aviso_rendimiento": textos.AVISO_RENDIMIENTO, "aviso_decision": textos.AVISO_DECISION,
     })

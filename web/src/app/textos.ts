@@ -271,6 +271,9 @@ export const TEXTOS = {
     resumen: 'Resumen',
     archivo: 'Archivo',
     umbral: 'Umbral de alerta',
+    umbralAyuda:
+      'El umbral de alerta es la probabilidad estimada a partir de la cual se marca a un estudiante para ' +
+      'seguimiento; se fijó al entrenar el modelo, con los cursos usados para entrenar.',
     ignoradas: 'Columnas ignoradas',
     ninguna: 'ninguna',
     bajoDemanda: 'La explicación local de cada estudiante se calcula al abrirla (unos segundos).',
@@ -320,10 +323,7 @@ export const TEXTOS = {
     estimacion: 'Probabilidad estimada de retiro',
     fila: 'Fila del archivo',
     factores: 'Factores que más contribuyen a esta estimación',
-    aumentan: 'Aumentan la estimación',
-    reducen: 'Reducen la estimación',
     extrema: '(inusualmente grande)',
-    ninguna: 'Ninguno entre los cinco de mayor contribución.',
     grafico: 'Contribución de cada factor a esta estimación',
     graficoDescripcion:
       'Barras horizontales a partir de un eje central: hacia la derecha (relleno liso) los datos que aumentan la ' +
@@ -446,10 +446,6 @@ export const TEXTOS = {
 
 export function nombreModelo(modelo: string): string {
   return NOMBRES_MODELOS[modelo] ?? modelo;
-}
-
-export function textoMarcados(marcados: string, total: string, porcentaje: string): string {
-  return `Quedan marcados para seguimiento ${marcados} de ${total} estudiantes (${porcentaje}).`;
 }
 
 export function textoProbabilidad(porcentaje: string): string {

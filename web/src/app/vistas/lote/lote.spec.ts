@@ -21,5 +21,9 @@ describe('Lote', () => {
     const enlace = (fixture.nativeElement as HTMLElement).querySelector('a[href="/api/predicciones/7/exportar"]');
     expect(enlace?.hasAttribute('download')).toBe(true);
     expect(enlace?.textContent?.trim()).toBe(TEXTOS.lote.descargar);
+    // Encabezado de la API en una frase y, debajo, qué es el umbral de alerta (B7).
+    const texto = (fixture.nativeElement as HTMLElement).textContent ?? '';
+    expect(texto).toContain(LOTE.encabezado_texto);
+    expect(texto).toContain(TEXTOS.lote.umbralAyuda);
   });
 });

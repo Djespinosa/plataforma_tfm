@@ -7,8 +7,8 @@ import { PrediccionesService } from '../../api/predicciones.service';
 import { Lote as RespuestaLote } from '../../api/tipos';
 import { Aviso } from '../../comun/aviso';
 import { PieDecision } from '../../comun/pie-decision';
-import { miles, porcentaje1, probabilidad } from '../../formato';
-import { TEXTOS, textoMarcados, textoMostrando, textoPagina } from '../../textos';
+import { porcentaje1, probabilidad } from '../../formato';
+import { TEXTOS, textoMostrando, textoPagina } from '../../textos';
 import { Columna, Direccion, filtrar, ordenar, paginar } from './lista';
 
 @Component({
@@ -44,11 +44,6 @@ export class Lote implements OnInit {
       minimoPct: this.minimoPct(),
     });
     return paginar(ordenar(filtradas, this.columna(), this.direccion()), this.pagina());
-  });
-
-  protected readonly marcados = computed(() => {
-    const l = this.respuesta()?.lote;
-    return l ? textoMarcados(miles(l.n_alertas), miles(l.n_filas), porcentaje1(l.tasa_alerta)) : '';
   });
 
   private readonly predicciones = inject(PrediccionesService);

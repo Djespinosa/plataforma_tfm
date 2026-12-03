@@ -304,10 +304,8 @@ th[aria-sort='descending'] button.orden::after {
   max-width: 48rem;
 }
 
-.factores {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
-  gap: 0 2rem;
+.resumen-local {
+  max-width: 48rem;
 }
 
 .probabilidad {

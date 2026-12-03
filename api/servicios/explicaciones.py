@@ -58,6 +58,7 @@ def local(contribuciones: dict, valores: dict, sin_valores: list[str], diccionar
     mostradas = {i["variable"] for i in aumentan + reducen}
     resto = [v for v in orden if v not in mostradas]
     return {"aumentan": aumentan, "reducen": reducen,
+            "resumen": textos.texto_resumen_local(aumentan, reducen), "escala_resumen": textos.ESCALA_RESUMEN,
             "resto": {"n_variables": len(resto), "suma": sum(con[v] for v in resto)},
             "todas": [item(v) for v in orden],
             "sin_contribucion": sin_contribucion(sin, diccionario),
