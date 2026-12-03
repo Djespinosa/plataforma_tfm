@@ -24,7 +24,10 @@
     "@angular/build": "21.2.27",
     "@angular/cli": "21.2.27",
     "@angular/compiler-cli": "21.2.25",
+    "@axe-core/playwright": "4.13.0",
     "jsdom": "28.1.0",
+    "lighthouse": "12.8.2",
+    "playwright": "1.65.2",
     "typescript": "5.9.3",
     "vitest": "4.1.12"
   }
