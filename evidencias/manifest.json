@@ -1,6 +1,6 @@
 {
-  "generado": "2026-12-02T16:09:14",
-  "commit": "39f8f0b",
+  "generado": "2026-12-03T10:28:27",
+  "commit": "129409d",
   "experimentos": [
     "experimentos/exp-2026-10-05-01.json",
     "experimentos/exp-2026-10-05-02.json",
@@ -507,5 +507,18 @@
       "experimento": "exp-2026-12-02-01"
     }
   ],
-  "usabilidad": []
+  "usabilidad": [
+    {
+      "archivo": "usabilidad/linea-base/ux-2026-12-03-01_auditoria.json",
+      "descripcion": "Auditoría automática de accesibilidad (Lighthouse y axe) por vista",
+      "informe": "ux-2026-12-03-01",
+      "commit": "129409d"
+    },
+    {
+      "archivo": "usabilidad/linea-base/ux-2026-12-03-01_indice.md",
+      "descripcion": "Índice de capturas de la interfaz (vista, ruta, commit y datos)",
+      "informe": "ux-2026-12-03-01",
+      "commit": "129409d"
+    }
+  ]
 }
