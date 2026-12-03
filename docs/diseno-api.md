@@ -1046,15 +1046,33 @@ estudiante se retiró, grupo reservado para la comprobación final, semana del c
 
 ### 14.4 Ficha de evaluación, lista y explicación en frases (B6, B7, U-4, U-5, U-8)
 
-- `GET /api/experimentos/<id>/evaluacion` añade `ficha` (lista de frases): modelo usado y razón de la elección (desde
-  `motivo` y el contraste, sin «por qué»), sensibilidad, precisión y tasa de alerta juntas, calibración solo con U-5 (la
-  curva es la de las OOF con los calibradores anidados de cada pliegue, la que ya guardan el entrenamiento web y el
-  importador desde `p_<modelo>`), el origen de las cifras (validación con cursos anteriores), la equidad si hay variables
-  sensibles y el aviso fijo:
-  «La capacidad del modelo para ordenar a los estudiantes suele mantenerse en un curso nuevo, pero la proporción de
-  retiros que se marcan y el número de estudiantes marcados pueden cambiar: el umbral de alerta se fijó con cursos
-  anteriores. Conviene revisar el umbral con los primeros resultados del curso.» (borrador, lo valida el estudiante).
-  Nombra el entrenamiento por su nombre o por el `momento` del modelo, nunca «semana k» inventada (U-8).
+- `GET /api/experimentos/<id>/evaluacion` añade `ficha` por modelo (B6, implementada): lista de 4-6 frases de plantilla
+  (`api/servicios/evaluacion._ficha`), sin cifras nuevas, en este orden:
+  1. modelo usado y razón de la elección (`textos.texto_ficha_modelo`, desde `desplegado` y `mejor`, sin «por qué»);
+  2. sensibilidad, precisión y tasa de alerta juntas (los tres textos de `punto_operacion`);
+  3. la lectura de la curva de calibración, solo con U-5 (abajo);
+  4. el origen de las cifras (`AVISO_FUENTE_VALIDACION`; la comprobación final en el grupo reservado va aparte, con su
+     propio aviso, sin mezclarlas);
+  5. la equidad si hay datos sensibles: diferencia máxima de sensibilidad entre subgrupos por atributo, en puntos
+     («menos de 1 punto» si redondea a 0), con el nombre llano del diccionario;
+  6. el aviso fijo, **aprobado por el estudiante el 2026-12-03** (`AVISO_UMBRAL_CURSO_NUEVO`):
+     «La capacidad del modelo para ordenar a los estudiantes suele mantenerse en un curso nuevo, pero la proporción de
+     retiros que se marcan y el número de estudiantes marcados pueden cambiar: el umbral de alerta se fijó con cursos
+     anteriores. Conviene revisar el umbral con los primeros resultados del curso.»
+  La primera frase nombra el entrenamiento (U-8, `textos.contexto_ficha`): en los importados, «Para la {momento}»; en los
+  web, la nota del usuario («En el entrenamiento «…»»), si no el momento del conjunto entre comillas, si no «En este
+  entrenamiento». Nunca una semana inventada.
+- **U-5:** la curva es la de las OOF con los calibradores anidados de cada pliegue (`p_<modelo>`), en 10 tramos por
+  cuantiles. Para leerla hace falta el número de matrículas de cada tramo: `evaluacion.curva_con_recuentos` añade `n` a
+  cada punto con los mismos cortes que `sklearn.calibration.calibration_curve` (prueba de igualdad con
+  `motor.curva_calibracion`); la usan el importador y el entrenamiento web. Se lee el tramo más cercano al 30 % si tiene
+  ≥ 30 matrículas y |estimada − observada| ≤ 5 puntos: «En los cursos anteriores, cuando el modelo estimaba alrededor del
+  {x} %, se retiraban aproximadamente {n} de cada 10» («de cada 100» si redondea a 0 de cada 10). Si no, `lectura` = null
+  y `lectura_motivo` lo explica junto al gráfico (tramo pequeño, tramo alejado o modelo guardado sin recuentos: los
+  importados o entrenados antes de B6 no tienen `n` hasta que se vuelven a importar o entrenar; los de experimentos ya
+  evaluados en el grupo reservado no se pueden modificar). Sustituye a `TEXTO_CALIBRACION`, que era una frase fija.
+- La interfaz abre el resumen con la ficha («En pocas palabras») y deja de repetir el motivo y las tres cifras; el umbral
+  sigue debajo y `motivo_detalle` en el detalle técnico. `motivo_texto` se mantiene en la API.
 - `GET /api/predicciones/<lote>` añade `encabezado_texto` («De 312 estudiantes, 41 (13 %) quedan marcados para
   seguimiento con el umbral de este modelo»).
 - Explicación local: `resumen` con frases «Lo que más eleva la estimación del modelo: …» / «Lo que más la reduce: …», con

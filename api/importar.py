@@ -23,11 +23,10 @@ from sqlalchemy.orm import Session
 from api import textos
 from api.errores import ErrorPlataforma
 from api.servicios import diccionario
-from api.servicios.evaluacion import desde_momento
+from api.servicios.evaluacion import curva_con_recuentos, desde_momento
 from api.servicios.paquetes import ruta_registrada
 from api.tablas import Experimento, Modelo
 from automl.explicacion import explicacion_global, tipo_explicador
-from automl.motor import curva_calibracion
 from evidencias import EVIDENCIAS, RAIZ, sha256
 
 
@@ -68,8 +67,8 @@ def _curva(evaluado: dict, semana: int, modelo: str) -> dict | None:
     if sha256(ruta) != huellas[nombre]:
         raise ErrorImportacion(f"{ruta_registrada(ruta)} no coincide con el SHA-256 registrado en {evaluado['id']}.")
     oof = pd.read_parquet(ruta, columns=["etiqueta", f"p_{modelo}", f"p_{modelo}_sin_calibrar"])
-    return {"calibrada": curva_calibracion(oof["etiqueta"], oof[f"p_{modelo}"]),
-            "sin_calibrar": curva_calibracion(oof["etiqueta"], oof[f"p_{modelo}_sin_calibrar"])}
+    return {"calibrada": curva_con_recuentos(oof["etiqueta"], oof[f"p_{modelo}"]),
+            "sin_calibrar": curva_con_recuentos(oof["etiqueta"], oof[f"p_{modelo}_sin_calibrar"])}
 
 
 def _preparar(archivo: Path, paquete: dict, experimentos: Path) -> Pendiente:

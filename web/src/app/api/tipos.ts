@@ -349,8 +349,10 @@ export interface EvaluacionModelo {
     brier_sin_calibrar: number | null;
     brier_calibrado: number | null;
     curva: { calibrada: PuntoCurva[]; sin_calibrar: PuntoCurva[] | null } | null;
-    texto: string;
     motivo?: string;
+    /** Lectura en frases de la curva (U-5), o null con lectura_motivo; ambas null si no hay curva. */
+    lectura: string | null;
+    lectura_motivo: string | null;
   };
   equidad: {
     texto: string;
@@ -360,6 +362,8 @@ export interface EvaluacionModelo {
     valores: Record<string, Record<string, string>>;
   } | null;
   textos: { roc_auc: string; pr_auc: string };
+  /** Ficha en frases (B6): modelo elegido, cifras de alerta, calibración, origen, equidad y aviso fijo. */
+  ficha: string[];
 }
 
 /** GET /api/experimentos/{id}/evaluacion */

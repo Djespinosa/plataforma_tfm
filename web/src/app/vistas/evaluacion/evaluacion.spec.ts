@@ -36,7 +36,8 @@ function modelo(id: number, momento: string, conCurva: boolean): EvaluacionModel
       metodo: 'platt', brier_sin_calibrar: 0.2, brier_calibrado: 0.14,
       curva: conCurva ? { calibrada: [{ predicha: 0.1, observada: 0.12 }, { predicha: 0.5, observada: 0.45 }],
         sin_calibrar: null } : null,
-      texto: 'texto de calibración', ...(conCurva ? {} : { motivo: 'sin predicciones out-of-fold' }),
+      lectura: conCurva ? 'lectura de la curva' : null, lectura_motivo: conCurva ? 'por qué no hay lectura' : null,
+      ...(conCurva ? {} : { motivo: 'sin predicciones out-of-fold' }),
     },
     equidad: id === 1 ? {
       texto: 'texto de equidad',
@@ -55,6 +56,7 @@ function modelo(id: number, momento: string, conCurva: boolean): EvaluacionModel
       nombres: { sexo: 'Sexo' }, valores: { sexo: { F: 'Mujer' } },
     } : null,
     textos: { roc_auc: 'texto ROC-AUC', pr_auc: 'texto PR-AUC' },
+    ficha: [`ficha: modelo ${momento}`, 'ficha: cifras de alerta', 'ficha: origen', 'ficha: aviso fijo'],
   };
 }
 
@@ -115,10 +117,13 @@ describe('Evaluacion', () => {
     const botones = [...html.querySelectorAll('.selector button')];
     expect(botones.map((b) => b.getAttribute('aria-pressed'))).toEqual(['true', 'false']);
     const texto = html.textContent ?? '';
-    for (const t of ['aviso de la fuente', 'motivo de la API momento A', 'texto sensibilidad', 'texto precisión',
-      'texto tasa', 'texto ROC-AUC', 'lectura momento A', 'texto de calibración', 'aviso de decisión']) {
+    for (const t of ['texto ROC-AUC', 'lectura momento A', 'por qué no hay lectura', 'aviso de decisión']) {
       expect(texto).toContain(t);
     }
+    // La ficha abre el resumen, con las frases de la API en orden; el motivo y las cifras ya no se repiten fuera.
+    const ficha = [...html.querySelectorAll('.ficha p')].map((p) => p.textContent?.trim());
+    expect(ficha).toEqual(['ficha: modelo momento A', 'ficha: cifras de alerta', 'ficha: origen', 'ficha: aviso fijo']);
+    expect(texto).not.toContain('motivo de la API momento A');
     expect(texto).toContain('Umbral de alerta: 15,0 %');
     expect(html.querySelector('app-grafico-calibracion svg')).not.toBeNull();
     const descarga = html.querySelector('a[href="/api/experimentos/exp-1/evaluacion/exportar"]');
@@ -128,7 +133,7 @@ describe('Evaluacion', () => {
   it('con ?modelo= muestra ese modelo; sin curva, el motivo; la matriz con encabezados en su sitio', async () => {
     const html = await renderizar('2');
     const texto = html.textContent ?? '';
-    expect(texto).toContain('motivo de la API momento B');
+    expect(texto).toContain('ficha: modelo momento B');
     expect(texto).toContain('sin predicciones out-of-fold');
     expect(html.querySelector('app-grafico-calibracion')).toBeNull();
     // [[VN, FP], [FN, VP]] → fila «se retiraron»: VP marcados y FN no marcados.

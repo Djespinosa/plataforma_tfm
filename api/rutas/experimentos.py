@@ -189,7 +189,9 @@ def _evaluacion(experimento: Experimento) -> dict:
         "experimento": experimento.id, "origen": experimento.origen, "fuente": "validacion_cruzada",
         "aviso_fuente": textos.AVISO_FUENTE_VALIDACION,
         "presupuesto": config["presupuesto"], "validacion": config["validacion"],
-        "modelos": [{"modelo_id": m.id, "momento": m.momento, **con_textos(m.evaluacion, experimento.diccionario)}
+        "modelos": [{"modelo_id": m.id, "momento": m.momento,
+                     **con_textos(m.evaluacion, experimento.diccionario,
+                                  textos.contexto_ficha(experimento.origen, m.momento, experimento.descripcion))}
                     for m in modelos],
         "aviso_decision": textos.AVISO_DECISION,
     }

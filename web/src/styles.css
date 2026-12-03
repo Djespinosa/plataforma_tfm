@@ -125,6 +125,18 @@ h1:focus {
   margin-bottom: 0;
 }
 
+/* Ficha de la evaluación (B6): texto sobre --fondo-suave 16,0:1, borde 5,3:1 */
+.ficha {
+  border: 1px solid var(--borde);
+  background: var(--fondo-suave);
+  padding: 0.5rem 1rem;
+  margin: 1rem 0;
+}
+
+.ficha h3 {
+  margin-top: 0.5rem;
+}
+
 /* Datos, tablas y controles */
 .datos {
   display: grid;

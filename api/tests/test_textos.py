@@ -24,7 +24,8 @@ SKILL = Path(__file__).resolve().parents[2] / ".claude" / "skills" / "guardarrai
 NOTA = re.search(r'Nota fija bajo la explicación: "([^"]+)"', SKILL.read_text(encoding="utf-8")).group(1)
 NOTA = " ".join(NOTA.split())
 # Valor de ejemplo para cada anotación de los parámetros de las funciones de textos.py.
-EJEMPLOS = {"str": "x", "object": "x", "int": 3, "float": 0.25, "float | None": 0.25, "list[str]": ["a", "b"]}
+EJEMPLOS = {"str": "x", "object": "x", "int": 3, "float": 0.25, "float | None": 0.25, "list[str]": ["a", "b"],
+            "str | None": "x", "dict[str, float | None]": {"a": 0.1, "b": None}}
 
 
 def cadenas(valor):

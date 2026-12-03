@@ -7,7 +7,6 @@
     <dt>{{ t.modelos.experimento }}</dt>
     <dd>{{ r.experimento }} ({{ t.origenes[r.origen] }})</dd>
   </dl>
-  <app-aviso><p>{{ r.aviso_fuente }}</p></app-aviso>
   @if (demostracion()) {
     <app-aviso tipo="cautela">
       <p>{{ t.demostracion }}</p>
@@ -32,16 +31,13 @@
     <section aria-labelledby="resumen-evaluacion">
       <h2 id="resumen-evaluacion">{{ t.evaluacion.resumen }}@if (m.momento) { · {{ m.momento }}}</h2>
 
-      <h3>{{ t.evaluacion.desplegado }}</h3>
-      <p>{{ m.desplegado.motivo_texto }}</p>
-
-      <h3>{{ t.evaluacion.puntoOperacion }}</h3>
+      <div class="ficha" role="group" [attr.aria-label]="t.evaluacion.ficha">
+        <h3>{{ t.evaluacion.ficha }}</h3>
+        @for (frase of m.ficha; track $index) {
+          <p>{{ frase }}</p>
+        }
+      </div>
       <p>{{ t.evaluacion.umbral }}: {{ porcentaje1(m.punto_operacion.umbral) }}</p>
-      <ul>
-        <li>{{ m.punto_operacion.textos.sensibilidad }}</li>
-        <li>{{ m.punto_operacion.textos.precision }}</li>
-        <li>{{ m.punto_operacion.textos.tasa_alerta }}</li>
-      </ul>
 
       <h3>{{ t.evaluacion.ordenacion }}</h3>
       @if (filaDesplegado(); as d) {
@@ -50,9 +46,11 @@
       <p>{{ m.contraste.lectura_texto }}</p>
 
       <h3>{{ t.evaluacion.calibracion }}</h3>
-      <p>{{ m.calibracion.texto }}</p>
       @if (m.calibracion.curva; as curva) {
         <app-grafico-calibracion [calibrada]="curva.calibrada" [sinCalibrar]="curva.sin_calibrar" />
+        @if (m.calibracion.lectura_motivo) {
+          <p class="ayuda">{{ m.calibracion.lectura_motivo }}</p>
+        }
       } @else {
         <app-aviso tipo="cautela"><p>{{ m.calibracion.motivo }}</p></app-aviso>
       }

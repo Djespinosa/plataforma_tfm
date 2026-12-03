@@ -21,7 +21,7 @@ from sqlalchemy.orm import Session, sessionmaker
 from api import textos
 from api.errores import ErrorPlataforma
 from api.servicios.configuracion_exp import huella_pliegues, preparar
-from api.servicios.evaluacion import desde_momento
+from api.servicios.evaluacion import curva_con_recuentos, desde_momento
 from api.servicios.paquetes import ruta_registrada
 from api.servicios.tablas_csv import leer_csv
 from api.tablas import ConjuntoDatos, Experimento, Modelo
@@ -111,8 +111,8 @@ def _entrenar(sesiones: sessionmaker, id_: str, carpeta: Path) -> None:
     avance("global")
     global_ = explicacion.explicacion_global(paquete, p.X, semilla)
     sin_calibrar = otras.get(f"{desplegado}_sin_calibrar")  # el apilamiento no tiene salida sin calibrar
-    curva = {"calibrada": motor.curva_calibracion(p.y, predicciones[desplegado]),
-             "sin_calibrar": motor.curva_calibracion(p.y, sin_calibrar) if sin_calibrar is not None else None}
+    curva = {"calibrada": curva_con_recuentos(p.y, predicciones[desplegado]),
+             "sin_calibrar": curva_con_recuentos(p.y, sin_calibrar) if sin_calibrar is not None else None}
     equidad = None
     if config["sensibles"]:
         avance("equidad")

@@ -49,7 +49,18 @@ AVISO_DECISION = ("Herramienta de apoyo a la decisión. Las estimaciones pueden 
 AVISO_FUENTE_VALIDACION = ("Cifras de la validación con los cursos usados para entrenar: cada matrícula se estimó con un "
                            "modelo que no la había visto. No proceden de un curso nuevo.")
 TEXTO_ROC_AUC = "Capacidad del modelo para ordenar a quien se retira por encima de quien no (0,5 = azar; 1 = perfecta)."
-TEXTO_CALIBRACION = "Cuando el modelo estima un 30 %, aproximadamente 3 de cada 10 casos son positivos."
+# Ficha de la evaluación (B6, docs/diseno-api.md §14.4). Aviso fijo aprobado por el estudiante el 2026-12-03.
+AVISO_UMBRAL_CURSO_NUEVO = ("La capacidad del modelo para ordenar a los estudiantes suele mantenerse en un curso nuevo, "
+                            "pero la proporción de retiros que se marcan y el número de estudiantes marcados pueden "
+                            "cambiar: el umbral de alerta se fijó con cursos anteriores. Conviene revisar el umbral con "
+                            "los primeros resultados del curso.")
+# Por qué no hay lectura en frases de la curva de calibración (U-5); se muestran junto al gráfico.
+LECTURA_SIN_RECUENTOS = ("No se muestra una lectura en frases de la curva: este modelo se guardó sin el número de "
+                         "matrículas de cada tramo.")
+LECTURA_TRAMO_PEQUENO = ("No se muestra una lectura en frases de la curva: el tramo más cercano al 30 % tiene menos de "
+                         "{minimo} matrículas.")
+LECTURA_TRAMO_ALEJADO = ("No se muestra una lectura en frases de la curva: en el tramo más cercano al 30 %, la "
+                         "probabilidad estimada y la proporción que se retiró se separan más de {puntos} puntos.")
 SIN_CURVA_CALIBRACION = ("Las estimaciones de la validación del entrenamiento de origen no están disponibles en este "
                          "equipo.")
 ERROR_NO_TERMINADO = "El entrenamiento aún no ha terminado (estado: {estado})."
@@ -136,6 +147,50 @@ def texto_motivo_detalle(desplegado: str, mejor: str, limite_superior: float | N
         return None
     return (f"Pérdida de ROC-AUC de {nombre_modelo(desplegado)} frente a {nombre_modelo(mejor)}: límite superior del "
             f"intervalo del 95 % {coma(limite_superior, 4)}, por debajo de {coma(margen)}.")
+
+
+def _lista(elementos: list[str]) -> str:
+    return elementos[0] if len(elementos) == 1 else f"{', '.join(elementos[:-1])} y {elementos[-1]}"
+
+
+def contexto_ficha(origen: str, momento: str | None, descripcion: str | None) -> str:
+    """Cómo se nombra el entrenamiento en la ficha (U-8): la nota del usuario o, en los importados, el momento del
+    modelo; la plataforma no conoce la semana de un entrenamiento web."""
+    if origen == "importado" and momento:
+        return f"Para la {momento}"
+    if descripcion:
+        return f"En el entrenamiento «{descripcion}»"
+    return f"Para «{momento}»" if momento else "En este entrenamiento"
+
+
+def texto_ficha_modelo(contexto: str, desplegado: str, mejor: str) -> str:
+    if desplegado == mejor:
+        return (f"{contexto} se usa {nombre_modelo(desplegado)}: es el modelo que mejor ordena a los estudiantes en la "
+                "validación.")
+    return (f"{contexto} se usa {nombre_modelo(desplegado)}: los modelos más complejos no fueron claramente mejores, así "
+            "que se eligió el más sencillo y fácil de explicar.")
+
+
+def texto_lectura_calibracion(predicha: float, observada: float) -> str:
+    """Lectura U-5 de un tramo de la curva de calibración de la validación."""
+    de_cada_10 = round(10 * observada)
+    frecuencia = f"{de_cada_10} de cada 10" if de_cada_10 else f"{round(100 * observada)} de cada 100"
+    return (f"En los cursos anteriores, cuando el modelo estimaba alrededor del {round(100 * predicha)} %, se retiraban "
+            f"aproximadamente {frecuencia}.")
+
+
+def _puntos(proporcion: float) -> str:
+    puntos = round(100 * proporcion)
+    return "menos de 1 punto" if puntos == 0 else f"{puntos} punto{'s' if puntos != 1 else ''}"
+
+
+def texto_ficha_equidad(diferencias: dict[str, float | None]) -> str:
+    """diferencias = {nombre llano del atributo: diferencia máxima de sensibilidad entre subgrupos (proporción) o None}."""
+    con_cifra = [f"{_puntos(d)} según {a}" for a, d in diferencias.items() if d is not None]
+    if not con_cifra:
+        return f"Las cifras por subgrupo ({_lista(list(diferencias))}) están en el detalle técnico."
+    return (f"Entre subgrupos, la proporción de retiros que se marcan difiere hasta {_lista(con_cifra)}; las cifras por "
+            "subgrupo están en el detalle técnico.")
 
 
 def texto_sensibles(variables: list[str]) -> str:

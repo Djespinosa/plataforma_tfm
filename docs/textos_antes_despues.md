@@ -166,7 +166,7 @@ B3-B8 y se entregan con su bloque. `{x}` marca una parte variable.
 | `calibracion.descripcion` | Cada punto compara la probabilidad estimada por el modelo en un grupo de casos (eje horizontal) con la proporción de positivos observada en ese grupo (eje vertical). Cuanto más cerca de la diagonal, mejor calibradas están las probabilidades. | Cada punto compara la probabilidad estimada por el modelo para un grupo de matrículas (eje horizontal) con la proporción de ese grupo que se retiró (eje vertical). Cuanto más cerca de la diagonal, más se ajustan las probabilidades estimadas a lo que ocurrió. |
 | `calibracion.ejeY` | Proporción observada de positivos | Proporción que se retiró |
 | `evaluacion.elegirMomento` | Elegir el momento | Elegir la semana del curso |
-| `evaluacion.desplegado` | Modelo desplegado | Modelo elegido |
+| `evaluacion.desplegado` | Modelo desplegado | Modelo elegido (B6 retira la clave: la ficha «En pocas palabras» la sustituye) |
 | `evaluacion.ordenacion` | Capacidad para ordenar los casos | Capacidad para ordenar a los estudiantes |
 | `evaluacion.rocAuc` | ROC-AUC (out-of-fold) | ROC-AUC en la validación con cursos anteriores (*out-of-fold*) |
 | `evaluacion.calibracion` | Calibración | Ajuste de las probabilidades (calibración) |
@@ -309,7 +309,7 @@ B3-B8 y se entregan con su bloque. `{x}` marca una parte variable.
   `ordenarPor`, `anterior`, `siguiente`, `descargar`, `detalleTecnico`, `grafico.verTabla`, `explicacionGlobal.modelo`,
   `importancia`, `posicion`, `cargando`, `explicacionLocal.extrema`, `grafico`, `contribucion`, `logOdds`, `valor`,
   `cargando`, `calibracion.titulo`, `ejeX`, `calibrada`, `sinCalibrar`, `diagonal`, `evaluacion.titulo`, `resumen`,
-  `puntoOperacion`, `umbral`, `papel`, `papeles.candidato`, `contraste`, `diferencia`, `holmSobre`, `parsimoniaTabla`,
+  `puntoOperacion` (retirada en B6), `umbral`, `papel`, `papeles.candidato`, `contraste`, `diferencia`, `holmSobre`, `parsimoniaTabla`,
   `perdida`, `si`, `no`, `noMarcados`, `equidad`, `subgrupo`, `nota`, `soloDescriptiva`, `diferenciaSensibilidad`,
   `diferenciaFalsosPositivos`, `sinValor`, `cargando`, `descargar`, `evaluacionPrueba.confirmar` (pasa a «He leído que
   esta comprobación se hace una sola vez»), `evaluando`, `fecha`, `rocAuc`, `prAuc`, `brier`, `tasaFalsosPositivos`,

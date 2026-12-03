@@ -77,7 +77,7 @@ const MODELO_EVALUADO: EvaluacionModelo = {
     motivo_detalle: API },
   punto_operacion: { umbral: 0.15, sensibilidad: 0.7, precision: 0.26, tasa_alerta: 0.49, tasa_falsos_positivos: 0.45,
     matriz_confusion: [[11, 22], [33, 44]], textos: { sensibilidad: API, precision: API, tasa_alerta: API } },
-  calibracion: { metodo: 'platt', brier_sin_calibrar: 0.2, brier_calibrado: 0.14, texto: API,
+  calibracion: { metodo: 'platt', brier_sin_calibrar: 0.2, brier_calibrado: 0.14, lectura: API, lectura_motivo: API,
     curva: { calibrada: [{ predicha: 0.1, observada: 0.12 }], sin_calibrar: [{ predicha: 0.1, observada: 0.2 }] } },
   equidad: { texto: API, atributos: { a: {
     subgrupos: {
@@ -90,6 +90,7 @@ const MODELO_EVALUADO: EvaluacionModelo = {
     diferencia_tasa_falsos_positivos_ic95: null } },
     nombres: { a: 'Atributo llano' }, valores: { a: { p: 'Valor p llano' } } },
   textos: { roc_auc: API, pr_auc: API },
+  ficha: [API, API, API, API],
 };
 
 export const EVALUACION: Evaluacion = {
