@@ -61,6 +61,9 @@
     <details>
       <summary>{{ t.detalleTecnico }}</summary>
 
+      @if (m.desplegado.motivo_detalle) {
+        <p>{{ m.desplegado.motivo_detalle }}</p>
+      }
       <h3>{{ t.evaluacion.modelosComparados }}</h3>
       <p>{{ t.evaluacion.casos }}: {{ miles(m.n) }} · {{ t.evaluacion.positivos }}: {{ miles(m.positivos) }}</p>
       <p class="ayuda">{{ m.textos.pr_auc }}</p>
@@ -173,9 +176,9 @@
         <h3>{{ t.evaluacion.equidad }}</h3>
         <p>{{ eq.texto }}</p>
         @for (a of eq.atributos | keyvalue; track a.key) {
-          <div class="tabla-contenedor" tabindex="0" [attr.aria-label]="a.key">
+          <div class="tabla-contenedor" tabindex="0" [attr.aria-label]="eq.nombres[a.key] ?? a.key">
             <table>
-              <caption>{{ a.key }}</caption>
+              <caption>{{ eq.nombres[a.key] ?? a.key }}</caption>
               <thead>
                 <tr>
                   <th scope="col">{{ t.evaluacion.subgrupo }}</th>
@@ -189,7 +192,7 @@
               <tbody>
                 @for (s of subgrupos(a.value); track s.nombre) {
                   <tr>
-                    <th scope="row">{{ s.nombre }}</th>
+                    <th scope="row">{{ eq.valores[a.key]?.[s.nombre] ?? s.nombre }}</th>
                     <td class="numero">{{ miles(s.n) }}</td>
                     <td class="numero">{{ miles(s.retiros) }}</td>
                     <td class="numero">{{ opcionalPct(s.sensibilidad) }} {{ intervaloPct(s.sensibilidad_ic95) }}</td>

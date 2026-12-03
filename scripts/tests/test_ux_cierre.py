@@ -107,3 +107,16 @@ def test_los_scripts_arrancan_en_un_proceso_nuevo(modulo):
 
     r = subprocess.run([sys.executable, "-m", modulo, "--help"], cwd=RAIZ, capture_output=True, text=True)
     assert r.returncode == 0, r.stderr
+
+
+def test_diccionario_oulad_cubre_las_variables_del_catalogo_y_es_valido():
+    from api import RAIZ
+    from api.servicios import diccionario
+
+    catalogo = pd.read_csv(RAIZ / "evidencias" / "experimentos" / "exp-2026-10-23-02_catalogo_variables.csv")
+    variables = set(catalogo.loc[catalogo["motivo_exclusion"].isna(), "nombre"])
+    nombres = diccionario.desde_csv((RAIZ / "scripts" / "diccionario_oulad.csv").read_bytes())
+    assert set(nombres) == variables and len(variables) == 55
+    assert len({e["nombre"] for e in nombres.values()}) == len(nombres)  # sin nombres repetidos
+    assert diccionario.valor("12", nombres, "dias_desde_ultima_actividad") == "12 días"
+    assert diccionario.valor("55<=", nombres, "age_band") == "55 años o más"

@@ -90,8 +90,25 @@ export class Configuracion implements OnInit {
             : null,
       presupuesto: v.presupuesto,
       descripcion: v.descripcion.trim() || null,
+      ...this.diccionario(this.nombres()),
     };
   });
+
+  /** Nombres llanos escritos (B2), solo de las columnas que se pueden usar; sin ninguno, el cuerpo no lleva el campo. */
+  private diccionario(nombres: Record<string, string>): Pick<CuerpoExperimento, 'diccionario'> {
+    const usables = new Set(this.otras().map((c) => c.nombre));
+    const entradas = Object.entries(nombres)
+      .map(([columna, nombre]) => [columna, nombre.trim()] as const)
+      .filter(([columna, nombre]) => nombre && usables.has(columna));
+    return entradas.length ? { diccionario: Object.fromEntries(entradas.map(([c, n]) => [c, { nombre: n }])) } : {};
+  }
+
+  /** Nombres llanos escritos en la tabla de variables, por columna. */
+  protected readonly nombres = signal<Record<string, string>>({});
+
+  protected nombreLlano(columna: string, evento: Event): void {
+    this.nombres.update((n) => ({ ...n, [columna]: (evento.target as HTMLInputElement).value }));
+  }
 
   /** El esquema mostrado corresponde a la configuración actual: solo entonces se puede entrenar. */
   protected readonly vigente = computed(() => this.resultado()?.cuerpo === JSON.stringify(this.cuerpo()));

@@ -277,3 +277,16 @@ def aviso_excluida(columna: str, motivo: str) -> str:
 
 def etapa_familia(familia: str, numero: int, total: int) -> str:
     return f"Probando configuraciones de {nombre_modelo(familia)} (tipo de modelo {numero} de {total})"
+
+
+# Diccionario de variables (B2, §14.2)
+ERROR_DICCIONARIO = ("El diccionario de variables debe tener una entrada por columna con su nombre y, si se quiere, "
+                     "descripción, unidad y valores.")
+CAMPOS_DICCIONARIO = {"nombre": "el nombre (obligatorio, hasta 80 caracteres)",
+                      "descripcion": "la descripción (hasta 300 caracteres)",
+                      "unidad": "la unidad (hasta 40 caracteres)",
+                      "valores": "los valores (pares «valor del archivo→valor llano»)"}
+
+
+def error_diccionario(columna: str, campo: str) -> str:
+    return f"Revise {CAMPOS_DICCIONARIO.get(campo, campo)} de la columna «{columna}» en el diccionario de variables."

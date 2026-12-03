@@ -35,6 +35,7 @@ const ESQUEMA: ValidacionExperimento = {
   cohorte_prueba: { modo: 'valores', columna: 'g', valores: ['g1'], filas: 20, metodo: F.API },
   presupuesto: { modo: 'demostracion', familias: ['rl'], n_trials_por_familia: 5, n_bootstrap: 200 },
   avisos: [F.API],
+  diccionario: null,
 };
 
 const RESPUESTAS: Record<string, unknown> = {

@@ -1007,19 +1007,30 @@ estudiante se retiró, grupo reservado para la comprobación final, semana del c
 
 ### 14.2 Diccionario de variables (B2, U-6)
 
-- Formato único: `{columna: {nombre, descripcion, unidad}}` (unidad opcional; `null` si no la hay).
-- **Modelo de datos:** una columna nueva, `experimento.diccionario` (JSONB, admite `NULL`), con su migración de Alembic.
-  Ninguna tabla nueva ni ningún otro cambio. Se guarda en el experimento (no en `configuracion`, que en los importados es
-  copia del JSON de origen) y lo heredan sus modelos; `reintentar` lo copia.
+- Formato único (`api/servicios/diccionario.py`): `{columna: {nombre, descripcion, unidad, valores}}`. Solo `nombre` es
+  obligatorio (hasta 80 caracteres; descripción hasta 300, unidad hasta 40). `unidad` admite singular y plural
+  separados por `|` («día|días»; se usa el singular con «1» y «-1»). `valores` traduce valores del archivo a valores
+  llanos (`{"55<=": "55 años o más"}`); en el CSV se escribe `a→A|b→B` (`→` porque `=` aparece en valores de OULAD).
+  Sin diccionario, o sin entrada para una columna, `nombre` = la columna y el valor se muestra tal cual.
+- **Modelo de datos:** una columna nueva, `experimento.diccionario` (JSONB, admite `NULL`), migración `0002`. Ninguna
+  tabla nueva ni ningún otro cambio. Se guarda en el experimento (no en `configuracion`, que en los importados es copia
+  del JSON de origen) y lo heredan sus modelos; `reintentar` lo copia. Queda fuera del disparador de la evaluación única:
+  solo cambia cómo se muestran las variables, nunca el entrenamiento ni las estimaciones.
 - Experimentos web: campo opcional `diccionario` en `POST /api/experimentos` y en `/validacion` (solo columnas del
-  conjunto; texto sin `CARACTERES_NO_ADMITIDOS`). La interfaz lo rellena con campos por columna o leyendo en el navegador
-  un CSV `columna,nombre,descripcion,unidad` (sin ruta nueva).
-- Importados: `flask --app api importar-paquetes … --diccionario <csv>` con el mismo formato genérico. El de OULAD,
-  `scripts/diccionario_oulad.csv`, se genera del catálogo `exp-2026-10-23-02` (variables de los modelos) y sus nombres los
-  revisa el estudiante; una prueba exige que cubra exactamente las columnas de los paquetes desplegados. La API no
-  contiene nombres de OULAD.
-- Respuestas: `GET /api/modelos/<id>`, explicación global, explicación local y lote añaden `nombre`, `descripcion` y
-  `unidad` por variable; sin diccionario, `nombre` = la columna.
+  conjunto; 422 con la columna y el campo que hay que revisar). `/validacion` devuelve el diccionario normalizado. No se
+  aplica `CARACTERES_NO_ADMITIDOS`: esa restricción es de los nombres de columna que admiten los modelos, no de los textos
+  que se muestran (Angular los escapa). La interfaz ofrece un campo «Nombre para mostrar (opcional)» por columna en la
+  tabla de variables de la configuración (sin ruta nueva).
+- Importados: `flask --app api importar-paquetes … --diccionario <csv>`, CSV `columna,nombre[,descripcion,unidad,valores]`.
+  Guarda el diccionario en el experimento de cada paquete desplegado, también en los ya importados (así se actualiza una
+  base existente sin reimportar). El de OULAD, `scripts/diccionario_oulad.csv`, cubre las 55 variables del catálogo
+  `exp-2026-10-23-02` (prueba en `scripts/tests/test_ux_cierre.py`) y pasa el barrido de vocabulario
+  (`api/tests/test_textos.py`). La API no contiene nombres de OULAD.
+- Respuestas: la explicación global, la local y `sin_contribucion` añaden `nombre`, `descripcion` y `unidad` (en plural)
+  por variable; en la local, `valor` llega en lenguaje llano («12 días», «55 años o más»). La equidad de la evaluación
+  añade `nombres` (atributo → nombre llano) y `valores` (atributo → subgrupo → valor llano), y su texto usa los nombres.
+  `GET /api/modelos/<id>` mantiene los nombres de columna: son los que debe llevar el CSV de estimación.
+  La interfaz muestra el nombre llano y deja la columna del archivo en el detalle técnico.
 
 ### 14.3 Lectura del CSV y avisos de la carga (B4, U-3)
 

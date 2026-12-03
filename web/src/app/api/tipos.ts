@@ -54,6 +54,24 @@ export interface CuerpoExperimento {
   cohorte_prueba: CohortePrueba;
   presupuesto: 'completo' | 'demostracion';
   descripcion: string | null;
+  /** Nombres llanos opcionales por columna (B2); se omite si no se escribe ninguno. */
+  diccionario?: Record<string, EntradaDiccionario>;
+}
+
+/** Entrada del diccionario de variables (B2, docs/diseno-api.md §14.2). */
+export interface EntradaDiccionario {
+  nombre: string;
+  descripcion?: string | null;
+  unidad?: string | null;
+  valores?: Record<string, string> | null;
+}
+
+/** Nombre llano de una variable en las respuestas: nombre = la columna si no hay diccionario. */
+export interface NombreVariable {
+  variable: string;
+  nombre: string;
+  descripcion: string | null;
+  unidad: string | null;
 }
 
 /** POST /api/experimentos/validacion → 200 (esquema efectivo) */
@@ -71,6 +89,7 @@ export interface ValidacionExperimento {
     | { modo: 'aleatoria' | 'valores'; columna?: string; valores?: string[]; filas: number; metodo: string };
   presupuesto: { modo: string; familias: string[]; n_trials_por_familia: number; n_bootstrap: number };
   avisos: string[];
+  diccionario: Record<string, EntradaDiccionario> | null;
 }
 
 /** GET /api/modelos (cada elemento) */
@@ -202,8 +221,7 @@ export interface Lote {
   aviso_decision: string;
 }
 
-export interface SinContribucion {
-  variable: string;
+export interface SinContribucion extends NombreVariable {
   motivo: string;
 }
 
@@ -214,15 +232,15 @@ export interface ExplicacionGlobal {
   escala: string;
   fuente: string | null;
   /** null si el modelo no tiene filas de referencia (entonces llega motivo). */
-  variables: { variable: string; importancia_media_abs: number }[] | null;
+  variables: (NombreVariable & { importancia_media_abs: number })[] | null;
   sin_contribucion: SinContribucion[];
   motivo?: string;
   avisos: { escala: string; causalidad: string; decision: string };
   aviso_decision: string;
 }
 
-export interface Contribucion {
-  variable: string;
+export interface Contribucion extends NombreVariable {
+  /** Valor en lenguaje llano, con su unidad («12 días») o el valor llano del diccionario. */
   valor: string;
   contribucion: number;
   extrema: boolean;
@@ -308,7 +326,14 @@ export interface EvaluacionModelo {
     margen: number;
     candidatos: { modelo: string; roc_auc_oof: number; perdida: number; ic95_bootstrap: [number, number]; cumple: boolean }[];
   };
-  desplegado: { modelo: string; mejor: string; limite_superior: number | null; motivo_texto: string };
+  desplegado: {
+    modelo: string;
+    mejor: string;
+    limite_superior: number | null;
+    motivo_texto: string;
+    /** La cifra de la elección por parsimonia, para el detalle técnico; null si el elegido es el mejor. */
+    motivo_detalle: string | null;
+  };
   punto_operacion: {
     umbral: number;
     sensibilidad: number;
@@ -327,7 +352,13 @@ export interface EvaluacionModelo {
     texto: string;
     motivo?: string;
   };
-  equidad: { texto: string; atributos: Record<string, AtributoEquidad> } | null;
+  equidad: {
+    texto: string;
+    atributos: Record<string, AtributoEquidad>;
+    /** Nombre llano de cada atributo y valor llano de cada subgrupo (diccionario de variables). */
+    nombres: Record<string, string>;
+    valores: Record<string, Record<string, string>>;
+  } | null;
   textos: { roc_auc: string; pr_auc: string };
 }
 

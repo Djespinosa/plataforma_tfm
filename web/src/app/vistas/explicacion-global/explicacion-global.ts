@@ -33,7 +33,7 @@ export class ExplicacionGlobal implements OnInit {
 
   protected readonly barras = computed<Barra[]>(() =>
     (this.respuesta()?.variables ?? []).slice(0, EN_RESUMEN).map((v) => ({
-      etiqueta: v.variable,
+      etiqueta: v.nombre,
       valor: v.importancia_media_abs,
       texto: decimal(v.importancia_media_abs),
     })),

@@ -20,7 +20,7 @@ from api.errores import ErrorPlataforma
 from api.servicios import explicaciones
 from api.servicios.paquetes import cargar_paquete
 from api.servicios.tablas_csv import coaccionar, guardar, leer_csv
-from api.tablas import Explicacion, LotePrediccion, Modelo, Prediccion
+from api.tablas import Experimento, Explicacion, LotePrediccion, Modelo, Prediccion
 from automl import explicacion
 from automl.validacion import normalizar_valor
 
@@ -162,7 +162,8 @@ def explicacion_local(lote_id: int, fila: int):
         s.add(fila_explicada)
         s.commit()
     detalle = explicaciones.local(fila_explicada.contribuciones, prediccion.valores,
-                                  explicacion.variables_sin_valores(paquete))
+                                  explicacion.variables_sin_valores(paquete),
+                                  s.get(Experimento, modelo.experimento_id).diccionario)
     avisos = {"escala": textos.AVISO_ESCALA, "causalidad": textos.AVISO_CAUSALIDAD, "decision": textos.AVISO_DECISION}
     if detalle["hay_extremas"]:
         avisos["extrema"] = textos.AVISO_EXTREMA

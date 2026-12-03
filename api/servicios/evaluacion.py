@@ -14,6 +14,7 @@ import pandas as pd
 from sklearn.metrics import average_precision_score, brier_score_loss, roc_auc_score
 
 from api import textos
+from api.servicios import diccionario as dic
 from automl.calibracion import punto_operacion
 
 METRICAS = ("roc_auc_oof", "roc_auc_media", "roc_auc_desv", "pr_auc_oof", "brier_oof")
@@ -70,8 +71,9 @@ def desde_momento(momento: dict, holm_sobre: int, curva: dict | None, equidad: d
     }
 
 
-def con_textos(evaluacion: dict) -> dict:
-    """La evaluación guardada con los textos de api/textos.py (sin códigos de decisión, coma decimal)."""
+def con_textos(evaluacion: dict, diccionario: dict | None = None) -> dict:
+    """La evaluación guardada con los textos de api/textos.py (sin códigos de decisión, coma decimal) y los nombres
+    llanos del diccionario de variables en la equidad."""
     e = {k: (dict(v) if isinstance(v, dict) else v) for k, v in evaluacion.items()}
     e["contraste"]["lectura_texto"] = textos.LECTURAS[e["contraste"]["lectura"]]
     d = e["desplegado"]
@@ -84,7 +86,11 @@ def con_textos(evaluacion: dict) -> dict:
     if e["calibracion"]["curva"] is None:
         e["calibracion"]["motivo"] = textos.SIN_CURVA_CALIBRACION
     if e["equidad"]:
-        e["equidad"] = {"texto": textos.texto_sensibles(list(e["equidad"])), "atributos": e["equidad"]}
+        nombres = {a: dic.entrada(diccionario, a)["nombre"] for a in e["equidad"]}
+        e["equidad"] = {"texto": textos.texto_sensibles(list(nombres.values())), "atributos": e["equidad"],
+                        "nombres": nombres,
+                        "valores": {a: {g: dic.valor(g, diccionario, a) for g in v["subgrupos"]}
+                                    for a, v in e["equidad"].items()}}
     e["textos"] = {"roc_auc": textos.TEXTO_ROC_AUC, "pr_auc": textos.texto_pr_auc(e["positivos"] / e["n"])}
     return e
 

@@ -105,6 +105,7 @@
               <th scope="col">{{ t.configuracion.tipo }}</th>
               <th scope="col">{{ t.configuracion.excluir }}</th>
               <th scope="col">{{ t.configuracion.sensible }}</th>
+              <th scope="col">{{ t.configuracion.nombreLlano }}</th>
             </tr>
           </thead>
           <tbody>
@@ -122,11 +123,17 @@
                          [checked]="marcado(form.controls.sensibles, c.nombre)"
                          (change)="alternar(form.controls.sensibles, c.nombre, $event)" />
                 </td>
+                <td>
+                  <input type="text" maxlength="80" [attr.aria-label]="t.configuracion.nombreLlano + ': ' + c.nombre"
+                         aria-describedby="nombre-llano-ayuda" [value]="nombres()[c.nombre] ?? ''"
+                         (input)="nombreLlano(c.nombre, $event)" />
+                </td>
               </tr>
             }
           </tbody>
         </table>
       </div>
+      <p id="nombre-llano-ayuda" class="ayuda">{{ t.configuracion.nombreLlanoAyuda }}</p>
     </fieldset>
 
     <fieldset>

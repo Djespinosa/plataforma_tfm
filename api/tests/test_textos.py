@@ -108,3 +108,9 @@ def test_respuestas_de_las_rutas(app, cliente, entorno):  # noqa: F811
 ])
 def test_el_detector_encuentra_los_prohibidos(texto, esperado):
     assert [p.split(" en:")[0] for p in problemas(texto)] == esperado
+
+
+def test_diccionario_de_oulad_sin_vocabulario_prohibido():
+    from api.servicios import diccionario
+    contenido = (Path(__file__).resolve().parents[2] / "scripts" / "diccionario_oulad.csv").read_bytes()
+    assert problemas(diccionario.desde_csv(contenido)) == []

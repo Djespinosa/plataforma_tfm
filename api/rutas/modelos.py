@@ -42,7 +42,8 @@ def explicacion_global(id_: int):
     if modelo is None:
         raise ErrorPlataforma(404, textos.error_no_existe("modelo", id_))
     return jsonify({"modelo_id": modelo.id, "explicador": modelo.explicador, "escala": textos.ESCALA,
-                    **explicaciones.global_(modelo.explicacion_global),
+                    **explicaciones.global_(modelo.explicacion_global,
+                                            sesion().get(Experimento, modelo.experimento_id).diccionario),
                     "avisos": {"escala": textos.AVISO_ESCALA, "causalidad": textos.AVISO_CAUSALIDAD,
                                "decision": textos.AVISO_DECISION},
                     "aviso_decision": textos.AVISO_DECISION})

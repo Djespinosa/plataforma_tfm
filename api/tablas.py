@@ -131,6 +131,7 @@ class Experimento(Base):
     cohorte_prueba_clave: Mapped[str | None] = mapped_column(String(64))  # clave_cohorte(); NULL sin cohorte
     descripcion: Mapped[str | None] = mapped_column(Text)
     configuracion: Mapped[dict] = mapped_column(JSONB_)
+    diccionario: Mapped[dict | None] = mapped_column(JSONB_)  # api/servicios/diccionario.py; NULL sin diccionario
     estado: Mapped[str] = mapped_column(Text, default="en_cola")
     etapa: Mapped[str | None] = mapped_column(Text)
     progreso: Mapped[dict | None] = mapped_column(JSONB_)

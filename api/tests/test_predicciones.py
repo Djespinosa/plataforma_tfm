@@ -129,8 +129,11 @@ def test_explicacion_global(app, cliente, importados):
     cuerpo = cliente.get(f"/api/modelos/{modelo.id}/explicacion-global").get_json()
     referencia = pd.read_parquet(importados["referencia"] / "x_semana_4.parquet")
     esperada = explicacion.explicacion_global(joblib.load(modelo.ruta_paquete), referencia)
-    assert cuerpo["variables"] == esperada["variables"]  # identidad exacta con ml/ (matiz D-3)
-    assert cuerpo["fuente"] == "matrículas de los cursos usados para entrenar (n = 300)" and cuerpo["escala"] == "log-odds sin calibrar"
+    numericos = [{c: v[c] for c in ("variable", "importancia_media_abs")} for v in cuerpo["variables"]]
+    assert numericos == esperada["variables"]  # identidad exacta con ml/ (matiz D-3)
+    assert all(v["nombre"] == v["variable"] and v["unidad"] is None for v in cuerpo["variables"])  # sin diccionario
+    assert cuerpo["fuente"] == "matrículas de los cursos usados para entrenar (n = 300)"
+    assert cuerpo["escala"] == "log-odds sin calibrar"
     assert cuerpo["explicador"] == "lineal" and set(cuerpo["avisos"]) == {"escala", "causalidad", "decision"}
 
     sin_referencia = cliente.get(f"/api/modelos/{modelo_semana(app, 'semana 12').id}/explicacion-global").get_json()
@@ -151,7 +154,8 @@ def test_local_top5_por_signo_extremas_y_sin_contribucion():
     con_valor = explicaciones.local({"a": 0.5, "vacia": -0.3}, {"a": 1.0, "vacia": 2.0}, ["vacia"])
     assert [i["variable"] for i in con_valor["todas"]] == ["a", "vacia"] and con_valor["sin_contribucion"] == []
     assert [i["variable"] for i in local["todas"]] == ["b", "a", "e", "d", "c", "f", "g"]  # nunca «vacia»
-    assert local["sin_contribucion"] == [{"variable": "vacia", "motivo": explicaciones.textos.SIN_CONTRIBUCION}]
+    assert local["sin_contribucion"] == [{"variable": "vacia", "nombre": "vacia", "descripcion": None, "unidad": None,
+                                         "motivo": explicaciones.textos.SIN_CONTRIBUCION}]
     assert local["hay_extremas"] is True
     assert explicaciones.local({"a": 5.0}, {"a": 1.0}, [])["hay_extremas"] is False  # |φ| > 5, no ≥ 5
 

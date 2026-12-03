@@ -25,7 +25,8 @@ function modelo(id: number, momento: string, conCurva: boolean): EvaluacionModel
       mejor: 'lgbm', margen: 0.02,
       candidatos: [{ modelo: 'rl', roc_auc_oof: 0.7, perdida: 0.003, ic95_bootstrap: [-0.002, 0.007], cumple: true }],
     },
-    desplegado: { modelo: 'rl', mejor: 'lgbm', limite_superior: 0.007, motivo_texto: `motivo de la API ${momento}` },
+    desplegado: { modelo: 'rl', mejor: 'lgbm', limite_superior: 0.007, motivo_texto: `motivo de la API ${momento}`,
+      motivo_detalle: `detalle de la elección ${momento}` },
     punto_operacion: {
       umbral: 0.15, sensibilidad: 0.7, precision: 0.26, tasa_alerta: 0.49, tasa_falsos_positivos: 0.45,
       matriz_confusion: [[11, 22], [33, 44]],
@@ -51,6 +52,7 @@ function modelo(id: number, momento: string, conCurva: boolean): EvaluacionModel
           diferencia_tasa_falsos_positivos: null, diferencia_tasa_falsos_positivos_ic95: null,
         },
       },
+      nombres: { sexo: 'Sexo' }, valores: { sexo: { F: 'Mujer' } },
     } : null,
     textos: { roc_auc: 'texto ROC-AUC', pr_auc: 'texto PR-AUC' },
   };
@@ -140,10 +142,10 @@ describe('Evaluacion', () => {
     const html = await renderizar();
     const texto = (html.textContent ?? '').replace(/\s+/g, ' ');
     expect(texto).toContain('texto de equidad');
-    const tabla = [...html.querySelectorAll('table')].find((t) => t.caption?.textContent?.trim() === 'sexo')!;
+    const tabla = [...html.querySelectorAll('table')].find((t) => t.caption?.textContent?.trim() === 'Sexo')!; // nombre llano
     const celdas = [...tabla.querySelectorAll('tbody tr')].map((f) =>
       [...f.querySelectorAll('th, td')].map((c) => c.textContent?.replace(/\s+/g, ' ').trim()));
-    expect(celdas[0]).toEqual(['F', '600', '120', '62,0 % [55,0 %; 69,0 %]', '40,0 % [36,0 %; 44,0 %]', '']);
+    expect(celdas[0]).toEqual(['Mujer', '600', '120', '62,0 % [55,0 %; 69,0 %]', '40,0 % [36,0 %; 44,0 %]', '']);
     expect(celdas[1]).toEqual(['X', '4', '0', TEXTOS.evaluacion.sinValor, '50,0 %', TEXTOS.evaluacion.soloDescriptiva]);
     expect(texto).toContain(`${TEXTOS.evaluacion.diferenciaSensibilidad}: 12,3 p. p. [4,1; 20,5]`);
     expect(texto).toContain(`${TEXTOS.evaluacion.diferenciaFalsosPositivos}: ${TEXTOS.evaluacion.sinValor}`);

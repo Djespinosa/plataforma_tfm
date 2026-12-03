@@ -22,6 +22,7 @@ from sqlalchemy.exc import IntegrityError
 from api import textos
 from api.bd import fecha_iso, sesion
 from api.errores import ErrorPlataforma
+from api.servicios import diccionario
 from api.servicios.configuracion_exp import Preparados, configurar, preparar_prueba
 from api.servicios.evaluacion import con_textos, en_prueba, prueba_con_textos
 from api.servicios.paquetes import cargar_paquete
@@ -43,7 +44,7 @@ def _contenido(conjunto: ConjuntoDatos) -> bytes:
     return contenido
 
 
-def _configurar() -> tuple[dict, ConjuntoDatos, dict, Preparados]:
+def _configurar() -> tuple[dict, ConjuntoDatos, dict, Preparados, dict | None]:
     cuerpo = request.get_json(silent=True)
     if not isinstance(cuerpo, dict):
         raise ErrorPlataforma(400, textos.ERROR_JSON)
@@ -54,12 +55,13 @@ def _configurar() -> tuple[dict, ConjuntoDatos, dict, Preparados]:
         raise ErrorPlataforma(404, textos.error_no_existe("archivo", cuerpo["conjunto_id"]))
     config, preparados = configurar(cuerpo, conjunto, leer_csv(_contenido(conjunto)),
                                     permitir_prueba=current_app.testing, n_jobs=current_app.config["PLATAFORMA_N_JOBS"])
-    return cuerpo, conjunto, config, preparados
+    nombres = diccionario.validar(cuerpo.get("diccionario"), [c["nombre"] for c in conjunto.columnas])
+    return cuerpo, conjunto, config, preparados, nombres
 
 
 @bp.post("/experimentos/validacion")
 def validacion():
-    _, _, config, p = _configurar()
+    _, _, config, p, nombres = _configurar()
     return jsonify({
         "filas_entrenamiento": len(p.y), "filas_prueba": len(p.filas_prueba),
         "filas_sin_objetivo": p.filas_sin_objetivo, "positivos_entrenamiento": int(p.y.sum()),
@@ -71,6 +73,7 @@ def validacion():
         "presupuesto": {c: config["presupuesto"][c] for c in ("modo", "familias", "n_trials_por_familia",
                                                               "n_bootstrap")},
         "avisos": config["avisos"],
+        "diccionario": nombres,
     })
 
 
@@ -82,12 +85,13 @@ def _nuevo_id() -> str:
 
 @bp.post("/experimentos")
 def crear():
-    cuerpo, conjunto, config, _ = _configurar()
+    cuerpo, conjunto, config, _, nombres = _configurar()
     descripcion = cuerpo.get("descripcion")
     experimento = Experimento(
         id=_nuevo_id(), origen="web", conjunto_id=conjunto.id, sha256_datos=conjunto.sha256,
         cohorte_prueba_clave=clave_cohorte(config["cohorte_prueba"]) if config["cohorte_prueba"] else None,
-        descripcion=descripcion if isinstance(descripcion, str) else None, configuracion=config, estado="en_cola")
+        descripcion=descripcion if isinstance(descripcion, str) else None, configuracion=config, diccionario=nombres,
+        estado="en_cola")
     return _encolar(experimento)
 
 
@@ -137,7 +141,8 @@ def reintentar(id_: str):
     return _encolar(Experimento(
         id=_nuevo_id(), origen="web", conjunto_id=anterior.conjunto_id, sha256_datos=anterior.sha256_datos,
         cohorte_prueba_clave=anterior.cohorte_prueba_clave, descripcion=anterior.descripcion,
-        configuracion=anterior.configuracion, estado="en_cola", reintento_de=anterior.id))
+        configuracion=anterior.configuracion, diccionario=anterior.diccionario, estado="en_cola",
+        reintento_de=anterior.id))
 
 
 def _detalle(e: Experimento) -> dict:
@@ -184,7 +189,8 @@ def _evaluacion(experimento: Experimento) -> dict:
         "experimento": experimento.id, "origen": experimento.origen, "fuente": "validacion_cruzada",
         "aviso_fuente": textos.AVISO_FUENTE_VALIDACION,
         "presupuesto": config["presupuesto"], "validacion": config["validacion"],
-        "modelos": [{"modelo_id": m.id, "momento": m.momento, **con_textos(m.evaluacion)} for m in modelos],
+        "modelos": [{"modelo_id": m.id, "momento": m.momento, **con_textos(m.evaluacion, experimento.diccionario)}
+                    for m in modelos],
         "aviso_decision": textos.AVISO_DECISION,
     }
 

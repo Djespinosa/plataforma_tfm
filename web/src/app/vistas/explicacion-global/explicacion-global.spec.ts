@@ -29,15 +29,20 @@ async function renderizar(respuesta: Respuesta): Promise<HTMLElement> {
 
 describe('ExplicacionGlobal', () => {
   it('15 barras en el resumen, todas las variables en el detalle y las sin contribución aparte', async () => {
-    const variables = Array.from({ length: 20 }, (_, i) => ({ variable: `v${i}`, importancia_media_abs: 1 - i / 20 }));
+    const variables = Array.from({ length: 20 }, (_, i) => ({
+      variable: `v${i}`, nombre: `Dato ${i}`, descripcion: null, unidad: null, importancia_media_abs: 1 - i / 20,
+    }));
     const html = await renderizar({
       modelo_id: 2, explicador: 'lineal', escala: 'log-odds', fuente: 'texto de la API: fuente', variables,
-      sin_contribucion: [{ variable: 'z', motivo: 'texto de la API: sin contribución' }], avisos: AVISOS,
+      sin_contribucion: [{ variable: 'z', nombre: 'z', descripcion: null, unidad: null,
+        motivo: 'texto de la API: sin contribución' }], avisos: AVISOS,
       aviso_decision: 'texto de la API: decisión',
     });
     expect(html.querySelectorAll('figure tbody tr').length).toBe(15);
     expect(html.querySelectorAll('svg[role="img"] g').length).toBe(15);
     expect(html.querySelectorAll('details:not(figure details) tbody tr').length).toBe(20);
+    expect(html.querySelector('figure')?.textContent).toContain('Dato 0'); // el nombre llano, no la columna
+    expect(html.querySelector('details:not(figure details) tbody tr')?.textContent).toContain('v0'); // columna en el detalle
     const texto = html.textContent ?? '';
     for (const t of ['texto de la API: fuente', 'z: texto de la API: sin contribución', AVISOS.escala, AVISOS.causalidad,
       'texto de la API: decisión']) {

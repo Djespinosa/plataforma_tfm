@@ -43,7 +43,7 @@ export class ExplicacionLocal implements OnInit {
     if (!r) return [];
     return [...r.aumentan, ...r.reducen]
       .sort((a, b) => b.contribucion - a.contribucion)
-      .map((c) => ({ etiqueta: `${c.variable}: ${c.valor}`, valor: c.contribucion, texto: contribucion(c.contribucion) }));
+      .map((c) => ({ etiqueta: `${c.nombre}: ${c.valor}`, valor: c.contribucion, texto: contribucion(c.contribucion) }));
   });
 
   private readonly predicciones = inject(PrediccionesService);

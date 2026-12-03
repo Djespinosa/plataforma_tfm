@@ -32,6 +32,7 @@ const ESQUEMA: ValidacionExperimento = {
   cohorte_prueba: { modo: 'valores', columna: 'cohorte', valores: ['2014B'], filas: 3000, metodo: 'método de la API' },
   presupuesto: { modo: 'demostracion', familias: ['rl', 'lgbm'], n_trials_por_familia: 5, n_bootstrap: 200 },
   avisos: ['aviso de demostración de la API'],
+  diccionario: null,
 };
 
 async function renderizar() {
@@ -152,6 +153,22 @@ describe('Configuracion', () => {
     const cuerpo = http.expectOne('/api/experimentos/validacion').request.body as CuerpoExperimento;
     expect([cuerpo.objetivo, cuerpo.clase_positiva, cuerpo.columna_grupo, cuerpo.excluidas])
       .toEqual(['sexo', 'F', null, []]);
+  });
+
+  it('los nombres para mostrar escritos llegan como diccionario; los vacíos no se envían', async () => {
+    const { http, elegir, pulsar, fila, boton } = await renderizar();
+    await elegir('#objetivo', 'resultado');
+    await elegir('#clase-positiva', 'Withdrawn');
+    const escribir = async (columna: string, valor: string) => {
+      const campo = fila(columna).querySelector<HTMLInputElement>('input[type="text"]')!;
+      campo.value = valor;
+      campo.dispatchEvent(new Event('input'));
+    };
+    await escribir('clics', '  Clics en el aula virtual ');
+    await escribir('sexo', '   ');
+    await pulsar(boton(TEXTOS.configuracion.comprobar));
+    const cuerpo = http.expectOne('/api/experimentos/validacion').request.body as CuerpoExperimento;
+    expect(cuerpo.diccionario).toEqual({ clics: { nombre: 'Clics en el aula virtual' } });
   });
 
   it('con más de 20 valores distintos, la clase positiva se escribe', async () => {

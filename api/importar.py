@@ -21,6 +21,8 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from api import textos
+from api.errores import ErrorPlataforma
+from api.servicios import diccionario
 from api.servicios.evaluacion import desde_momento
 from api.servicios.paquetes import ruta_registrada
 from api.tablas import Experimento, Modelo
@@ -112,9 +114,11 @@ def _experimento(p: Pendiente) -> Experimento:
     )
 
 
-def importar(sesion: Session, modelos: Path, experimentos: Path, referencia: Path | None) -> list[str]:
+def importar(sesion: Session, modelos: Path, experimentos: Path, referencia: Path | None,
+             nombres: dict | None = None) -> list[str]:
     """Importa los paquetes desplegados de `modelos`; devuelve un mensaje por archivo. ErrorImportacion sin escribir
-    nada si alguno no se puede importar."""
+    nada si alguno no se puede importar. Con `nombres` (diccionario de variables, B2), lo guarda en el experimento de
+    cada paquete desplegado, también en los ya importados: solo cambia cómo se muestran las variables."""
     mensajes, pendientes, vistos = [], [], {}
     for archivo in sorted(modelos.glob("*.joblib")):
         paquete = joblib.load(archivo)
@@ -155,6 +159,11 @@ def importar(sesion: Session, modelos: Path, experimentos: Path, referencia: Pat
             explicacion_global=global_,
         ))
         mensajes.append(f"{p.archivo.name}: importado ({p.origen['id']}, semana {p.paquete['semana']})")
+    if nombres is not None:
+        sesion.flush()
+        for id_ in sorted({clave[0] for clave in vistos}):
+            sesion.get(Experimento, id_).diccionario = nombres
+            mensajes.append(f"{id_}: diccionario de variables guardado ({len(nombres)} columnas)")
     sesion.commit()
     return mensajes
 
@@ -167,11 +176,16 @@ def registrar(app: Flask) -> None:
                   default=RAIZ / "evidencias" / "experimentos")
     @click.option("--referencia", type=click.Path(file_okay=False, path_type=Path),
                   default=RAIZ / "data" / "procesado" / "referencia")
-    def _importar_paquetes(modelos: Path, experimentos: Path, referencia: Path) -> None:
+    @click.option("--diccionario", "ruta_diccionario", type=click.Path(exists=True, dir_okay=False, path_type=Path),
+                  default=None, help="CSV columna,nombre[,descripcion,unidad,valores] (p. ej. scripts/diccionario_oulad.csv)")
+    def _importar_paquetes(modelos: Path, experimentos: Path, referencia: Path, ruta_diccionario: Path | None) -> None:
         """Importa los paquetes desplegados de ml/ (modelo, evaluación y explicación global)."""
         with current_app.extensions["bd_sesiones"]() as sesion:
             try:
-                mensajes = importar(sesion, modelos, experimentos, referencia if referencia.exists() else None)
+                nombres = diccionario.desde_csv(ruta_diccionario.read_bytes()) if ruta_diccionario else None
+                mensajes = importar(sesion, modelos, experimentos, referencia if referencia.exists() else None, nombres)
+            except ErrorPlataforma as e:
+                raise click.ClickException(f"{e.mensaje} No se ha importado nada.") from None
             except ErrorImportacion as e:
                 sesion.rollback()
                 raise click.ClickException(f"{e} No se ha importado nada.") from None

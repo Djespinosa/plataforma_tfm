@@ -26,7 +26,7 @@
           <ul>
             @for (c of r.aumentan; track c.variable) {
               <li>
-                {{ c.variable }}: {{ c.valor }} ({{ contribucion(c.contribucion) }})
+                {{ c.nombre }}: {{ c.valor }} ({{ contribucion(c.contribucion) }})
                 @if (c.extrema) { <strong>{{ t.explicacionLocal.extrema }}</strong> }
               </li>
             }
@@ -41,7 +41,7 @@
           <ul>
             @for (c of r.reducen; track c.variable) {
               <li>
-                {{ c.variable }}: {{ c.valor }} ({{ contribucion(c.contribucion) }})
+                {{ c.nombre }}: {{ c.valor }} ({{ contribucion(c.contribucion) }})
                 @if (c.extrema) { <strong>{{ t.explicacionLocal.extrema }}</strong> }
               </li>
             }
@@ -72,7 +72,7 @@
       <h2 id="sin-contribucion">{{ t.explicacion.sinContribucion }}</h2>
       <ul>
         @for (s of r.sin_contribucion; track s.variable) {
-          <li>{{ s.variable }}: {{ s.motivo }}</li>
+          <li>{{ s.nombre }}: {{ s.motivo }}</li>
         }
       </ul>
     </section>
@@ -94,6 +94,7 @@
         <thead>
           <tr>
             <th scope="col">{{ t.explicacionGlobal.variable }}</th>
+            <th scope="col">{{ t.explicacionGlobal.columna }}</th>
             <th scope="col">{{ t.explicacionLocal.valor }}</th>
             <th scope="col" class="numero">{{ t.explicacionLocal.contribucion }}</th>
           </tr>
@@ -101,7 +102,8 @@
         <tbody>
           @for (c of r.todas; track c.variable) {
             <tr>
-              <th scope="row">{{ c.variable }}</th>
+              <th scope="row">{{ c.nombre }}</th>
+              <td>{{ c.variable }}</td>
               <td>{{ c.valor }}</td>
               <td class="numero">
                 {{ contribucion(c.contribucion, 4) }}

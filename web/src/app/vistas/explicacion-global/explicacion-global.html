@@ -30,6 +30,7 @@
             <tr>
               <th scope="col" class="numero">{{ t.explicacionGlobal.posicion }}</th>
               <th scope="col">{{ t.explicacionGlobal.variable }}</th>
+              <th scope="col">{{ t.explicacionGlobal.columna }}</th>
               <th scope="col" class="numero">{{ t.explicacionGlobal.importancia }}</th>
             </tr>
           </thead>
@@ -37,7 +38,8 @@
             @for (v of variables; track v.variable; let i = $index) {
               <tr>
                 <td class="numero">{{ i + 1 }}</td>
-                <th scope="row">{{ v.variable }}</th>
+                <th scope="row">{{ v.nombre }}</th>
+                <td>{{ v.variable }}</td>
                 <td class="numero">{{ decimal(v.importancia_media_abs, 4) }}</td>
               </tr>
             }
@@ -54,7 +56,7 @@
       <h2 id="sin-contribucion">{{ t.explicacion.sinContribucion }}</h2>
       <ul>
         @for (s of r.sin_contribucion; track s.variable) {
-          <li>{{ s.variable }}: {{ s.motivo }}</li>
+          <li>{{ s.nombre }}: {{ s.motivo }}</li>
         }
       </ul>
     </section>

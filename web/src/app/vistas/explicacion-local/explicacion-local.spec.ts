@@ -7,6 +7,8 @@ import { ExplicacionLocal as Respuesta } from '../../api/tipos';
 import { TEXTOS } from '../../textos';
 import { ExplicacionLocal } from './explicacion-local';
 
+const N = { descripcion: null, unidad: null };
+
 const RESPUESTA: Respuesta = {
   fila: 4,
   identificador: 'A-3',
@@ -17,13 +19,14 @@ const RESPUESTA: Respuesta = {
   log_odds: -0.4,
   explicador: 'lineal',
   aumentan: [
-    { variable: 'x1', valor: '12', contribucion: 0.8, extrema: false },
-    { variable: 'x2', valor: 'sin dato', contribucion: 6.1, extrema: true },
+    { ...N, variable: 'x1', nombre: 'Días sin conexión', unidad: 'días', valor: '12 días', contribucion: 0.8,
+      extrema: false },
+    { ...N, variable: 'x2', nombre: 'x2', valor: 'sin dato', contribucion: 6.1, extrema: true },
   ],
-  reducen: [{ variable: 'c', valor: 'b', contribucion: -0.25, extrema: false }],
+  reducen: [{ ...N, variable: 'c', nombre: 'Edición', valor: 'Febrero', contribucion: -0.25, extrema: false }],
   resto: { n_variables: 3, suma: -0.05 },
   todas: [],
-  sin_contribucion: [{ variable: 'z', motivo: 'texto de la API: sin contribución' }],
+  sin_contribucion: [{ ...N, variable: 'z', nombre: 'Dato zeta', motivo: 'texto de la API: sin contribución' }],
   hay_extremas: true,
   avisos: {
     escala: 'texto de la API: aviso de escala',
@@ -53,9 +56,10 @@ describe('ExplicacionLocal', () => {
     expect(texto).toContain('Probabilidad estimada de retiro: 34 %');
     expect(texto).toContain(TEXTOS.lote.marcado);
     const listas = [...html.querySelectorAll('.factores ul')].map((ul) => ul.textContent?.replace(/\s+/g, ' '));
-    expect(listas[0]).toContain('x1: 12 (+0,800)');
+    expect(listas[0]).toContain('Días sin conexión: 12 días (+0,800)');
     expect(listas[0]).toContain(`x2: sin dato (+6,100) ${TEXTOS.explicacionLocal.extrema}`);
-    expect(listas[1]).toContain('c: b (−0,250)');
+    expect(listas[1]).toContain('Edición: Febrero (−0,250)');
+    expect(texto).toContain('Dato zeta: texto de la API: sin contribución');
     expect(texto).toContain('Otros 3 datos suman −0,050 en la escala del modelo.');
     for (const aviso of [RESPUESTA.aviso_rendimiento, RESPUESTA.avisos.escala, RESPUESTA.avisos.causalidad,
       RESPUESTA.avisos.extrema!, RESPUESTA.aviso_decision, RESPUESTA.sin_contribucion[0].motivo]) {

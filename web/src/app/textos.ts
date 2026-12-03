@@ -155,6 +155,10 @@ export const TEXTOS = {
     tipo: 'Tipo',
     excluir: 'No usar',
     sensible: 'Sensible',
+    nombreLlano: 'Nombre para mostrar (opcional)',
+    nombreLlanoAyuda:
+      'Si escribe un nombre, las explicaciones lo mostrarán en lugar del nombre de la columna (por ejemplo, ' +
+      '«Días desde la última conexión» en lugar de «dias_ult»).',
     presupuestoGrupo: 'Duración de la búsqueda del modelo',
     presupuestoCompleto: 'Completa (recomendada)',
     presupuestoDemostracion: 'Demostración: búsqueda reducida, más rápida',
@@ -305,6 +309,7 @@ export const TEXTOS = {
       'Barras horizontales: cuanto más larga la barra, más contribuye en promedio ese dato a las estimaciones del ' +
       'modelo, hacia arriba o hacia abajo.',
     variable: 'Dato',
+    columna: 'Columna del archivo',
     importancia: 'Contribución media (valor absoluto)',
     tablaCompleta: 'Todos los datos, de mayor a menor contribución media',
     posicion: 'Posición',
