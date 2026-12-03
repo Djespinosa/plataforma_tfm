@@ -24,5 +24,5 @@ def test_configuracion_invalida(cliente):
     conjunto = subir_conjunto(cliente, tabla())
     r = cliente.post("/api/experimentos", json=cuerpo(conjunto, clase_positiva="Suspenso"))
     assert r.status_code == 422
-    assert r.get_json() == {"error": "La clase positiva «Suspenso» no aparece en la columna objetivo."}
+    assert r.get_json() == {"error": "El valor de retiro «Suspenso» no aparece en la columna del retiro."}
     assert cliente.get("/api/experimentos").get_json() == []

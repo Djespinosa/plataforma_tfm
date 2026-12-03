@@ -13,7 +13,7 @@ pytestmark = pytest.mark.postgres
 def test_explicacion_global_y_local(cliente, entrenado):
     modelo_id = entrenado["modelos"][0]["id"]
     global_ = cliente.get(f"/api/modelos/{modelo_id}/explicacion-global").get_json()
-    assert global_["variables"] and global_["fuente"].startswith("filas de entrenamiento")
+    assert global_["variables"] and global_["fuente"].startswith("matrículas de los cursos usados para entrenar")
     assert global_["avisos"]["causalidad"] == textos.AVISO_CAUSALIDAD
 
     lote_id = subir(cliente, modelo_id, tabla(40, semilla=5)).get_json()["lote_id"]

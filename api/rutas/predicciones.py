@@ -100,7 +100,7 @@ def predecir(id_: int):
 def _lote(lote_id: int) -> tuple[LotePrediccion, Modelo]:
     lote = sesion().get(LotePrediccion, lote_id)
     if lote is None:
-        raise ErrorPlataforma(404, textos.error_no_existe("lote de predicción", lote_id))
+        raise ErrorPlataforma(404, textos.error_no_existe("archivo de estimaciones", lote_id))
     return lote, sesion().get(Modelo, lote.modelo_id)
 
 

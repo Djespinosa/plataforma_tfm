@@ -108,8 +108,9 @@ describe('Configuracion', () => {
 
     const texto = (html.textContent ?? '').replace(/\s+/g, ' ');
     for (const t of ['9000', '2700 (30,0 %)', 'cohorte: motivo de la API', 'aviso de demostración de la API',
-      'validación cruzada agrupada y estratificada de 5 pliegues · cohorte (3 grupos)',
-      'método de la API · cohorte: 2014B · 3000 filas', '5 ensayos por familia', '200 réplicas bootstrap']) {
+      'validación cruzada en 5 partes (agrupada por curso y estratificada) · cohorte (3 cursos)',
+      'método de la API · cohorte: 2014B · 3000 matrículas', '5 configuraciones probadas por tipo de modelo',
+      '200 remuestreos para los intervalos (bootstrap)']) {
       expect(texto).toContain(t);
     }
     expect(entrenar.disabled).toBe(false);

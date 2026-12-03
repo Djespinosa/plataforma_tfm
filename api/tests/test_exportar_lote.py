@@ -31,4 +31,4 @@ def test_exporta_el_lote_con_los_avisos(app, cliente, importados):  # noqa: F811
 
 def test_lote_inexistente(cliente):
     r = cliente.get("/api/predicciones/99/exportar")
-    assert r.status_code == 404 and r.get_json()["error"] == "No existe el lote de predicción 99."
+    assert r.status_code == 404 and r.get_json()["error"] == "No existe el archivo de estimaciones 99."

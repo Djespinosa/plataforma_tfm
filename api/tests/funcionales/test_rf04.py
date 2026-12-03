@@ -15,7 +15,7 @@ pytestmark = pytest.mark.postgres
 
 def comprobar(evaluacion: dict) -> None:
     assert evaluacion["fuente"] == "validacion_cruzada"
-    assert evaluacion["aviso_fuente"].startswith("Métricas de validación cruzada") and evaluacion["aviso_decision"]
+    assert evaluacion["aviso_fuente"].startswith("Cifras de la validación con los cursos") and evaluacion["aviso_decision"]
     m = evaluacion["modelos"][0]
     assert "mayoritaria" in {r["modelo"] for r in m["referencias"]}
     assert m["contraste"]["modelo_b"] == "rl_optimizada" and len(m["contraste"]["ic95_bootstrap"]) == 2
@@ -47,4 +47,4 @@ def test_evaluacion_unica_en_la_cohorte_de_prueba(app, cliente, entrenado):
     assert r.status_code == 201 and r.get_json()["fuente"] == "cohorte_prueba"
     assert cliente.post(url, json={"confirmar": True}).status_code == 409
     r = cliente.post(f"/api/experimentos/{otro}/evaluacion-prueba", json={"confirmar": True})
-    assert r.status_code == 409 and r.get_json()["error"].startswith("Estos datos ya se evaluaron")
+    assert r.status_code == 409 and r.get_json()["error"].startswith("Este grupo reservado ya se usó")

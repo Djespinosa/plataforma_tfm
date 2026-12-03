@@ -50,5 +50,5 @@ def listar():
 def detalle(id_: int):
     conjunto = sesion().get(ConjuntoDatos, id_)
     if conjunto is None:
-        raise ErrorPlataforma(404, textos.error_no_existe("conjunto de datos", id_))
+        raise ErrorPlataforma(404, textos.error_no_existe("archivo", id_))
     return jsonify(_resumen(conjunto))

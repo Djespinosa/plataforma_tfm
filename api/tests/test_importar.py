@@ -220,18 +220,22 @@ def test_evaluacion_importada_sale_del_experimento_origen(app, cliente, entorno)
                                                                           ("apilamiento", "candidato")]
     assert semana4["candidatos"][0]["calibracion"] == "platt" and semana4["candidatos"][2]["calibracion"] is None
     assert semana4["contraste"]["holm_sobre"] == 4 and semana4["contraste"]["delong_p_holm"] == 0.4
-    assert semana4["contraste"]["lectura_texto"] == ("El intervalo de la diferencia queda dentro de ±0,02: rendimiento "
-                                                     "equivalente en la práctica.")
+    assert semana4["contraste"]["lectura_texto"] == (
+        "El mejor de los modelos más complejos y la regresión logística ordenan a los estudiantes de forma equivalente "
+        "en la práctica (la diferencia queda dentro de ±0,02 de ROC-AUC).")
     assert semana4["desplegado"]["motivo_texto"] == (
-        "Se despliega regresión logística: es el modelo más simple cuya pérdida de ROC-AUC frente al mejor "
-        "(potenciación de gradiente (scikit-learn)) tiene un límite superior del intervalo del 95 % (0,0123) por "
-        "debajo de 0,02.")
-    assert semana4["punto_operacion"]["textos"] == {"sensibilidad": "De cada 10 casos positivos, el modelo marca a 7.",
-                                                    "precision": "De cada 10 marcados, 3 son positivos.",
-                                                    "tasa_alerta": "Se marcaría al 53 % de los casos."}
+        "Se usa regresión logística: los modelos más complejos no fueron claramente mejores, así que se eligió el más "
+        "sencillo y fácil de explicar.")
+    assert semana4["desplegado"]["motivo_detalle"] == (
+        "Pérdida de ROC-AUC de regresión logística frente a potenciación de gradiente (scikit-learn): límite superior "
+        "del intervalo del 95 % 0,0123, por debajo de 0,02.")
+    assert semana4["punto_operacion"]["textos"] == {"sensibilidad": "De cada 10 estudiantes que se retiraron, el "
+                                                                    "modelo habría marcado a unos 7.",
+                                                    "precision": "De cada 10 marcados, unos 3 se retiraron.",
+                                                    "tasa_alerta": "Se marcaría a un 53 % de los estudiantes."}
     assert len(semana4["calibracion"]["curva"]["calibrada"]) == 10 and "motivo" not in semana4["calibracion"]
     assert semana12["calibracion"]["curva"] is None and semana12["calibracion"]["motivo"]
-    assert semana4["equidad"]["texto"].startswith("Las variables sensibles (gender) no se usan para predecir")
+    assert semana4["equidad"]["texto"].startswith("Los datos sensibles (gender) no se usan para estimar")
     texto = json.dumps(cuerpo, ensure_ascii=False)
     assert "retiros_prueba" not in texto  # nada de la cohorte de prueba
     assert not re.search(r"\bD\d+|P-\d+", texto)  # ni códigos de decisión de ml/
@@ -239,13 +243,13 @@ def test_evaluacion_importada_sale_del_experimento_origen(app, cliente, entorno)
 
 def test_evaluacion_de_experimento_inexistente_o_sin_terminar(app, cliente):
     assert cliente.get("/api/experimentos/web-2099-01-01-01/evaluacion").get_json() == {
-        "error": "No existe el experimento web-2099-01-01-01."}
+        "error": "No existe el entrenamiento web-2099-01-01-01."}
     with app.extensions["bd_sesiones"]() as sesion:
         sesion.add(Experimento(id="web-2099-01-01-01", origen="web", configuracion={}, estado="en_curso"))
         sesion.commit()
     r = cliente.get("/api/experimentos/web-2099-01-01-01/evaluacion")
     assert r.status_code == 409
-    assert r.get_json() == {"error": "El experimento aún no ha terminado (estado: en curso)."}
+    assert r.get_json() == {"error": "El entrenamiento aún no ha terminado (estado: en curso)."}
 
 
 def test_modelos_lista_y_detalle(app, cliente, entorno):

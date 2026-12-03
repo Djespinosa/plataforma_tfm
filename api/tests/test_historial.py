@@ -70,7 +70,7 @@ def test_un_solo_reintento_por_experimento(app, cliente):
     primero = cliente.post(f"/api/experimentos/{id_}/reintentar").get_json()["id"]
     r = cliente.post(f"/api/experimentos/{id_}/reintentar")  # doble clic
     assert r.status_code == 409 and r.get_json() == {
-        "error": f"Este experimento ya se ha reintentado ({primero}); si el reintento falla, reintente ese."}
+        "error": f"Este entrenamiento ya se ha reintentado ({primero}); si el reintento falla, reintente ese."}
     assert len(cliente.get("/api/experimentos").get_json()) == 2
     interrumpir(app)  # el reintento también se interrumpe: se reintenta el reintento
     assert cliente.post(f"/api/experimentos/{primero}/reintentar").status_code == 202
@@ -84,7 +84,7 @@ def test_solo_se_reintenta_fallido_o_interrumpido(app, cliente, estado):
         sesion.commit()
     r = cliente.post(f"/api/experimentos/{id_}/reintentar")
     assert r.status_code == 409
-    assert r.get_json() == {"error": "Solo se puede reintentar un experimento fallido o interrumpido."}
+    assert r.get_json() == {"error": "Solo se puede reintentar un entrenamiento fallido o interrumpido."}
     assert len(cliente.get("/api/experimentos").get_json()) == 1
 
 
@@ -94,6 +94,6 @@ def test_reintentar_con_el_archivo_cambiado_no_crea_nada(app, cliente):
         archivo.write_text("a,b\n1,2\n", encoding="utf-8")
     procesar(app)  # fallido: el archivo ha cambiado
     r = cliente.post(f"/api/experimentos/{id_}/reintentar")
-    assert r.status_code == 409 and r.get_json() == {"error": "El archivo del conjunto ha cambiado desde que se cargó."}
+    assert r.status_code == 409 and r.get_json() == {"error": "El archivo ha cambiado desde que se cargó."}
     assert len(cliente.get("/api/experimentos").get_json()) == 1
     assert cliente.post("/api/experimentos/web-2099-01-01-01/reintentar").status_code == 404

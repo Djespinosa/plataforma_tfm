@@ -31,8 +31,8 @@ def error_no_existe(recurso: str, id_: object) -> str:
 
 
 def aviso_identificador(columna: str) -> str:
-    return (f"La columna «{columna}» parece un identificador; excluirla de las variables protege la privacidad y evita "
-            "que el modelo memorice filas.")
+    return (f"La columna «{columna}» parece un identificador; márquela como «No usar»: así se protege la privacidad y el "
+            "modelo no memoriza a estudiantes concretos.")
 
 
 def aviso_columna_vacia(columna: str) -> str:
@@ -46,13 +46,13 @@ def aviso_columna_constante(columna: str) -> str:
 # Resultados (§4, §4.3)
 AVISO_DECISION = ("Herramienta de apoyo a la decisión. Las estimaciones pueden equivocarse; la decisión corresponde "
                   "siempre al personal académico y debe orientarse a ofrecer apoyo.")
-AVISO_FUENTE_VALIDACION = ("Métricas de validación cruzada sobre los datos de entrenamiento (predicciones out-of-fold), "
-                           "no de una cohorte de prueba.")
-TEXTO_ROC_AUC = ("Capacidad del modelo para ordenar a quien tiene el resultado positivo por encima de quien no (0,5 = "
-                 "azar; 1 = perfecta).")
+AVISO_FUENTE_VALIDACION = ("Cifras de la validación con los cursos usados para entrenar: cada matrícula se estimó con un "
+                           "modelo que no la había visto. No proceden de un curso nuevo.")
+TEXTO_ROC_AUC = "Capacidad del modelo para ordenar a quien se retira por encima de quien no (0,5 = azar; 1 = perfecta)."
 TEXTO_CALIBRACION = "Cuando el modelo estima un 30 %, aproximadamente 3 de cada 10 casos son positivos."
-SIN_CURVA_CALIBRACION = "Las predicciones out-of-fold del experimento de origen no están disponibles en este equipo."
-ERROR_NO_TERMINADO = "El experimento aún no ha terminado (estado: {estado})."
+SIN_CURVA_CALIBRACION = ("Las estimaciones de la validación del entrenamiento de origen no están disponibles en este "
+                         "equipo.")
+ERROR_NO_TERMINADO = "El entrenamiento aún no ha terminado (estado: {estado})."
 ESTADOS_LLANOS = {"en_cola": "en cola", "en_curso": "en curso", "completado": "completado", "fallido": "fallido",
                   "interrumpido": "interrumpido"}
 NOMBRES_MODELOS = {
@@ -62,33 +62,35 @@ NOMBRES_MODELOS = {
     "rl_defecto": "regresión logística por defecto", "mayoritaria": "clase mayoritaria",
 }
 LECTURAS = {
-    "ventaja_relevante": ("El mejor modelo AutoML ordena mejor que la regresión logística optimizada, con una diferencia "
-                          "relevante (al menos 0,02)."),
-    "detectable_sin_relevancia": "Hay una diferencia detectable, pero menor que 0,02: sin relevancia práctica.",
-    "equivalencia_practica": ("El intervalo de la diferencia queda dentro de ±0,02: rendimiento equivalente en la "
-                              "práctica."),
-    "no_concluyente": "Los datos no permiten concluir si hay diferencia.",
-    "desventaja_relevante": ("La regresión logística optimizada ordena mejor que el mejor modelo AutoML, con una "
-                             "diferencia relevante (al menos 0,02)."),
+    "ventaja_relevante": ("El mejor de los modelos más complejos ordena a los estudiantes mejor que la regresión "
+                          "logística, con una diferencia relevante (al menos 0,02 de ROC-AUC)."),
+    "detectable_sin_relevancia": ("Hay una diferencia detectable entre el mejor de los modelos más complejos y la "
+                                  "regresión logística, pero menor que 0,02 de ROC-AUC: sin relevancia práctica."),
+    "equivalencia_practica": ("El mejor de los modelos más complejos y la regresión logística ordenan a los estudiantes "
+                              "de forma equivalente en la práctica (la diferencia queda dentro de ±0,02 de ROC-AUC)."),
+    "no_concluyente": ("Los datos no permiten concluir si el mejor de los modelos más complejos ordena mejor o peor que "
+                       "la regresión logística."),
+    "desventaja_relevante": ("La regresión logística ordena a los estudiantes mejor que el mejor de los modelos más "
+                             "complejos, con una diferencia relevante (al menos 0,02 de ROC-AUC)."),
 }
 
 
 # Cohorte de prueba reservada (§4.7)
-TEXTO_PREVIO_PRUEBA = "Esta evaluación se hace una sola vez y no cambia el modelo ni el umbral."
-AVISO_FUENTE_PRUEBA = ("Métricas en la cohorte de prueba reservada, calculadas una sola vez con el modelo y el umbral "
-                       "fijados en el entrenamiento; estas filas no intervinieron en el entrenamiento ni en la "
-                       "elección del modelo.")
-ERROR_CONFIRMAR = ("La evaluación en la cohorte de prueba debe confirmarse («confirmar»: true). " + TEXTO_PREVIO_PRUEBA)
-ERROR_SIN_COHORTE = "Este experimento no tiene cohorte de prueba reservada."
-ERROR_DATOS_YA_EVALUADOS = ("Estos datos ya se evaluaron con esta cohorte de prueba en otro experimento; la cohorte de "
-                            "prueba se usa una sola vez.")
-ERROR_PRUEBA_UNA_CLASE = "La cohorte de prueba solo tiene casos de una clase: no se pueden calcular las métricas."
-SIN_MARCADOS = "Con este umbral no se marca a ningún caso; la precisión no se puede calcular."
-ERROR_COHORTE_DISTINTA = "Las filas de la cohorte de prueba no coinciden con las reservadas al entrenar."
+TEXTO_PREVIO_PRUEBA = "Esta comprobación se hace una sola vez y no cambia el modelo ni el umbral de alerta."
+AVISO_FUENTE_PRUEBA = ("Cifras de la comprobación final en el grupo reservado, calculadas una sola vez con el modelo y el "
+                       "umbral de alerta fijados en el entrenamiento; estas matrículas no intervinieron en el "
+                       "entrenamiento ni en la elección del modelo.")
+ERROR_CONFIRMAR = "La comprobación final debe confirmarse («confirmar»: true). " + TEXTO_PREVIO_PRUEBA
+ERROR_SIN_COHORTE = "Este entrenamiento no tiene grupo reservado para la comprobación final."
+ERROR_DATOS_YA_EVALUADOS = ("Este grupo reservado ya se usó para la comprobación final en otro entrenamiento con los "
+                            "mismos datos; se usa una sola vez.")
+ERROR_PRUEBA_UNA_CLASE = "En el grupo reservado, o todos se retiraron o ninguno: no se pueden calcular las cifras."
+SIN_MARCADOS = "Con este umbral de alerta no queda marcado ningún estudiante; la precisión no se puede calcular."
+ERROR_COHORTE_DISTINTA = "Las matrículas del grupo reservado no coinciden con las apartadas al entrenar."
 
 
 def error_ya_evaluado(fecha: str) -> str:
-    return f"La evaluación en la cohorte de prueba ya se hizo ({fecha}); se usa una sola vez."
+    return f"La comprobación final ya se hizo ({fecha}); se hace una sola vez."
 
 
 def coma(valor: float, decimales: int = 2) -> str:
@@ -100,7 +102,7 @@ def nombre_modelo(modelo: str) -> str:
 
 
 def error_ya_reintentado(id_: str) -> str:
-    return f"Este experimento ya se ha reintentado ({id_}); si el reintento falla, reintente ese."
+    return f"Este entrenamiento ya se ha reintentado ({id_}); si el reintento falla, reintente ese."
 
 
 def error_no_terminado(estado: str) -> str:
@@ -109,46 +111,54 @@ def error_no_terminado(estado: str) -> str:
 
 def texto_pr_auc(prevalencia: float) -> str:
     return (f"Resume la precisión del modelo a lo largo de todos los umbrales; un modelo al azar obtendría la proporción "
-            f"de casos positivos ({round(100 * prevalencia)} %).")
+            f"de retiros ({round(100 * prevalencia)} %).")
 
 
 def textos_punto_operacion(sensibilidad: float, precision: float | None, tasa_alerta: float) -> dict:
     # precision es None si el umbral no marca a ningún caso (posible en la cohorte de prueba).
-    return {"sensibilidad": f"De cada 10 casos positivos, el modelo marca a {round(10 * sensibilidad)}.",
-            "precision": (f"De cada 10 marcados, {round(10 * precision)} son positivos." if precision is not None
+    return {"sensibilidad": f"De cada 10 estudiantes que se retiraron, el modelo habría marcado a unos "
+                            f"{round(10 * sensibilidad)}.",
+            "precision": (f"De cada 10 marcados, unos {round(10 * precision)} se retiraron." if precision is not None
                           else SIN_MARCADOS),
-            "tasa_alerta": f"Se marcaría al {round(100 * tasa_alerta)} % de los casos."}
+            "tasa_alerta": f"Se marcaría a un {round(100 * tasa_alerta)} % de los estudiantes."}
 
 
-def texto_motivo(desplegado: str, mejor: str, limite_superior: float | None, margen: float) -> str:
+def texto_motivo(desplegado: str, mejor: str) -> str:
     if desplegado == mejor:
-        return f"Se despliega {nombre_modelo(desplegado)}: es el modelo con la ROC-AUC más alta."
-    return (f"Se despliega {nombre_modelo(desplegado)}: es el modelo más simple cuya pérdida de ROC-AUC frente al mejor "
-            f"({nombre_modelo(mejor)}) tiene un límite superior del intervalo del 95 % ({coma(limite_superior, 4)}) por "
-            f"debajo de {coma(margen)}.")
+        return f"Se usa {nombre_modelo(desplegado)}: es el modelo que mejor ordena a los estudiantes en la validación."
+    return (f"Se usa {nombre_modelo(desplegado)}: los modelos más complejos no fueron claramente mejores, así que se "
+            "eligió el más sencillo y fácil de explicar.")
+
+
+def texto_motivo_detalle(desplegado: str, mejor: str, limite_superior: float | None, margen: float) -> str | None:
+    """La cifra de la elección por parsimonia, para el detalle técnico; None si el elegido es el mejor."""
+    if desplegado == mejor:
+        return None
+    return (f"Pérdida de ROC-AUC de {nombre_modelo(desplegado)} frente a {nombre_modelo(mejor)}: límite superior del "
+            f"intervalo del 95 % {coma(limite_superior, 4)}, por debajo de {coma(margen)}.")
 
 
 def texto_sensibles(variables: list[str]) -> str:
-    return (f"Las variables sensibles ({', '.join(variables)}) no se usan para predecir; se muestran las métricas por "
-            "subgrupo.")
+    return (f"Los datos sensibles ({', '.join(variables)}) no se usan para estimar; sirven para mostrar los resultados "
+            "por subgrupo.")
 
 
 def descripcion_importado(experimento: str, evaluacion_de: str) -> str:
-    return (f"Modelos finales de {experimento}, preparados con los scripts de ml/; las métricas son las de validación "
-            f"cruzada de {evaluacion_de}.")
+    return (f"Modelos de {experimento}, preparados fuera de la plataforma con los scripts del proyecto; las cifras son "
+            f"las de la validación de {evaluacion_de}.")
 
 
 # Predicción (RF-05, §4.4)
 TEXTO_PROBABILIDAD = "Probabilidad estimada por el modelo"
-AVISO_RENDIMIENTO = ("Estas estimaciones no miden el rendimiento del modelo. Si las filas formaron parte de su "
-                     "entrenamiento, como los datos de demostración, están dentro de la muestra y solo sirven para "
-                     "mostrar el funcionamiento de la plataforma.")
-ERROR_NO_DESPLEGADO = "Este modelo no está desplegado y no puede usarse para predecir."
+AVISO_RENDIMIENTO = ("Estas estimaciones no miden el acierto del modelo. Si estas matrículas formaron parte de su "
+                     "entrenamiento, como las de los datos de demostración, solo sirven para mostrar el funcionamiento "
+                     "de la plataforma.")
+ERROR_NO_DESPLEGADO = "Este modelo no está disponible para estimar."
 ERROR_PAQUETE_DISTINTO = "El archivo del modelo no coincide con el registrado."
 
 
 def error_max_filas(n: int, maximo: int) -> str:
-    return f"El archivo tiene {miles(n)} filas; el máximo por lote es {miles(maximo)}."
+    return f"El archivo tiene {miles(n)} filas; el máximo por archivo es {miles(maximo)}."
 
 
 def error_faltan_columnas(columnas: list[str]) -> str:
@@ -164,24 +174,25 @@ def error_columna_id(columna: str) -> str:
 
 
 def error_fila_no_existe(fila: int, lote: int) -> str:
-    return f"No existe la fila {fila} del lote {lote}."
+    return f"No existe la fila {fila} en el archivo de estimaciones {lote}."
 
 
 # Explicaciones (RF-06, §4.5)
 ESCALA = "log-odds sin calibrar"
 SIN_DATO = "sin dato"
-AVISO_ESCALA = ("Las contribuciones están en la escala interna del modelo (log-odds, antes de calibrar). Indican cuánto "
-                "empuja cada variable la estimación hacia arriba o hacia abajo; no suman la probabilidad mostrada, que "
-                "está calibrada.")
+AVISO_ESCALA = ("Las contribuciones están en la escala interna del modelo (log-odds), calculadas sobre la puntuación "
+                "antes de calibrar. Indican cuánto empuja cada dato la estimación hacia arriba o hacia abajo; su suma no "
+                "es la probabilidad mostrada, que está calibrada.")
 AVISO_CAUSALIDAD = ("Estos factores describen cómo llegó el modelo a su estimación. No son causas comprobadas ni "
                     "sustituyen el conocimiento del equipo docente sobre el estudiante. La probabilidad es una "
                     "estimación, no una certeza, y la decisión corresponde siempre a las personas.")
 AVISO_EXTREMA = ("Algunas contribuciones son inusualmente grandes (más de 5 unidades en la escala del modelo). Suelen "
-                 "deberse a un valor poco habitual de la variable en comparación con los datos de entrenamiento; "
+                 "aparecer cuando el valor del dato es poco habitual en comparación con los cursos usados para "
+                 "entrenar; "
                  "interprételas con cautela. La probabilidad mostrada no cambia.")
-SIN_CONTRIBUCION = "Sin valores en los datos de entrenamiento: no interviene en la estimación."
-SIN_REFERENCIA = ("No hay filas de entrenamiento de referencia para este modelo en este equipo; la explicación global no "
-                  "está disponible.")
+SIN_CONTRIBUCION = "Sin valores en los cursos usados para entrenar: no interviene en la estimación."
+SIN_REFERENCIA = ("No están en este equipo las matrículas de entrenamiento de este modelo; la explicación global no está "
+                  "disponible.")
 
 
 def miles(n: int) -> str:
@@ -190,38 +201,40 @@ def miles(n: int) -> str:
 
 
 def fuente_global(n_filas: int) -> str:
-    return f"filas de entrenamiento (n = {miles(n_filas)})"
+    return f"matrículas de los cursos usados para entrenar (n = {miles(n_filas)})"
 
 
 # Configuración y entrenamiento (RF-02, RF-03, §4.2 y §5)
 ERROR_JSON = "La petición no es JSON válido."
-ERROR_PRESUPUESTO = "El presupuesto debe ser «completo» o «demostracion»."
-ERROR_SIN_VARIABLES = "No queda ninguna variable para entrenar tras las exclusiones."
-ERROR_OBJETIVO_EXCLUIDO = "La columna objetivo no puede ser también de grupo, excluida ni sensible."
-ERROR_COHORTE = ("La cohorte de prueba debe ser {\"modo\": \"aleatoria\"} o {\"modo\": \"valores\", \"columna\": …, "
+ERROR_PRESUPUESTO = "La duración de la búsqueda debe ser «completo» o «demostracion»."
+ERROR_SIN_VARIABLES = "No queda ningún dato para entrenar después de quitar las columnas marcadas."
+ERROR_OBJETIVO_EXCLUIDO = ("La columna que indica el retiro no puede ser también la del curso, ni estar marcada como "
+                           "«No usar» o «Sensible».")
+ERROR_COHORTE = ("El grupo reservado debe ser {\"modo\": \"aleatoria\"} o {\"modo\": \"valores\", \"columna\": …, "
                  "\"valores\": [...]} con al menos un valor.")
-ERROR_CONJUNTO_CAMBIADO = "El archivo del conjunto ha cambiado desde que se cargó."
-ERROR_PLIEGUES_DISTINTOS = "Los pliegues de validación no coinciden con los calculados al configurar el experimento."
+ERROR_CONJUNTO_CAMBIADO = "El archivo ha cambiado desde que se cargó."
+ERROR_PLIEGUES_DISTINTOS = "Las partes de la validación no coinciden con las calculadas al configurar el entrenamiento."
 ERROR_CONFIGURACION = "No se puede preparar la validación con estos datos y esta configuración."
 CARACTERES_NO_ADMITIDOS = '[ ] < " , : { }'
 ERROR_ENTRENAMIENTO = "El entrenamiento ha fallado por un error interno."
 ERROR_INTERRUMPIDO = ("El proceso de entrenamiento se detuvo antes de terminar (cierre o reinicio). Puede reintentarlo: se "
-                      "creará un experimento nuevo con la misma configuración.")
-ERROR_REINTENTO = "Solo se puede reintentar un experimento fallido o interrumpido."
+                      "creará un entrenamiento nuevo con la misma configuración.")
+ERROR_REINTENTO = "Solo se puede reintentar un entrenamiento fallido o interrumpido."
 ERROR_TRABAJADOR_ACTIVO = "Ya hay un proceso de entrenamiento en marcha."
 SIN_RESPUESTA = "El proceso de entrenamiento no responde. Compruebe que está en marcha."
-AVISO_SIN_GRUPO = ("Sin columna de grupo, los pliegues se forman al azar (estratificados). Si hay filas relacionadas, como "
-                   "el mismo estudiante en varias cohortes o estudiantes de una misma cohorte, las métricas pueden "
-                   "sobreestimar el rendimiento en una cohorte nueva.")
+AVISO_SIN_GRUPO = ("Sin columna del curso, las partes de la validación se forman al azar. Si hay matrículas "
+                   "relacionadas, como un mismo estudiante en varios cursos o estudiantes de un mismo curso, las cifras "
+                   "pueden ser más optimistas que lo que ocurrirá en un curso nuevo.")
 AVISO_DEMOSTRACION = ("Presupuesto reducido de demostración: los resultados no son comparables con los de un "
                       "entrenamiento completo.")
-EXCLUIDA_GRUPO = "columna de grupo"
-EXCLUIDA_COHORTE = "define la cohorte de prueba"
-COHORTE_VALORES = "filas cuyo valor está en la lista"
-COHORTE_ALEATORIA = "20 % de las filas al azar, estratificado por la clase, con semilla"
-ETAPAS = {"referencias": "Referencias", "apilamiento": "Apilamiento",
-          "comparacion": "Comparación y elección del modelo", "final": "Modelo final",
-          "global": "Explicación global", "equidad": "Equidad"}
+EXCLUIDA_GRUPO = "identifica el curso"
+EXCLUIDA_COHORTE = "define el grupo reservado"
+COHORTE_VALORES = "matrículas cuyo valor está en la lista"
+COHORTE_ALEATORIA = "20 % de las matrículas al azar, con la misma proporción de retiros y con semilla"
+ETAPAS = {"referencias": "Modelos sencillos de referencia", "apilamiento": "Combinación de modelos",
+          "comparacion": "Comparación y elección del modelo",
+          "final": "Entrenamiento del modelo elegido con todos los cursos",
+          "global": "Explicación global", "equidad": "Resultados por subgrupo"}
 
 
 def error_falta_campo(campo: str) -> str:
@@ -243,24 +256,24 @@ def error_valores_columna(columna: str) -> str:
 
 
 def error_objetivo_no_existe(columna: str) -> str:
-    return f"La columna objetivo «{columna}» no existe en el conjunto."
+    return f"La columna del retiro «{columna}» no existe en el archivo."
 
 
 def error_clase_positiva(clase: str) -> str:
-    return f"La clase positiva «{clase}» no aparece en la columna objetivo."
+    return f"El valor de retiro «{clase}» no aparece en la columna del retiro."
 
 
 def error_columnas_desconocidas(columnas: list[str]) -> str:
-    return f"Columnas desconocidas: {', '.join(columnas)}."
+    return f"El archivo no tiene estas columnas: {', '.join(columnas)}."
 
 
 def aviso_sin_objetivo(n: int) -> str:
-    return f"{miles(n)} filas no tienen valor en la columna objetivo y no se usan."
+    return f"{miles(n)} matrículas no tienen valor en la columna del retiro y no se usan."
 
 
 def aviso_excluida(columna: str, motivo: str) -> str:
-    return f"La columna «{columna}» no se usa para predecir: {motivo}."
+    return f"La columna «{columna}» no se usa para estimar: {motivo}."
 
 
 def etapa_familia(familia: str, numero: int, total: int) -> str:
-    return f"Optimizando {nombre_modelo(familia)} (familia {numero} de {total})"
+    return f"Probando configuraciones de {nombre_modelo(familia)} (tipo de modelo {numero} de {total})"

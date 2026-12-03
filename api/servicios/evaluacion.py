@@ -75,8 +75,9 @@ def con_textos(evaluacion: dict) -> dict:
     e = {k: (dict(v) if isinstance(v, dict) else v) for k, v in evaluacion.items()}
     e["contraste"]["lectura_texto"] = textos.LECTURAS[e["contraste"]["lectura"]]
     d = e["desplegado"]
-    e["desplegado"]["motivo_texto"] = textos.texto_motivo(d["modelo"], d["mejor"], d["limite_superior"],
-                                                         e["parsimonia"]["margen"])
+    e["desplegado"]["motivo_texto"] = textos.texto_motivo(d["modelo"], d["mejor"])
+    e["desplegado"]["motivo_detalle"] = textos.texto_motivo_detalle(d["modelo"], d["mejor"], d["limite_superior"],
+                                                                   e["parsimonia"]["margen"])
     po = e["punto_operacion"]
     po["textos"] = textos.textos_punto_operacion(po["sensibilidad"], po["precision"], po["tasa_alerta"])
     e["calibracion"]["texto"] = textos.TEXTO_CALIBRACION

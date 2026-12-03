@@ -50,13 +50,13 @@ describe('ExplicacionLocal', () => {
 
     const html = fixture.nativeElement as HTMLElement;
     const texto = html.textContent ?? '';
-    expect(texto).toContain('Probabilidad estimada por el modelo: 34 %');
+    expect(texto).toContain('Probabilidad estimada de retiro: 34 %');
     expect(texto).toContain(TEXTOS.lote.marcado);
     const listas = [...html.querySelectorAll('.factores ul')].map((ul) => ul.textContent?.replace(/\s+/g, ' '));
     expect(listas[0]).toContain('x1: 12 (+0,800)');
     expect(listas[0]).toContain(`x2: sin dato (+6,100) ${TEXTOS.explicacionLocal.extrema}`);
     expect(listas[1]).toContain('c: b (−0,250)');
-    expect(texto).toContain('Otras 3 variables suman −0,050 en la escala del modelo.');
+    expect(texto).toContain('Otros 3 datos suman −0,050 en la escala del modelo.');
     for (const aviso of [RESPUESTA.aviso_rendimiento, RESPUESTA.avisos.escala, RESPUESTA.avisos.causalidad,
       RESPUESTA.avisos.extrema!, RESPUESTA.aviso_decision, RESPUESTA.sin_contribucion[0].motivo]) {
       expect(texto).toContain(aviso);

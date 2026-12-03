@@ -46,29 +46,30 @@ def reservar_prueba(datos: pd.DataFrame, y: pd.Series, cohorte: dict | None, gru
         return pd.Series(False, index=datos.index, name="prueba")
     if cohorte["modo"] == "aleatoria":
         if grupos is not None:
-            raise ErrorValidacion("Con columna de grupo, la cohorte de prueba se elige por valores (cohortes completas), no al "
-                             "azar, para que filas relacionadas no queden a ambos lados.")
+            raise ErrorValidacion("Con columna del curso, el grupo reservado se elige por valores (cursos completos), no al "
+                             "azar, para que matrículas relacionadas no queden a ambos lados.")
         posiciones = np.arange(len(datos))
         _, prueba = train_test_split(posiciones, test_size=FRACCION_PRUEBA, stratify=y.to_numpy(), random_state=semilla)
         mascara = np.zeros(len(datos), dtype=bool)
         mascara[prueba] = True
         return pd.Series(mascara, index=datos.index, name="prueba")
     if cohorte["modo"] != "valores":
-        raise ErrorValidacion(f"Modo de cohorte de prueba desconocido: {cohorte['modo']}")
+        raise ErrorValidacion(f"Forma desconocida de elegir el grupo reservado: {cohorte['modo']}")
     columna = cohorte["columna"]
     valores = datos[columna].map(normalizar_valor, na_action="ignore")
     pedidos = {normalizar_valor(v) for v in cohorte["valores"]}
     mascara = valores.isin(pedidos).rename("prueba")
     if not mascara.any():
-        raise ErrorValidacion(f"Ningún valor de la cohorte de prueba aparece en «{columna}».")
+        raise ErrorValidacion(f"Ningún valor elegido para el grupo reservado aparece en «{columna}».")
     ausentes = sorted(pedidos - set(valores.dropna()))
     if ausentes:
-        raise ErrorValidacion(f"Los valores «{', '.join(ausentes)}» de la cohorte de prueba no aparecen en «{columna}».")
+        raise ErrorValidacion(f"Los valores «{', '.join(ausentes)}» elegidos para el grupo reservado no aparecen en "
+                              f"«{columna}».")
     if grupos is not None:
         compartidos = int((mascara.groupby(grupos).nunique() > 1).sum())
         if compartidos:
-            raise ErrorValidacion(f"La cohorte de prueba comparte grupos con el entrenamiento ({compartidos} grupos); elija "
-                             "cohortes completas.")
+            raise ErrorValidacion(f"El grupo reservado comparte cursos con las matrículas para entrenar ({compartidos} "
+                             "cursos); elija cursos completos.")
     return mascara
 
 
@@ -81,11 +82,12 @@ def asignar_pliegues(y: pd.Series, grupos: pd.Series | None, semilla: int) -> pd
     En ambos casos falla si una clase tiene menos de MINIMO_POR_CLASE filas.
     """
     if y.nunique() < 2:
-        raise ErrorValidacion("La columna objetivo solo tiene una clase en las filas de entrenamiento; se necesitan ambas.")
+        raise ErrorValidacion("Entre las matrículas para entrenar, o todas son retiros o ninguna; se necesitan de los dos "
+                              "tipos.")
     for clase, n in y.value_counts().items():
         if n < MINIMO_POR_CLASE:
-            raise ErrorValidacion(f"La clase «{clase}» tiene {n} filas de entrenamiento; la validación cruzada de {K} "
-                             f"pliegues necesita al menos {MINIMO_POR_CLASE} por clase.")
+            raise ErrorValidacion(f"Hay {n} matrículas con el valor «{clase}» para entrenar; la validación en {K} partes "
+                             f"necesita al menos {MINIMO_POR_CLASE} con retiro y {MINIMO_POR_CLASE} sin retiro.")
     if grupos is None:
         divisor = StratifiedKFold(K, shuffle=True, random_state=semilla)
         particiones = divisor.split(np.zeros(len(y)), y.to_numpy())
@@ -94,11 +96,11 @@ def asignar_pliegues(y: pd.Series, grupos: pd.Series | None, semilla: int) -> pd
             raise ErrorValidacion("La columna de grupo y el objetivo deben tener el mismo índice")
         vacios = int(grupos.isna().sum())
         if vacios:
-            raise ErrorValidacion(f"La columna de grupo «{grupos.name}» tiene valores vacíos en {vacios} filas.")
+            raise ErrorValidacion(f"La columna del curso «{grupos.name}» tiene valores vacíos en {vacios} filas.")
         n_grupos = grupos.nunique()
         if n_grupos < K:
-            raise ErrorValidacion(f"La columna de grupo «{grupos.name}» tiene {n_grupos} valores distintos; la validación "
-                             f"agrupada necesita al menos {K}. Indique otra columna de grupo o ninguna.")
+            raise ErrorValidacion(f"La columna del curso «{grupos.name}» tiene {n_grupos} valores distintos; la validación "
+                             f"necesita al menos {K}. Indique otra columna o ninguna.")
         divisor = StratifiedGroupKFold(K, shuffle=True, random_state=semilla)
         particiones = divisor.split(np.zeros(len(y)), y.to_numpy(), grupos.to_numpy())
     pliegue = np.zeros(len(y), dtype=int)
@@ -109,6 +111,6 @@ def asignar_pliegues(y: pd.Series, grupos: pd.Series | None, semilla: int) -> pd
         clases = y.nunique()
         for numero in sorted(PLIEGUES):
             if y[pliegue == numero].nunique() < clases:
-                raise ErrorValidacion(f"Con esta columna de grupo, el pliegue {numero} queda sin filas de una de las clases; "
-                                 "indique otra columna.")
+                raise ErrorValidacion(f"Con esta columna del curso, la parte {numero} de la validación queda sin retiros o "
+                                 "sin matrículas sin retiro; indique otra columna.")
     return pliegue

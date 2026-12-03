@@ -129,8 +129,8 @@ describe('Evaluacion', () => {
     expect(texto).toContain('motivo de la API momento B');
     expect(texto).toContain('sin predicciones out-of-fold');
     expect(html.querySelector('app-grafico-calibracion')).toBeNull();
-    // [[VN, FP], [FN, VP]] → fila «positivos reales»: VP marcados y FN no marcados.
-    const filas = [...html.querySelectorAll('table')].find((t) => t.caption?.textContent?.includes('Casos marcados'))!
+    // [[VN, FP], [FN, VP]] → fila «se retiraron»: VP marcados y FN no marcados.
+    const filas = [...html.querySelectorAll('table')].find((t) => t.caption?.textContent?.includes('Matrículas marcadas'))!
       .querySelectorAll('tbody tr');
     expect([...filas[0].querySelectorAll('td')].map((c) => c.textContent?.trim())).toEqual(['44', '33']);
     expect([...filas[1].querySelectorAll('td')].map((c) => c.textContent?.trim())).toEqual(['22', '11']);

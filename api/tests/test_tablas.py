@@ -105,7 +105,7 @@ def test_clave_cohorte_canonica():
     base = clave_cohorte({"modo": "valores", "columna": "c", "valores": ["2014J", "2014B"]})
     # El orden de claves y de valores y los campos descriptivos no cambian la definición.
     assert clave_cohorte({"valores": ["2014B", "2014J"], "columna": "c", "modo": "valores", "filas": 7,
-                          "metodo": "filas cuyo valor está en la lista"}) == base
+                          "metodo": "matrículas cuyo valor está en la lista"}) == base
     assert clave_cohorte({"modo": "valores", "columna": "c", "valores": ["2014J"]}) != base
     assert re.fullmatch(r"[0-9a-f]{64}", base)
     # Valores normalizados: sin repetidos y como texto.

@@ -46,8 +46,8 @@ def test_avisos_de_identificador_vacia_y_constante(cliente):
     filas = "".join(f"id{i},,7,{i % 2}\n" for i in range(10))
     avisos = subir(cliente, "codigo,nada,fija,y\n" + filas).get_json()["avisos"]
     assert avisos == [
-        "La columna «codigo» parece un identificador; excluirla de las variables protege la privacidad y evita que el "
-        "modelo memorice filas.",
+        "La columna «codigo» parece un identificador; márquela como «No usar»: así se protege la privacidad y el modelo "
+        "no memoriza a estudiantes concretos.",
         "La columna «nada» no tiene ningún valor.",
         "La columna «fija» tiene el mismo valor en todas las filas; no aporta información al modelo.",
     ]
@@ -113,7 +113,7 @@ def test_listar_y_detalle(cliente):
 def test_detalle_inexistente(cliente):
     r = cliente.get("/api/conjuntos/99")
     assert r.status_code == 404
-    assert r.get_json() == {"error": "No existe el conjunto de datos 99."}
+    assert r.get_json() == {"error": "No existe el archivo 99."}
 
 
 @pytest.mark.postgres

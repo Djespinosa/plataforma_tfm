@@ -67,7 +67,7 @@ def test_evaluacion_unica_con_el_modelo_y_el_umbral_fijados(app, cliente):
     assert ev["punto_operacion"]["umbral_exacto"] == paquete["umbral"] == modelo["umbral"]
     assert ev["punto_operacion"]["tasa_alerta"] == round(float((p >= paquete["umbral"]).mean()), 4)
     assert ev["modelo_id"] == modelo["id"] and len(ev["sha256_paquete"]) == 64
-    assert ev["fuente"] == "cohorte_prueba" and ev["aviso_fuente"].startswith("Métricas en la cohorte de prueba")
+    assert ev["fuente"] == "cohorte_prueba" and ev["aviso_fuente"].startswith("Cifras de la comprobación final en el grupo reservado")
     assert set(ev["punto_operacion"]["textos"]) == {"sensibilidad", "precision", "tasa_alerta"}
     assert ev["aviso_decision"] and set(ev["textos"]) == {"roc_auc", "pr_auc"}
 
@@ -75,7 +75,7 @@ def test_evaluacion_unica_con_el_modelo_y_el_umbral_fijados(app, cliente):
     assert detalle["evaluacion_prueba"] == ev
     r = evaluar(cliente, id_)
     assert r.status_code == 409
-    assert r.get_json()["error"].startswith("La evaluación en la cohorte de prueba ya se hizo (")
+    assert r.get_json()["error"].startswith("La comprobación final ya se hizo (")
     assert cliente.get(f"/api/experimentos/{id_}").get_json()["evaluacion_prueba"] == ev
     assert cliente.get(f"/api/experimentos/{id_}/evaluacion").get_json() == antes
 
@@ -89,7 +89,7 @@ def test_mismos_datos_y_cohorte_en_otro_experimento(app, cliente):
     primero, segundo = entrenar(app, cliente), entrenar(app, cliente)
     assert evaluar(cliente, primero).status_code == 201
     r = evaluar(cliente, segundo)
-    assert r.status_code == 409 and r.get_json()["error"].startswith("Estos datos ya se evaluaron")
+    assert r.status_code == 409 and r.get_json()["error"].startswith("Este grupo reservado ya se usó")
     assert cliente.get(f"/api/experimentos/{segundo}").get_json()["evaluacion_prueba"] is None
 
 
@@ -99,10 +99,10 @@ def test_sin_cohorte_importado_no_terminado_e_inexistente(app, cliente, entorno)
     for id_ in (FINAL, sin_cohorte):
         r = evaluar(cliente, id_)
         assert r.status_code == 409
-        assert r.get_json()["error"] == "Este experimento no tiene cohorte de prueba reservada."
+        assert r.get_json()["error"] == "Este entrenamiento no tiene grupo reservado para la comprobación final."
     en_cola = crear(cliente)
     r = evaluar(cliente, en_cola)
-    assert r.status_code == 409 and r.get_json()["error"] == "El experimento aún no ha terminado (estado: en cola)."
+    assert r.status_code == 409 and r.get_json()["error"] == "El entrenamiento aún no ha terminado (estado: en cola)."
     assert cliente.get(f"/api/experimentos/{en_cola}/evaluacion/exportar").status_code == 409
     assert evaluar(cliente, "web-2099-01-01-01").status_code == 404
     # El importado se exporta con la evaluación de su origen y sin evaluación en la cohorte de prueba.
@@ -115,14 +115,14 @@ def test_cohorte_distinta_de_la_reservada_o_de_una_clase(app, cliente):
     reservadas = Path(app.config["PLATAFORMA_DATOS"]) / "experimentos" / id_ / "prueba.parquet"
     pd.DataFrame({"fila": pd.read_parquet(reservadas)["fila"][1:]}).to_parquet(reservadas, index=False)
     r = evaluar(cliente, id_)
-    assert r.status_code == 409 and r.get_json()["error"].startswith("Las filas de la cohorte de prueba no coinciden")
+    assert r.status_code == 409 and r.get_json()["error"].startswith("Las matrículas del grupo reservado no coinciden")
 
     datos = tabla()
     datos.loc[datos["objetivo"].notna() & (datos["cohorte"] == "2014J"), "objetivo"] = "Aprobado"
     una_clase = entrenar(app, cliente, datos)
     r = evaluar(cliente, una_clase)
     assert r.status_code == 409
-    assert r.get_json()["error"].startswith("La cohorte de prueba solo tiene casos de una clase")
+    assert r.get_json()["error"].startswith("En el grupo reservado, o todos se retiraron o ninguno")
     with app.extensions["bd_sesiones"]() as sesion:
         assert sesion.get(Experimento, id_).evaluacion_prueba is None
         assert sesion.get(Experimento, una_clase).evaluacion_prueba is None

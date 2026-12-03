@@ -65,7 +65,7 @@ def test_entrenamiento_de_punta_a_punta(app, cliente, monkeypatch):
     modelo = ev["modelos"][0]
     assert modelo["n"] == len(entrenamiento_) and modelo["contraste"]["holm_sobre"] == 1
     assert modelo["contraste"]["delong_p_holm"] == modelo["contraste"]["delong_p"]
-    assert modelo["equidad"]["texto"].startswith("Las variables sensibles (sexo) no se usan para predecir")
+    assert modelo["equidad"]["texto"].startswith("Los datos sensibles (sexo) no se usan para estimar")
     assert len(modelo["calibracion"]["curva"]["calibrada"]) > 0
     assert not re.search(r"\bD\d+|P-\d+", json.dumps(ev, ensure_ascii=False))
 
@@ -74,7 +74,7 @@ def test_entrenamiento_de_punta_a_punta(app, cliente, monkeypatch):
     filas_prueba = pd.read_parquet(carpeta / "prueba.parquet")["fila"]
     assert (datos.iloc[filas_prueba - 1]["cohorte"] == "2014J").all()
     global_ = cliente.get(f"/api/modelos/{e['modelos'][0]['id']}/explicacion-global").get_json()
-    assert global_["fuente"] == f"filas de entrenamiento (n = {len(entrenamiento_)})"
+    assert global_["fuente"] == f"matrículas de los cursos usados para entrenar (n = {len(entrenamiento_)})"
 
 
 def test_categorica_escrita_como_numero_predice_igual(app, cliente):
@@ -105,7 +105,7 @@ def test_fallo_deja_fallido_sin_modelo_ni_archivos(app, cliente):
         archivo.write_text("a,b\n1,2\n", encoding="utf-8")
     procesar(app)
     e = cliente.get(f"/api/experimentos/{id_}").get_json()
-    assert e["estado"] == "fallido" and e["error"] == "El archivo del conjunto ha cambiado desde que se cargó."
+    assert e["estado"] == "fallido" and e["error"] == "El archivo ha cambiado desde que se cargó."
     assert e["modelos"] == [] and e["terminado_en"] is not None
     carpeta = Path(app.config["PLATAFORMA_DATOS"]) / "experimentos" / id_
     assert [p.name for p in carpeta.iterdir()] == ["error.log"]

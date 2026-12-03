@@ -56,13 +56,13 @@ def test_validacion_con_grupo_y_cohorte_por_valores(cliente, conjunto):
     assert v["filas_entrenamiento"] == int((con_objetivo & ~en_prueba).sum())
     # Ni el identificador excluido, ni la sensible, ni el grupo, ni la columna de la cohorte son predictores.
     assert v["variables"] == {"numericas": ["x1", "x2"], "categoricas": ["nivel"]}
-    assert v["excluidas_automaticamente"] == [{"columna": "grupo", "motivo": "columna de grupo"},
-                                              {"columna": "cohorte", "motivo": "define la cohorte de prueba"}]
+    assert v["excluidas_automaticamente"] == [{"columna": "grupo", "motivo": "identifica el curso"},
+                                              {"columna": "cohorte", "motivo": "define el grupo reservado"}]
     assert v["validacion"] == {"tipo": "agrupada_estratificada", "k": 5, "semilla": 42, "columna_grupo": "grupo",
                                "n_grupos": 8}
     assert v["cohorte_prueba"]["filas"] == v["filas_prueba"] and v["cohorte_prueba"]["semilla"] is None
-    assert "3 filas no tienen valor en la columna objetivo y no se usan." in v["avisos"]
-    assert not any("Sin columna de grupo" in a for a in v["avisos"])
+    assert "3 matrículas no tienen valor en la columna del retiro y no se usan." in v["avisos"]
+    assert not any("Sin columna del curso" in a for a in v["avisos"])
 
 
 def test_validacion_sin_grupo_avisa_y_cohorte_aleatoria(cliente, conjunto):
@@ -71,28 +71,28 @@ def test_validacion_sin_grupo_avisa_y_cohorte_aleatoria(cliente, conjunto):
     assert v["validacion"]["tipo"] == "estratificada" and v["validacion"]["n_grupos"] is None
     assert v["filas_prueba"] == 60  # train_test_split redondea hacia arriba: ceil(0,2 · 297)
     assert v["variables"]["categoricas"] == ["grupo", "cohorte", "nivel"]  # sin grupo ni cohorte por valores
-    assert any(a.startswith("Sin columna de grupo, los pliegues se forman al azar") for a in v["avisos"])
+    assert any(a.startswith("Sin columna del curso, las partes de la validación se forman al azar") for a in v["avisos"])
     assert any(a.startswith("Presupuesto reducido de demostración") for a in v["avisos"])
     assert v["presupuesto"] == {"modo": "demostracion", "familias": ["rl", "rf", "gb", "xgb", "lgbm", "catboost", "mlp"],
                                 "n_trials_por_familia": 5, "n_bootstrap": 200}
 
 
 @pytest.mark.parametrize("cambios, mensaje", [
-    ({"objetivo": "resultado"}, "La columna objetivo «resultado» no existe en el conjunto."),
-    ({"clase_positiva": "Suspenso"}, "La clase positiva «Suspenso» no aparece en la columna objetivo."),
-    ({"excluidas": ["dni"], "sensibles": ["edad"]}, "Columnas desconocidas: dni, edad."),
-    ({"sensibles": ["objetivo"]}, "La columna objetivo no puede ser también de grupo, excluida ni sensible."),
-    ({"excluidas": ["matricula", "x1", "x2", "nivel"]}, "No queda ninguna variable para entrenar tras las exclusiones."),
+    ({"objetivo": "resultado"}, "La columna del retiro «resultado» no existe en el archivo."),
+    ({"clase_positiva": "Suspenso"}, "El valor de retiro «Suspenso» no aparece en la columna del retiro."),
+    ({"excluidas": ["dni"], "sensibles": ["edad"]}, "El archivo no tiene estas columnas: dni, edad."),
+    ({"sensibles": ["objetivo"]}, "La columna que indica el retiro no puede ser también la del curso, ni estar marcada como «No usar» o «Sensible»."),
+    ({"excluidas": ["matricula", "x1", "x2", "nivel"]}, "No queda ningún dato para entrenar después de quitar las columnas marcadas."),
     ({"columna_grupo": "cohorte", "cohorte_prueba": None},
-     "La columna de grupo «cohorte» tiene 3 valores distintos; la validación agrupada necesita al menos 5. Indique otra "
-     "columna de grupo o ninguna."),
+     "La columna del curso «cohorte» tiene 3 valores distintos; la validación necesita al menos 5. Indique otra "
+     "columna o ninguna."),
     ({"cohorte_prueba": {"modo": "aleatoria"}},
-     "Con columna de grupo, la cohorte de prueba se elige por valores (cohortes completas), no al azar, para que filas "
-     "relacionadas no queden a ambos lados."),
+     "Con columna del curso, el grupo reservado se elige por valores (cursos completos), no al azar, para que "
+     "matrículas relacionadas no queden a ambos lados."),
     ({"cohorte_prueba": {"modo": "valores", "columna": "cohorte", "valores": ["2015B"]}},
-     "Ningún valor de la cohorte de prueba aparece en «cohorte»."),
+     "Ningún valor elegido para el grupo reservado aparece en «cohorte»."),
     ({"cohorte_prueba": {"modo": "valores", "columna": "cohorte", "valores": []}}, None),
-    ({"presupuesto": "rapido"}, "El presupuesto debe ser «completo» o «demostracion»."),
+    ({"presupuesto": "rapido"}, "La duración de la búsqueda debe ser «completo» o «demostracion»."),
     ({"excluidas": "matricula"}, "El campo «excluidas» debe ser una lista de nombres de columna."),
 ])
 def test_errores_de_configuracion(cliente, conjunto, cambios, mensaje):
@@ -109,7 +109,7 @@ def test_errores_de_peticion(app, cliente, conjunto):
     del sin_objetivo["objetivo"]
     r = cliente.post("/api/experimentos", json=sin_objetivo)
     assert r.status_code == 400 and r.get_json() == {"error": "Falta el campo «objetivo»."}
-    assert cliente.post("/api/experimentos", json=cuerpo(99)).get_json() == {"error": "No existe el conjunto de datos 99."}
+    assert cliente.post("/api/experimentos", json=cuerpo(99)).get_json() == {"error": "No existe el archivo 99."}
     app.testing = False  # el presupuesto «prueba» solo existe con la configuración de pruebas
     assert cliente.post("/api/experimentos/validacion", json=cuerpo(conjunto)).status_code == 422
     with app.extensions["bd_sesiones"]() as sesion:
@@ -141,8 +141,8 @@ def test_una_sola_clase_en_entrenamiento(cliente):
     datos = tabla()
     datos["objetivo"] = np.where(datos["cohorte"] == "2014J", "Retirado", "Aprobado")
     r = cliente.post("/api/experimentos/validacion", json=cuerpo(subir_conjunto(cliente, datos)))
-    assert r.get_json() == {"error": "La columna objetivo solo tiene una clase en las filas de entrenamiento; se "
-                                     "necesitan ambas."}
+    assert r.get_json() == {"error": "Entre las matrículas para entrenar, o todas son retiros o ninguna; se "
+                                     "necesitan de los dos tipos."}
 
 
 def test_crear_guarda_configuracion_efectiva_y_clave_de_cohorte(app, cliente, conjunto):

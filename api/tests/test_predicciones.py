@@ -88,7 +88,7 @@ def test_prediccion_rechaza_paquete_no_desplegado(app, cliente, importados):
         sesion.commit()
     r = subir(cliente, modelo.id, tabla_lote())
     assert r.status_code == 409
-    assert r.get_json() == {"error": "Este modelo no está desplegado y no puede usarse para predecir."}
+    assert r.get_json() == {"error": "Este modelo no está disponible para estimar."}
 
 
 def test_errores_de_prediccion(app, cliente, importados):
@@ -111,8 +111,8 @@ def test_errores_de_prediccion(app, cliente, importados):
     app.config["PLATAFORMA_MAX_FILAS_PREDICCION"] = 30
     r = subir(cliente, modelo.id, tabla)
     assert r.status_code == 422
-    assert r.get_json() == {"error": "El archivo tiene 40 filas; el máximo por lote es 30."}
-    assert cliente.get("/api/predicciones/99").get_json() == {"error": "No existe el lote de predicción 99."}
+    assert r.get_json() == {"error": "El archivo tiene 40 filas; el máximo por archivo es 30."}
+    assert cliente.get("/api/predicciones/99").get_json() == {"error": "No existe el archivo de estimaciones 99."}
     with app.extensions["bd_sesiones"]() as sesion:
         assert sesion.query(LotePrediccion).count() == 0  # ningún error deja un lote a medias
 
@@ -121,7 +121,7 @@ def test_fila_inexistente(app, cliente, importados):
     lote_id = subir(cliente, modelo_semana(app, "semana 4").id, tabla_lote()).get_json()["lote_id"]
     for fila in (0, 41):
         r = cliente.get(f"/api/predicciones/{lote_id}/filas/{fila}/explicacion")
-        assert r.status_code == 404 and r.get_json() == {"error": f"No existe la fila {fila} del lote {lote_id}."}
+        assert r.status_code == 404 and r.get_json() == {"error": f"No existe la fila {fila} en el archivo de estimaciones {lote_id}."}
 
 
 def test_explicacion_global(app, cliente, importados):
@@ -130,7 +130,7 @@ def test_explicacion_global(app, cliente, importados):
     referencia = pd.read_parquet(importados["referencia"] / "x_semana_4.parquet")
     esperada = explicacion.explicacion_global(joblib.load(modelo.ruta_paquete), referencia)
     assert cuerpo["variables"] == esperada["variables"]  # identidad exacta con ml/ (matiz D-3)
-    assert cuerpo["fuente"] == "filas de entrenamiento (n = 300)" and cuerpo["escala"] == "log-odds sin calibrar"
+    assert cuerpo["fuente"] == "matrículas de los cursos usados para entrenar (n = 300)" and cuerpo["escala"] == "log-odds sin calibrar"
     assert cuerpo["explicador"] == "lineal" and set(cuerpo["avisos"]) == {"escala", "causalidad", "decision"}
 
     sin_referencia = cliente.get(f"/api/modelos/{modelo_semana(app, 'semana 12').id}/explicacion-global").get_json()
