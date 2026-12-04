@@ -48,7 +48,9 @@ describe('Historial', () => {
   });
 
   it('sin experimentos lo dice; un error de la API se muestra tal cual', async () => {
-    expect((await renderizar([])).textContent).toContain(TEXTOS.historial.ninguno);
+    const vacio = await renderizar([]);
+    expect(vacio.textContent).toContain(TEXTOS.historial.ninguno);
+    expect(vacio.querySelector('a[href="/datos"]')?.textContent).toContain(TEXTOS.historial.cargarPrimero); // B9
     TestBed.resetTestingModule();
     expect((await renderizar(null)).querySelector('[role="alert"]')?.textContent).toContain('texto de la API');
   });

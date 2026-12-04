@@ -84,6 +84,7 @@ describe('Carga', () => {
     expect(cuerpo.get('archivo')).toBe(archivo); // el archivo va tal cual: la API detecta el «;» y el BOM
     expect(cuerpo.get('momento')).toBe('semana 4');
     expect(html.querySelector('button[type="submit"]')?.hasAttribute('disabled')).toBe(true);
+    expect(html.querySelector('[role="status"]')?.textContent).toContain(TEXTOS.carga.leyendo); // B9: espera
     peticion.flush(NUEVO, { status: 201, statusText: 'Created' });
     await new Promise((r) => setTimeout(r)); // afterNextRender
     const texto = html.textContent ?? '';

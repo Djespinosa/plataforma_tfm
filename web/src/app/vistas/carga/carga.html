@@ -31,6 +31,9 @@
     </app-aviso>
   }
   <button type="submit" [disabled]="enviando()">{{ enviando() ? t.carga.enviando : t.carga.enviar }}</button>
+  @if (enviando()) {
+    <p role="status">{{ t.carga.leyendo }}</p>
+  }
 </form>
 
 @if (cargado(); as c) {

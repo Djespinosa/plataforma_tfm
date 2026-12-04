@@ -4,10 +4,11 @@ aquí, salvo los ValueError de ml/."""
 from __future__ import annotations
 
 ERROR_INTERNO = "Error interno de la plataforma. Inténtelo de nuevo; si persiste, consulte el registro del servidor."
-ERROR_BD_NO_DISPONIBLE = "La base de datos no está disponible."
+ERROR_BD_NO_DISPONIBLE = ("La base de datos no responde. Si usa la plataforma en su equipo, compruebe que la base de "
+                          "datos está en marcha y vuelva a intentarlo.")
 ERROR_RUTA_NO_EXISTE = "No existe la ruta solicitada."
 ERROR_METODO_NO_PERMITIDO = "Esta ruta no admite el método solicitado."
-ERROR_PETICION = "La petición no se ha podido atender."
+ERROR_PETICION = "La petición no se ha podido atender. Vuelva a intentarlo."
 
 # Conjuntos de datos (RF-01, §4.1)
 AVISO_PRIVACIDAD_CARGA = ("No suba datos personales identificables sin autorización. La plataforma no envía datos a "
@@ -112,7 +113,8 @@ LECTURA_TRAMO_ALEJADO = ("No se muestra una lectura en frases de la curva: en el
                          "probabilidad estimada y la proporción que se retiró se separan más de {puntos} puntos.")
 SIN_CURVA_CALIBRACION = ("Las estimaciones de la validación del entrenamiento de origen no están disponibles en este "
                          "equipo.")
-ERROR_NO_TERMINADO = "El entrenamiento aún no ha terminado (estado: {estado})."
+ERROR_NO_TERMINADO = ("El entrenamiento aún no ha terminado (estado: {estado}). Vuelva cuando termine; su estado se ve "
+                      "en «Entrenamientos anteriores».")
 ESTADOS_LLANOS = {"en_cola": "en cola", "en_curso": "en curso", "completado": "completado", "fallido": "fallido",
                   "interrumpido": "interrumpido"}
 NOMBRES_MODELOS = {
@@ -368,7 +370,8 @@ ERROR_INTERRUMPIDO = ("El proceso de entrenamiento se detuvo antes de terminar (
                       "creará un entrenamiento nuevo con la misma configuración.")
 ERROR_REINTENTO = "Solo se puede reintentar un entrenamiento fallido o interrumpido."
 ERROR_TRABAJADOR_ACTIVO = "Ya hay un proceso de entrenamiento en marcha."
-SIN_RESPUESTA = "El proceso de entrenamiento no responde. Compruebe que está en marcha."
+SIN_RESPUESTA = ("El proceso de entrenamiento no responde. Si usa la plataforma en su equipo, compruebe que está en "
+                 "marcha.")
 AVISO_SIN_GRUPO = ("Sin columna del curso, las partes de la validación se forman al azar. Si hay matrículas "
                    "relacionadas, como un mismo estudiante en varios cursos o estudiantes de un mismo curso, las cifras "
                    "pueden ser más optimistas que lo que ocurrirá en un curso nuevo.")

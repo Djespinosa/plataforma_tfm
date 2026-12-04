@@ -60,6 +60,9 @@
     <button type="submit" [disabled]="enviando()">
       {{ enviando() ? t.prediccion.enviando : t.prediccion.enviar }}
     </button>
+    @if (enviando()) {
+      <p role="status">{{ t.prediccion.estimando }}</p>
+    }
   </form>
 } @else {
   <p role="status">{{ t.prediccion.cargando }}</p>

@@ -249,7 +249,7 @@ def test_evaluacion_de_experimento_inexistente_o_sin_terminar(app, cliente):
         sesion.commit()
     r = cliente.get("/api/experimentos/web-2099-01-01-01/evaluacion")
     assert r.status_code == 409
-    assert r.get_json() == {"error": "El entrenamiento aún no ha terminado (estado: en curso)."}
+    assert r.get_json()["error"].startswith("El entrenamiento aún no ha terminado (estado: en curso).")
 
 
 def test_modelos_lista_y_detalle(app, cliente, entorno):

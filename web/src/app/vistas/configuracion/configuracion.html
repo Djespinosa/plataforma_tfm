@@ -186,6 +186,9 @@
         {{ comprobando() ? t.configuracion.comprobando : t.configuracion.comprobar }}
       </button>
     </p>
+    @if (comprobando()) {
+      <p role="status">{{ t.configuracion.comprobandoEstado }}</p>
+    }
   </form>
 
   @if (resultado(); as r) {

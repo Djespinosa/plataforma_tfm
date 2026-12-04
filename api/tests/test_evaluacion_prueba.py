@@ -102,7 +102,7 @@ def test_sin_cohorte_importado_no_terminado_e_inexistente(app, cliente, entorno)
         assert r.get_json()["error"] == "Este entrenamiento no tiene grupo reservado para la comprobación final."
     en_cola = crear(cliente)
     r = evaluar(cliente, en_cola)
-    assert r.status_code == 409 and r.get_json()["error"] == "El entrenamiento aún no ha terminado (estado: en cola)."
+    assert r.status_code == 409 and r.get_json()["error"].startswith("El entrenamiento aún no ha terminado (estado: en cola).")
     assert cliente.get(f"/api/experimentos/{en_cola}/evaluacion/exportar").status_code == 409
     assert evaluar(cliente, "web-2099-01-01-01").status_code == 404
     # El importado se exporta con la evaluación de su origen y sin evaluación en la cohorte de prueba.

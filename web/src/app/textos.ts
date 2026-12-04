@@ -121,7 +121,10 @@ export const TEXTOS = {
     verEvaluacion: 'Ver evaluación',
     verExplicacion: 'Ver explicación global',
     estimar: 'Estimar la probabilidad de retiro',
-    ninguno: 'Todavía no hay modelos disponibles. Entrene uno con sus datos o importe un modelo ya preparado.',
+    ninguno:
+      'Todavía no hay modelos disponibles. Entrene uno con sus datos o importe los modelos de demostración ' +
+      '(véase el README del repositorio).',
+    entrenarPrimero: 'Entrenar un modelo con cursos anteriores',
     sinMomento: 'sin indicar',
     cargando: 'Cargando los modelos…',
   },
@@ -157,7 +160,8 @@ export const TEXTOS = {
     nombreArchivo: 'Archivo',
     fecha: 'Cargado el',
     acciones: 'Acciones',
-    ninguno: 'Todavía no se ha cargado ningún archivo.',
+    ninguno: 'Todavía no se ha cargado ningún archivo. Cargue el primero con el formulario de arriba.',
+    leyendo: 'Leyendo el archivo y revisando sus columnas…',
     cargando: 'Cargando los archivos…',
   },
   configuracion: {
@@ -217,6 +221,7 @@ export const TEXTOS = {
     descripcionAyuda: 'Una nota para reconocer el entrenamiento en el historial.',
     comprobar: 'Comprobar la configuración',
     comprobando: 'Comprobando…',
+    comprobandoEstado: 'Comprobando la configuración y preparando las partes de la validación…',
     entrenar: 'Entrenar',
     enviando: 'Enviando…',
     entrenarAyuda: '«Entrenar» se activa cuando la configuración actual se ha comprobado sin errores.',
@@ -301,7 +306,8 @@ export const TEXTOS = {
     verEvaluacion: 'Ver la evaluación',
     reintento: 'reintento de',
     noAplica: 'no aplica',
-    ninguno: 'Todavía no hay entrenamientos. Cargue un CSV para entrenar el primero.',
+    ninguno: 'Todavía no hay entrenamientos. Cargue un archivo de cursos anteriores para entrenar el primero.',
+    cargarPrimero: 'Cargar un archivo de cursos anteriores',
     cargando: 'Cargando los entrenamientos…',
   },
   origenes: { web: 'entrenado en la plataforma', importado: 'importado' } as Record<string, string>,
@@ -321,6 +327,9 @@ export const TEXTOS = {
     columnaIdAyuda: 'Solo se muestra en la lista para reconocer a cada estudiante; nunca entra al modelo.',
     enviar: 'Estimar',
     enviando: 'Estimando…',
+    estimando:
+      'Calculando la probabilidad estimada y la explicación de cada estudiante; con archivos grandes puede ' +
+      'tardar un poco.',
     sinArchivo: 'Elija un archivo CSV.',
     cargando: 'Cargando el modelo…',
   },
@@ -352,7 +361,7 @@ export const TEXTOS = {
     anterior: 'Página anterior',
     siguiente: 'Página siguiente',
     cargando: 'Cargando las estimaciones…',
-    sinFilas: 'Ningún estudiante cumple los filtros.',
+    sinFilas: 'Ningún estudiante cumple los filtros. Quite algún filtro o baje la probabilidad mínima.',
     descargar: 'Descargar las estimaciones (CSV)',
     descargarAyuda:
       'Todos los estudiantes del archivo, sin filtros, con la probabilidad estimada en % y los avisos en las ' +
@@ -730,8 +739,10 @@ export const TEXTOS = {
     error: 'Error',
   },
   errores: {
-    sinConexion: 'No se puede conectar con el servidor de la plataforma. Compruebe que la API está en marcha.',
-    inesperado: 'El servidor ha respondido de forma inesperada. Inténtelo de nuevo.',
+    sinConexion:
+      'El servidor de la plataforma no responde. Si usa la plataforma en su equipo, compruebe que está en marcha ' +
+      'y vuelva a intentarlo.',
+    inesperado: 'El servidor ha respondido de forma inesperada. Recargue la página y vuelva a intentarlo.',
   },
   apiCopias: {
     avisoPrivacidad: AVISO_PRIVACIDAD_CARGA,

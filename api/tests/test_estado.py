@@ -7,7 +7,7 @@ import pytest
 from sqlalchemy import text
 
 import api
-from api import configuracion, crear_app
+from api import configuracion, crear_app, textos
 from api.bd import BLOQUEO_TRABAJADOR
 from api.configuracion import Pruebas
 
@@ -72,7 +72,7 @@ def test_bd_no_disponible_responde_503(tmp_path):
     app = crear_app(Pruebas(database_url=f"sqlite+pysqlite:///{inexistente}", datos=tmp_path))
     r = app.test_client().get("/api/estado")
     assert r.status_code == 503
-    assert r.get_json() == {"error": "La base de datos no está disponible."}
+    assert r.get_json() == {"error": textos.ERROR_BD_NO_DISPONIBLE}
 
 
 def test_error_no_controlado_responde_500_sin_detalles(app):
