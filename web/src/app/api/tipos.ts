@@ -8,6 +8,8 @@ export interface Estado {
   motor_bd: string;
   trabajador_activo: boolean | null;
   commit: string | null;
+  /** Límites de los archivos (B3): tamaño, filas para estimar y mínimos de la validación. */
+  limites: { max_mb: number; max_filas_estimacion: number; minimo_por_clase: number; minimo_cursos: number };
 }
 
 export type Origen = 'web' | 'importado';

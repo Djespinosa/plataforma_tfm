@@ -51,6 +51,7 @@ def test_estado_con_sqlite(cliente):
         "motor_bd": "sqlite",
         "trabajador_activo": None,
         "commit": evidencias.git("rev-parse", "--short", "HEAD"),
+        "limites": {"max_mb": 50, "max_filas_estimacion": 20000, "minimo_por_clase": 5, "minimo_cursos": 5},
     }
 
 

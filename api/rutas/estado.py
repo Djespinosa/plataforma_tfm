@@ -1,4 +1,5 @@
-"""GET /api/estado: motor de base de datos, trabajador activo y commit (docs/diseno-api.md §4)."""
+"""GET /api/estado: motor de base de datos, trabajador activo, commit y límites de los archivos que acepta la plataforma
+(los cita la guía «Cómo preparar sus datos», B3) (docs/diseno-api.md §4 y §14.3)."""
 
 from __future__ import annotations
 
@@ -6,6 +7,7 @@ from flask import Blueprint, current_app, jsonify
 from sqlalchemy import text
 
 from api.bd import BLOQUEO_TRABAJADOR, sesion
+from automl.validacion import MINIMO_POR_CLASE, K
 
 bp = Blueprint("estado", __name__, url_prefix="/api")
 
@@ -33,4 +35,8 @@ def estado():
         s.execute(text("SELECT 1"))
         motor_bd = s.get_bind().dialect.name
         trabajador_activo = None
-    return jsonify(motor_bd=motor_bd, trabajador_activo=trabajador_activo, commit=current_app.config["COMMIT"])
+    limites = {"max_mb": current_app.config["PLATAFORMA_MAX_MB"],
+               "max_filas_estimacion": current_app.config["PLATAFORMA_MAX_FILAS_PREDICCION"],
+               "minimo_por_clase": MINIMO_POR_CLASE, "minimo_cursos": K}
+    return jsonify(motor_bd=motor_bd, trabajador_activo=trabajador_activo, commit=current_app.config["COMMIT"],
+                   limites=limites)

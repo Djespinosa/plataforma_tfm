@@ -34,7 +34,8 @@ async function renderizar(trabajadorActivo: boolean | null = true) {
   fixture.componentRef.setInput('id', 'web-1');
   fixture.detectChanges();
   http = TestBed.inject(HttpTestingController);
-  http.expectOne('/api/estado').flush({ motor_bd: 'postgresql', trabajador_activo: trabajadorActivo, commit: null });
+  http.expectOne('/api/estado').flush({ motor_bd: 'postgresql', trabajador_activo: trabajadorActivo, commit: null,
+    limites: { max_mb: 50, max_filas_estimacion: 20000, minimo_por_clase: 5, minimo_cursos: 5 } });
   await vi.advanceTimersByTimeAsync(0);
   return fixture.nativeElement as HTMLElement;
 }

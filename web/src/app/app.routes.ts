@@ -6,6 +6,7 @@ import { Configuracion } from './vistas/configuracion/configuracion';
 import { Evaluacion } from './vistas/evaluacion/evaluacion';
 import { ExplicacionGlobal } from './vistas/explicacion-global/explicacion-global';
 import { ExplicacionLocal } from './vistas/explicacion-local/explicacion-local';
+import { Guia } from './vistas/guia/guia';
 import { Historial } from './vistas/historial/historial';
 import { Inicio } from './vistas/inicio/inicio';
 import { Lote } from './vistas/lote/lote';
@@ -17,6 +18,7 @@ import { Seguimiento } from './vistas/seguimiento/seguimiento';
 /** Rutas de docs/diseno-web.md §3.1; data.paso es el paso del flujo (1-6) que se marca en la cabecera. */
 export const routes: Routes = [
   { path: '', component: Inicio, title: tituloRuta(TEXTOS.inicio.titulo) },
+  { path: 'guia-datos', component: Guia, title: tituloRuta(TEXTOS.guia.titulo) },
   { path: 'datos', component: Carga, title: tituloRuta(TEXTOS.carga.titulo), data: { paso: 1 } },
   {
     path: 'datos/:conjunto/configuracion',

@@ -1,0 +1,9 @@
+codigo_estudiante,curso_periodo,creditos_matriculados,dias_desde_matricula,clics_aula_hasta_corte,dias_activos_hasta_corte,dias_desde_ultima_conexion,tareas_vencidas,tareas_entregadas,nota_media_tareas,sexo,rango_edad,se_retiro
+EJEMPLO-001,CURSO-A-2025-1,60,45,320,18,1,2,2,7.5,Mujer,18-25,No
+EJEMPLO-002,CURSO-A-2025-1,30,40,12,2,19,2,0,,Hombre,26-35,Sí
+EJEMPLO-003,CURSO-A-2025-1,60,52,150,11,3,2,1,5.0,Mujer,36 o más,No
+EJEMPLO-004,CURSO-B-2025-1,90,38,0,0,,1,0,,Hombre,18-25,Sí
+EJEMPLO-005,CURSO-B-2025-1,60,47,410,22,0,1,1,8.2,Mujer,26-35,No
+EJEMPLO-006,CURSO-B-2025-1,30,44,95,7,6,1,1,6.4,Hombre,18-25,No
+EJEMPLO-007,CURSO-A-2025-2,60,50,60,5,11,2,1,4.0,Mujer,18-25,Sí
+EJEMPLO-008,CURSO-A-2025-2,120,41,275,16,2,2,2,9.1,Hombre,36 o más,No

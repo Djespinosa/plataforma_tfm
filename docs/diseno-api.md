@@ -201,7 +201,8 @@ disponibilidad (p. ej. un bloqueo o una consulta cancelada); el detalle queda en
 Toda respuesta de resultados (evaluación, predicciones, explicaciones) incluye `aviso_decision` = pie fijo de
 `guardarrailes-interfaz` («Herramienta de apoyo a la decisión…»).
 
-`GET /api/estado` → 200 `{motor_bd: "postgresql 16.15" | "sqlite", trabajador_activo: bool | null, commit}`.
+`GET /api/estado` → 200 `{motor_bd: "postgresql 16.15" | "sqlite", trabajador_activo: bool | null, commit,
+limites}` (`limites` desde B3: §14.5b).
 `trabajador_activo` consulta `pg_locks` por el bloqueo consultivo del §5 (null en SQLite).
 
 ### 4.1 Conjuntos de datos (RF-01, M)
@@ -1115,6 +1116,21 @@ estudiante se retiró, grupo reservado para la comprobación final, semana del c
   parte avanzada (datos que no se usan, grupo reservado, duración) plegada en un `<details>` con su explicación, abierto
   si la carga dejó avisos. Valores por defecto sin cambios: todas las columnas salvo el retiro, sin grupo reservado,
   búsqueda completa.
+
+### 14.5b Guía «Cómo preparar sus datos» (B3)
+
+- Vista propia `/guia-datos` (`web/src/app/vistas/guia/`), enlazada desde la cabecera, el inicio, la carga y la
+  estimación; todo su texto en `TEXTOS.guia`. Describe solo lo que la API hace: separadores y coma decimal (U-3),
+  caracteres no admitidos (`NO_ADMITIDOS_NOMBRE`/`NO_ADMITIDOS_CATEGORIA`), celdas vacías, columna identificadora al
+  estimar, columna del retiro ignorada al estimar, avisos por el nombre de la columna sin comprobación de fechas.
+- Los límites no se escriben a mano: `GET /api/estado` añade `limites = {max_mb (PLATAFORMA_MAX_MB),
+  max_filas_estimacion (PLATAFORMA_MAX_FILAS_PREDICCION), minimo_por_clase (automl.validacion.MINIMO_POR_CLASE),
+  minimo_cursos (automl.validacion.K)}` y la guía los pone en frases (`textosLimites`); si la API no responde, lo dice.
+  Campo aditivo: la ruta no cambia (siguen 19).
+- Plantillas descargables en `web/public/plantillas/` (`ejemplo_entrenamiento.csv`, 8 filas; `ejemplo_estimacion.csv`,
+  5 filas, sin `se_retiro`): filas ficticias con `codigo_estudiante` = `EJEMPLO-…`, sin valores de OULAD; la carga las
+  acepta (`test_las_plantillas_de_la_guia_se_aceptan`), aunque son demasiado pocas para entrenar, y la guía lo dice.
+  Los CSV de demostración de OULAD se citan con su ruta y su aviso; no se sirven desde la interfaz (no están versionados).
 
 ### 14.6 Scripts de evidencia del cierre (`scripts/`)
 

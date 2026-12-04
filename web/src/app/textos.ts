@@ -1,3 +1,5 @@
+import { miles } from './formato';
+
 /**
  * Todos los textos propios de la interfaz (docs/diseno-web.md §8; skill guardarrailes-interfaz). Las plantillas no llevan
  * texto literal. Los textos que devuelve la API (avisos, lecturas, errores…) se muestran tal cual y no están aquí, salvo
@@ -479,6 +481,117 @@ export const TEXTOS = {
     umbral: 'Umbral de alerta (el mismo que en la validación)',
     tasaFalsosPositivos: 'Tasa de falsos positivos',
   },
+  ayuda: {
+    navegacion: 'Ayuda',
+    guia: 'Cómo preparar sus datos',
+    antesDeCargar: 'Antes de preparar el archivo, lea la guía',
+  },
+  guia: {
+    titulo: 'Cómo preparar sus datos',
+    introduccion:
+      'Esta guía explica cómo preparar los archivos CSV que acepta la plataforma. Lo que aquí se describe es lo que la ' +
+      'plataforma comprueba de verdad; lo que no puede comprobar se indica como tal.',
+    secciones: [
+      {
+        titulo: 'Qué archivos necesita',
+        parrafos: [],
+        puntos: [
+          'Archivo para entrenar: las matrículas de cursos ya terminados, con una columna que indique si el estudiante ' +
+            'se retiró.',
+          'Archivo para estimar: las matrículas del curso en marcha, con las mismas columnas que el de entrenar. La ' +
+            'columna del retiro no hace falta; si el archivo la trae, no se usa.',
+          'Un archivo por semana del curso: el modelo de la semana 4 se entrena con lo que se sabía en la semana 4 de ' +
+            'los cursos anteriores y se usa con lo que se sabe en la semana 4 del curso actual. Para estimar en las ' +
+            'semanas 4 y 8 hacen falta dos archivos de entrenamiento y dos modelos.',
+        ],
+      },
+      {
+        titulo: 'Una fila por matrícula',
+        parrafos: [
+          'Cada fila es un estudiante en un curso. Si un estudiante cursa dos asignaturas, son dos filas. La primera fila ' +
+            'del archivo lleva los nombres de las columnas.',
+        ],
+        puntos: [],
+      },
+      {
+        titulo: 'La regla más importante: solo lo que se sabía en la semana de la estimación',
+        parrafos: [
+          'Cada fila solo puede contener lo que se sabía en la semana del curso en que se estima (la semana de corte).',
+        ],
+        puntos: [
+          'Sí: los clics en el aula virtual hasta la semana 4; las tareas con fecha límite ya vencida y si se ' +
+            'entregaron a tiempo; los datos de la matrícula.',
+          'Nunca: la fecha de baja, la nota final, el resultado final, la nota de un examen posterior ni ningún otro ' +
+            'dato registrado después de la semana de corte.',
+          'Si se incluyen, el modelo parece mucho mejor de lo que es: en los cursos anteriores acierta con datos que, en ' +
+            'un curso en marcha, todavía no existen, y sus estimaciones dejan de servir.',
+          'Los estudiantes que ya se habían retirado antes de la semana de corte no deben estar en el archivo de esa ' +
+            'semana: para ellos ya no hay nada que anticipar.',
+          'La plataforma avisa cuando el nombre de una columna sugiere un dato del final del curso (por ejemplo, ' +
+            '«nota_final» o «fecha_baja»), pero no puede comprobar las fechas de los datos: esa revisión le corresponde ' +
+            'a usted.',
+        ],
+      },
+      {
+        titulo: 'Columnas recomendadas',
+        parrafos: [],
+        puntos: [
+          'Un identificador seudonimizado, por ejemplo «codigo_estudiante»: solo sirve para reconocer la fila. Al ' +
+            'entrenar, márquelo como «No usar»; al estimar, escriba su nombre como columna identificadora. Nunca nombres, ' +
+            'correos ni documentos de identidad.',
+          'Una columna del curso y su periodo, por ejemplo «curso_periodo»: al configurar, elíjala como la columna que ' +
+            'agrupa a los estudiantes del mismo curso. Así la validación no mezcla matrículas de un mismo curso entre las ' +
+            'partes con que se comprueba el modelo. No se usa para estimar.',
+          'La columna del retiro, con valores claros, por ejemplo «Sí» y «No»: al configurar se elige qué valor ' +
+            'significa que el estudiante se retiró. Las filas sin valor en esta columna no se usan para entrenar.',
+          'Datos de actividad, de evaluaciones y de matrícula: clics y días activos en el aula virtual, días desde la ' +
+            'última conexión, tareas vencidas y entregadas, nota media de las tareas, créditos matriculados.',
+          'Datos sensibles, si los tiene (sexo, edad, discapacidad, nivel socioeconómico): márquelos como «Sensible». No ' +
+            'se usan para estimar; sirven para revisar si el modelo funciona igual en los distintos subgrupos.',
+        ],
+      },
+      {
+        titulo: 'Formato del archivo',
+        parrafos: [],
+        puntos: [
+          'CSV con codificación UTF-8 y una fila de encabezado con los nombres de las columnas, distintos entre sí.',
+          'Separador de columnas: coma o punto y coma; la plataforma lo detecta. Separador decimal: el punto (7.5). Si ' +
+            'las columnas van separadas por punto y coma, también se acepta la coma decimal (7,5). No use separador de ' +
+            'miles.',
+          'Deje vacías las celdas de los datos que falten. Convierta las fechas en números, por ejemplo días desde el ' +
+            'inicio del curso: una fecha escrita como texto se trataría como una categoría más.',
+          'Sin filas de totales, sin celdas combinadas y sin varias tablas en la misma hoja.',
+          'Los nombres de las columnas no pueden llevar [ ] < " , : { } y los valores de texto no pueden llevar " , : { ' +
+            '}: algunos tipos de modelos no los admiten.',
+          'Desde Excel: Archivo › Guardar como › «CSV UTF-8 (delimitado por comas)». Desde LibreOffice Calc: Archivo › ' +
+            'Guardar como › «Texto CSV», con el juego de caracteres «Unicode (UTF-8)».',
+        ],
+      },
+    ],
+    tamano: 'Tamaño de los archivos',
+    limitesNoDisponibles: 'No se han podido consultar los límites de esta instalación: el servidor no responde.',
+    plantillas: 'Plantillas de ejemplo',
+    plantillasIntro:
+      'Dos archivos con filas ficticias, solo para ver el formato: no proceden de ningún curso real y son demasiado ' +
+      'pocas para entrenar.',
+    plantillaEntrenamiento: 'Plantilla del archivo para entrenar (CSV)',
+    plantillaEstimacion: 'Plantilla del archivo para estimar (CSV)',
+    demostracion:
+      'Los CSV de demostración de OULAD, un conjunto público de una universidad a distancia, están en la carpeta ' +
+      'data/procesado/demo/ del repositorio una vez generados (véase el README). Solo muestran el funcionamiento: sus ' +
+      'matrículas ya se usaron para entrenar los modelos de demostración.',
+    comprobacion: 'Antes de subir el archivo, compruebe que…',
+    listaComprobacion: [
+      'hay una fila por matrícula y una fila de encabezado;',
+      'solo hay datos conocidos en la semana de corte, nada del final del curso;',
+      'no están los estudiantes que se retiraron antes de esa semana;',
+      'no hay nombres, correos ni documentos de identidad, y el identificador está seudonimizado;',
+      'en el archivo para entrenar, la columna del retiro tiene valores claros;',
+      'hay una columna con el curso y su periodo;',
+      'el archivo está guardado como CSV UTF-8, con las fechas como números y celdas vacías donde falta un dato;',
+      'el archivo para estimar tiene las mismas columnas, con los mismos nombres, que el de entrenar.',
+    ],
+  },
   noEncontrada: {
     titulo: 'Página no encontrada',
     texto: 'La dirección no corresponde a ninguna vista de la plataforma.',
@@ -499,6 +612,25 @@ export const TEXTOS = {
     textoPrevioPrueba: TEXTO_PREVIO_PRUEBA,
   },
 };
+
+/** Límites reales de la instalación (GET /api/estado) en frases para la guía (B3). */
+export function textosLimites(l: {
+  max_mb: number;
+  max_filas_estimacion: number;
+  minimo_por_clase: number;
+  minimo_cursos: number;
+}): string[] {
+  return [
+    `Cada archivo puede ocupar como máximo ${l.max_mb} MB, y el archivo para estimar puede tener como máximo ` +
+      `${miles(l.max_filas_estimacion)} filas.`,
+    `Para entrenar hacen falta al menos ${l.minimo_por_clase} matrículas con retiro y ${l.minimo_por_clase} sin ` +
+      `retiro entre las que se usan para entrenar. Con columna del curso, además, al menos ${l.minimo_cursos} cursos ` +
+      'distintos, y cada parte de la validación debe tener matrículas con retiro y sin retiro.',
+    'Si no se cumple, la plataforma lo dice al comprobar la configuración y no deja entrenar. Con pocas matrículas el ' +
+      'entrenamiento es posible, pero las cifras de la evaluación cambian mucho de un curso a otro: cuantas más ' +
+      'matrículas y retiros, más estables son.',
+  ];
+}
 
 export function nombreModelo(modelo: string): string {
   return NOMBRES_MODELOS[modelo] ?? modelo;

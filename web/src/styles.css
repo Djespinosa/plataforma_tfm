@@ -92,6 +92,10 @@ h1:focus {
   color: var(--texto-secundario);
 }
 
+.ayuda-enlaces {
+  margin: 0.25rem 0;
+}
+
 .paso-ayuda {
   margin: 0.25rem 0 0;
   max-width: 60rem;

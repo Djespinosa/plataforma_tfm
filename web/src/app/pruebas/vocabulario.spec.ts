@@ -10,6 +10,7 @@ import { Configuracion } from '../vistas/configuracion/configuracion';
 import { Evaluacion } from '../vistas/evaluacion/evaluacion';
 import { ExplicacionGlobal } from '../vistas/explicacion-global/explicacion-global';
 import { ExplicacionLocal } from '../vistas/explicacion-local/explicacion-local';
+import { Guia } from '../vistas/guia/guia';
 import { Historial } from '../vistas/historial/historial';
 import { Inicio } from '../vistas/inicio/inicio';
 import { Lote } from '../vistas/lote/lote';
@@ -93,6 +94,7 @@ function comprobar(fixture: ComponentFixture<unknown>) {
 describe('vocabulario renderizado', () => {
   const casos: [string, Type<unknown>, Record<string, string>][] = [
     ['inicio', Inicio, {}],
+    ['guía de datos', Guia, {}],
     ['modelos', Modelos, {}],
     ['estimación', Prediccion, { modelo: '2' }],
     ['lote', Lote, { lote: '7' }],

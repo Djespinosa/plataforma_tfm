@@ -23,7 +23,10 @@ import {
 export const API = 'texto de la API';
 const FECHA = '2026-11-03T10:00:00+00:00';
 
-export const ESTADO: Estado = { motor_bd: 'postgresql 16', trabajador_activo: false, commit: 'abc1234' };
+export const ESTADO: Estado = {
+  motor_bd: 'postgresql 16', trabajador_activo: false, commit: 'abc1234',
+  limites: { max_mb: 50, max_filas_estimacion: 20000, minimo_por_clase: 5, minimo_cursos: 5 },
+};
 
 export const MODELO: Modelo = {
   id: 2, experimento_id: 'exp-1', origen: 'web', momento: 'semana 4', familia: 'rl', umbral: 0.2,

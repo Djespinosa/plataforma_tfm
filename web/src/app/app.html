@@ -1,6 +1,9 @@
 <a class="saltar" href="#contenido" (click)="saltarAlContenido($event)">{{ t.aplicacion.saltar }}</a>
 <header class="cabecera">
   <a class="marca" routerLink="/">{{ t.aplicacion.nombre }}</a>
+  <nav class="ayuda-enlaces" [attr.aria-label]="t.ayuda.navegacion">
+    <a routerLink="/guia-datos">{{ t.ayuda.guia }}</a>
+  </nav>
   <app-pasos [actual]="paso()" />
 </header>
 <main id="contenido">

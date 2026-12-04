@@ -1,6 +1,6 @@
 import { Component, DestroyRef, OnInit, inject, input, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { switchMap, tap } from 'rxjs';
 
 import { ErrorLegible, leerError } from '../../api/errores';
@@ -13,7 +13,7 @@ import { TEXTOS, nombreModelo } from '../../textos';
 
 @Component({
   selector: 'app-prediccion',
-  imports: [Aviso],
+  imports: [RouterLink, Aviso],
   templateUrl: './prediccion.html',
 })
 export class Prediccion implements OnInit {

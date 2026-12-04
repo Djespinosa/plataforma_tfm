@@ -1,0 +1,48 @@
+<h1 tabindex="-1">{{ t.guia.titulo }}</h1>
+<p>{{ t.guia.introduccion }}</p>
+
+@for (s of t.guia.secciones; track $index) {
+  <section [attr.aria-labelledby]="'guia-' + $index">
+    <h2 [id]="'guia-' + $index">{{ s.titulo }}</h2>
+    @for (p of s.parrafos; track $index) {
+      <p>{{ p }}</p>
+    }
+    @if (s.puntos.length) {
+      <ul>
+        @for (p of s.puntos; track $index) {
+          <li>{{ p }}</li>
+        }
+      </ul>
+    }
+  </section>
+}
+
+<section aria-labelledby="guia-tamano">
+  <h2 id="guia-tamano">{{ t.guia.tamano }}</h2>
+  @if (limites(); as l) {
+    @for (p of l; track $index) {
+      <p>{{ p }}</p>
+    }
+  } @else if (sinLimites()) {
+    <app-aviso tipo="error"><p>{{ t.guia.limitesNoDisponibles }}</p></app-aviso>
+  }
+</section>
+
+<section aria-labelledby="guia-plantillas">
+  <h2 id="guia-plantillas">{{ t.guia.plantillas }}</h2>
+  <p>{{ t.guia.plantillasIntro }}</p>
+  <ul>
+    <li><a href="plantillas/ejemplo_entrenamiento.csv" download>{{ t.guia.plantillaEntrenamiento }}</a></li>
+    <li><a href="plantillas/ejemplo_estimacion.csv" download>{{ t.guia.plantillaEstimacion }}</a></li>
+  </ul>
+  <p>{{ t.guia.demostracion }}</p>
+</section>
+
+<section aria-labelledby="guia-comprobacion">
+  <h2 id="guia-comprobacion">{{ t.guia.comprobacion }}</h2>
+  <ol>
+    @for (p of t.guia.listaComprobacion; track $index) {
+      <li>{{ p }}</li>
+    }
+  </ol>
+</section>

@@ -1,0 +1,6 @@
+codigo_estudiante,curso_periodo,creditos_matriculados,dias_desde_matricula,clics_aula_hasta_corte,dias_activos_hasta_corte,dias_desde_ultima_conexion,tareas_vencidas,tareas_entregadas,nota_media_tareas,sexo,rango_edad
+EJEMPLO-101,CURSO-A-2026-1,60,43,210,14,2,2,2,6.8,Hombre,18-25
+EJEMPLO-102,CURSO-A-2026-1,30,39,8,1,24,2,0,,Mujer,26-35
+EJEMPLO-103,CURSO-B-2026-1,90,46,0,0,,1,0,,Mujer,18-25
+EJEMPLO-104,CURSO-B-2026-1,60,51,380,20,1,1,1,7.9,Hombre,36 o más
+EJEMPLO-105,CURSO-B-2026-1,60,44,120,9,5,1,1,5.5,Mujer,18-25

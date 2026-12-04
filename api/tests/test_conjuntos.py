@@ -2,6 +2,7 @@
 
 import hashlib
 import io
+from pathlib import Path
 
 import pytest
 
@@ -150,3 +151,18 @@ def test_sube_y_lee_en_postgresql(app_postgres):
     cliente = app_postgres.test_client()
     subido = subir(cliente, CSV).get_json()
     assert cliente.get(f"/api/conjuntos/{subido['id']}").get_json() == subido
+
+
+@pytest.mark.parametrize("plantilla", ["ejemplo_entrenamiento.csv", "ejemplo_estimacion.csv"])
+def test_las_plantillas_de_la_guia_se_aceptan(cliente, plantilla):
+    # B3: las plantillas descargables de la guía (web/public/plantillas) son CSV que la carga acepta, con filas
+    # ficticias marcadas como ejemplo y los datos numéricos leídos como números.
+    ruta = Path(__file__).resolve().parents[2] / "web" / "public" / "plantillas" / plantilla
+    r = subir(cliente, ruta.read_bytes(), plantilla)
+    assert r.status_code == 201
+    cuerpo = r.get_json()
+    tipos = {c["nombre"]: c["tipo"] for c in cuerpo["columnas"]}
+    assert all(tipos[c] == "numerica" for c in ("creditos_matriculados", "clics_aula_hasta_corte", "nota_media_tareas"))
+    codigos = next(c for c in cuerpo["columnas"] if c["nombre"] == "codigo_estudiante")["valores_frecuentes"]
+    assert all(v["valor"].startswith("EJEMPLO-") for v in codigos)
+    assert ("se_retiro" in tipos) == (plantilla == "ejemplo_entrenamiento.csv")
