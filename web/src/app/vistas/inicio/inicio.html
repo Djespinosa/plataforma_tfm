@@ -16,6 +16,17 @@
   </li>
 </ul>
 
+<section aria-labelledby="primeros-pasos">
+  <h2 id="primeros-pasos">{{ t.inicio.primerosPasos }}</h2>
+  <p>{{ t.inicio.primerosPasosIntro }}</p>
+  <ol>
+    @for (paso of t.inicio.recorrido; track $index) {
+      <li>{{ paso }}</li>
+    }
+  </ol>
+  <p class="ayuda">{{ t.inicio.recorridoNota }}</p>
+</section>
+
 <section aria-labelledby="estado-servidor">
   <h2 id="estado-servidor">{{ t.inicio.estadoServidor }}</h2>
   @if (error(); as e) {

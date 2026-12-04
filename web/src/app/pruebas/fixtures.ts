@@ -35,7 +35,7 @@ export const EXPERIMENTO: ExperimentoDetalle = {
   id: 'exp-1', origen: 'web', estado: 'completado', descripcion: 'nota', etapa: null,
   configuracion: { presupuesto: { modo: 'demostracion' }, avisos: [API], cohorte_prueba: { modo: 'aleatoria' } },
   modelos: [{ id: 2, momento: 'semana 4', familia: 'rl' }], progreso: { completadas: 5, total: 5 }, latido_en: FECHA,
-  sin_respuesta: false, aviso_sin_respuesta: null, error: null, duracion_s: 725, reintento_de: 'exp-0',
+  sin_respuesta: false, aviso_sin_respuesta: null, error: null, iniciado_en: FECHA, duracion_s: 725, reintento_de: 'exp-0',
   reproducibilidad: { commit: 'abc1234', arbol_limpio: true, semillas: { modelos: 42 }, versiones: { python: '3.13' },
     sha256_datos: 'f00' },
   evaluacion_prueba: null,

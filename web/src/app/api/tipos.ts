@@ -127,6 +127,7 @@ export interface ExperimentoDetalle {
   sin_respuesta: boolean;
   aviso_sin_respuesta: string | null;
   error: string | null;
+  iniciado_en: string | null;
   duracion_s: number | null;
   reintento_de: string | null;
   /** Solo en los entrenados en la plataforma y completados (los importados traen `procedencia`). */

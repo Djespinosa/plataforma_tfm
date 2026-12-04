@@ -36,7 +36,7 @@ const ESQUEMA: ValidacionExperimento = {
   diccionario: null,
 };
 
-async function renderizar() {
+async function renderizar(conjunto: Conjunto = CONJUNTO) {
   TestBed.configureTestingModule({
     imports: [Configuracion],
     providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting()],
@@ -45,7 +45,7 @@ async function renderizar() {
   fixture.componentRef.setInput('conjunto', '3');
   fixture.detectChanges();
   const http = TestBed.inject(HttpTestingController);
-  http.expectOne('/api/conjuntos/3').flush(CONJUNTO);
+  http.expectOne('/api/conjuntos/3').flush(conjunto);
   await fixture.whenStable();
   const html = fixture.nativeElement as HTMLElement;
   const estable = () => fixture.whenStable();
@@ -129,6 +129,21 @@ describe('Configuracion', () => {
     crear.flush({ id: 'web-2026-11-03-01', estado: 'en_cola' }, { status: 202, statusText: 'Accepted' });
     await estable();
     expect(navegar).toHaveBeenCalledWith(['/experimentos', 'web-2026-11-03-01']);
+  });
+
+  it('pregunta en lugar de etiquetar y pliega la parte avanzada, abierta si la carga dejó avisos (B5)', async () => {
+    const { html } = await renderizar();
+    expect(html.querySelector('label[for="objetivo"]')?.textContent?.trim()).toBe(TEXTOS.configuracion.objetivo);
+    expect(TEXTOS.configuracion.objetivo).toMatch(/^¿.*\?$/);
+    const avanzado = html.querySelector('details.avanzado')!;
+    expect(avanzado.hasAttribute('open')).toBe(false);
+    expect(avanzado.querySelector('#descripcion')).toBeNull(); // la descripción queda fuera de lo plegado
+    for (const parte of ['.tabla-contenedor', 'input[value="aleatoria"]', 'input[value="demostracion"]']) {
+      expect(avanzado.querySelector(parte)).not.toBeNull();
+    }
+    TestBed.resetTestingModule();
+    const conAvisos = await renderizar({ ...CONJUNTO, avisos: ['aviso de la carga'] });
+    expect(conAvisos.html.querySelector('details.avanzado')?.hasAttribute('open')).toBe(true);
   });
 
   it('si la configuración cambia tras comprobarla, «Entrenar» se desactiva y lo dice', async () => {

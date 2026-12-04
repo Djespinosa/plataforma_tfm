@@ -37,6 +37,8 @@ export class Seguimiento {
   protected readonly trabajadorActivo = signal<boolean | null>(null);
   protected readonly errorReintento = signal<ErrorLegible | null>(null);
   protected readonly reintentando = signal(false);
+  /** Segundos desde el inicio del entrenamiento, recalculados en cada sondeo (B5). */
+  protected readonly transcurrido = signal<number | null>(null);
 
   protected readonly demostracion = computed(() => this.experimento()?.configuracion.presupuesto.modo === 'demostracion');
 
@@ -81,6 +83,7 @@ export class Seguimiento {
         if (e === null) return;
         this.experimento.set(e);
         this.error.set(null);
+        this.transcurrido.set(e.iniciado_en ? Math.max(0, (Date.now() - Date.parse(e.iniciado_en)) / 1000) : null);
       });
   }
 

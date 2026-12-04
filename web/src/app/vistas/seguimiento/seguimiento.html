@@ -50,8 +50,16 @@
   @if (e.estado === 'en_cola' && trabajadorActivo() === false) {
     <app-aviso tipo="cautela"><p>{{ t.seguimiento.trabajadorInactivo }}</p></app-aviso>
   }
+  @if (e.estado === 'en_curso' && transcurrido() !== null) {
+    <p>{{ t.seguimiento.transcurrido }}: {{ duracion(transcurrido()!) }}</p>
+  }
   @if (e.estado === 'en_cola' || e.estado === 'en_curso') {
     <p class="ayuda">{{ t.seguimiento.actualizando }}</p>
+    <p>
+      {{ t.seguimiento.mientrasEspera }}
+      <a routerLink="/experimentos">{{ t.seguimiento.verAnteriores }}</a> ·
+      <a routerLink="/modelos">{{ t.seguimiento.verModelos }}</a>
+    </p>
   }
 
   @if (e.estado === 'completado') {

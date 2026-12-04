@@ -14,7 +14,8 @@ function experimento(cambios: Partial<ExperimentoDetalle> = {}): ExperimentoDeta
     id: 'web-1', origen: 'web', estado: 'en_curso', descripcion: null,
     configuracion: { presupuesto: { modo: 'completo' } }, modelos: [], etapa: 'Búsqueda: LightGBM',
     progreso: { completadas: 2, total: 5 }, latido_en: '2026-11-03T10:00:00+00:00', sin_respuesta: false,
-    aviso_sin_respuesta: null, error: null, duracion_s: null, reintento_de: null, reproducibilidad: null,
+    aviso_sin_respuesta: null, error: null, iniciado_en: null, duracion_s: null, reintento_de: null,
+    reproducibilidad: null,
     evaluacion_prueba: null,
     ...cambios,
   };
@@ -54,6 +55,21 @@ afterEach(() => {
 });
 
 describe('Seguimiento', () => {
+  it('en curso muestra el tiempo transcurrido y qué se puede hacer mientras espera (B5)', async () => {
+    const html = await renderizar();
+    vi.setSystemTime(new Date('2026-11-03T10:02:05+00:00'));
+    responder(experimento({ iniciado_en: '2026-11-03T10:00:00+00:00' }));
+    const texto = html.textContent ?? '';
+    expect(texto).toContain(`${TEXTOS.seguimiento.transcurrido}: 2 min 5 s`);
+    expect(texto).toContain(TEXTOS.seguimiento.mientrasEspera);
+    expect([...html.querySelectorAll('a')].map((a) => a.getAttribute('href'))).toEqual(
+      expect.arrayContaining(['/experimentos', '/modelos']));
+    await siguiente();
+    responder(experimento({ estado: 'completado', iniciado_en: '2026-11-03T10:00:00+00:00', duracion_s: 130 }));
+    expect(html.textContent).not.toContain(TEXTOS.seguimiento.transcurrido);
+    expect(html.textContent).not.toContain(TEXTOS.seguimiento.mientrasEspera);
+  });
+
   it('sondea cada 3 s mientras está en cola o en curso y para al completar, con los enlaces', async () => {
     const html = await renderizar();
     responder(experimento({ estado: 'en_cola', etapa: null, progreso: null }));

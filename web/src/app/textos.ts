@@ -35,22 +35,66 @@ export const TEXTOS = {
   },
   pasos: ['Datos', 'Configuración', 'Entrenamiento', 'Evaluación', 'Estimación', 'Explicación'],
   pasoActual: '(paso actual)',
+  /** Qué va a pasar en cada paso y qué necesita (B5); se muestra la del paso actual bajo el indicador. */
+  pasosAyuda: [
+    {
+      pasa: 'Aquí se carga el archivo de cursos anteriores y se revisan sus columnas.',
+      necesita: 'Necesita un CSV con una fila por matrícula y una columna que indique si el estudiante se retiró.',
+    },
+    {
+      pasa: 'Aquí se indica qué columna es la del retiro, cuál agrupa a los estudiantes de un mismo curso y qué datos no se usan.',
+      necesita: 'Necesita el archivo ya cargado; antes de entrenar, la plataforma comprueba la configuración.',
+    },
+    {
+      pasa: 'Aquí la plataforma prueba varios tipos de modelos y elige uno; puede tardar de minutos a horas.',
+      necesita: 'Necesita una configuración comprobada. Puede cerrar la página: el entrenamiento sigue en el equipo.',
+    },
+    {
+      pasa: 'Aquí se resume cómo funcionó el modelo con los cursos usados para entrenar.',
+      necesita: 'Necesita un entrenamiento terminado o un modelo ya disponible.',
+    },
+    {
+      pasa: 'Aquí se obtiene la probabilidad estimada de retiro de cada estudiante de un curso.',
+      necesita:
+        'Necesita un modelo disponible y un CSV con las mismas columnas que el de entrenamiento; la del retiro no hace falta.',
+    },
+    {
+      pasa: 'Aquí se muestra qué datos elevan o reducen la estimación del modelo para un estudiante o en conjunto.',
+      necesita: 'Necesita una estimación ya hecha o un modelo disponible.',
+    },
+  ],
   inicio: {
     titulo: 'Inicio',
     introduccion:
       'La plataforma estima la probabilidad de que cada estudiante se retire del curso, a partir de los datos de ' +
       'cursos anteriores, y muestra qué datos contribuyen más a cada estimación. Es una herramienta de apoyo: la ' +
       'decisión corresponde siempre al personal académico.',
-    usarModelo: 'Usar un modelo ya entrenado',
+    usarModelo: 'Estimar con un modelo ya entrenado',
     usarModeloAyuda:
-      'Obtenga la probabilidad estimada de retiro de los estudiantes de un curso con un modelo ya entrenado y ' +
-      'consulte su evaluación y sus explicaciones.',
-    entrenar: 'Entrenar con mis datos',
+      'Suba la lista de estudiantes de un curso y obtenga la probabilidad estimada de retiro de cada uno, con su ' +
+      'explicación.',
+    entrenar: 'Entrenar un modelo con cursos anteriores',
     entrenarAyuda:
-      'Cargue un CSV con matrículas de cursos anteriores en las que ya se sabe quién se retiró y entrene un ' +
-      'modelo nuevo.',
-    historial: 'Ver los entrenamientos anteriores',
-    historialAyuda: 'Consulte el estado y los resultados de cada entrenamiento y reintente los que no terminaron.',
+      'Suba las matrículas de cursos ya terminados, en los que se sabe quién se retiró; la plataforma prueba varios ' +
+      'tipos de modelos y elige uno.',
+    historial: 'Consultar los entrenamientos anteriores',
+    historialAyuda: 'Vea el estado y los resultados de cada entrenamiento y reintente los que no terminaron.',
+    primerosPasos: 'Primeros pasos con los datos de demostración',
+    primerosPasosIntro:
+      'Los datos de demostración son matrículas de OULAD, un conjunto público de una universidad a distancia, ya ' +
+      'usadas para entrenar: sirven para recorrer la plataforma, no para medir cómo funcionaría con estudiantes nuevos.',
+    recorrido: [
+      'Abra «Estimar con un modelo ya entrenado» y, en el modelo de la semana 4, pulse «Estimar la probabilidad de retiro».',
+      'Suba el archivo data/procesado/demo/semana_4_2014B.csv y pulse «Estimar».',
+      'Lea la frase que abre la lista y abra la explicación local de un estudiante.',
+      'Vuelva a los modelos y abra «Ver evaluación» para leer, en pocas palabras, cómo funcionó el modelo.',
+      'Si quiere probar un entrenamiento, suba data/procesado/demo/entrenamiento_semana_4.csv en «Entrenar un modelo ' +
+        'con cursos anteriores»: el retiro es la columna «etiqueta» con el valor 1, el curso es «presentacion» y, en ' +
+        'las opciones avanzadas, marque «id_student» como «No usar» y elija la duración de demostración.',
+    ],
+    recorridoNota:
+      'Si no aparece ningún modelo, los de demostración no se han importado en este equipo (véase el README del ' +
+      'repositorio).',
     estadoServidor: 'Estado del servidor',
     baseDatos: 'Base de datos',
     trabajador: 'Proceso de entrenamiento',
@@ -118,23 +162,28 @@ export const TEXTOS = {
     titulo: 'Configurar el entrenamiento',
     conjunto: 'Archivo',
     objetivoGrupo: 'Qué se quiere anticipar: el retiro',
-    objetivo: 'Columna que indica si el estudiante se retiró',
+    objetivo: '¿Qué columna indica si el estudiante se retiró?',
     objetivoAyuda: 'El modelo aprende de esta columna a estimar la probabilidad de retiro.',
     elegirColumna: 'Elija una columna',
-    clasePositiva: 'Valor que indica retiro',
+    clasePositiva: '¿Qué valor significa que se retiró?',
     clasePositivaAyuda:
       'Las matrículas con este valor cuentan como retiro; todas las demás, como no retiro. Las filas sin valor en ' +
       'esta columna no se usan.',
     clasePositivaTexto: 'Escriba el valor tal como aparece en el archivo.',
     elegirValor: 'Elija un valor',
     validacionGrupo: 'Cómo se comprueba el modelo',
-    columnaGrupo: 'Columna que identifica el curso (opcional)',
+    columnaGrupo: '¿Qué columna agrupa a los estudiantes del mismo curso? (opcional)',
     columnaGrupoAyuda:
       'Indique la columna que identifica cada curso (o, si lo prefiere, cada estudiante). El modelo se comprueba ' +
       'entrenándolo varias veces, dejando aparte cada vez una parte de los cursos y midiendo cómo estima en esa parte ' +
       '(validación cruzada); con esta columna, un mismo curso nunca queda a la vez en las dos partes, como ocurrirá ' +
       'con un curso nuevo.',
     ninguna: 'Ninguna',
+    avanzado: 'Opciones avanzadas: datos que no se usan, grupo reservado y duración de la búsqueda',
+    avanzadoAyuda:
+      'Los valores por defecto sirven en la mayoría de los casos: se usan todas las columnas salvo la del retiro, no ' +
+      'se reserva ningún grupo y la búsqueda es completa. Revise aquí las columnas señaladas en los avisos de la ' +
+      'carga, como los identificadores.',
     cohorteGrupo: 'Grupo reservado para la comprobación final (opcional)',
     cohorteAyuda:
       'Matrículas que se apartan antes de entrenar y solo se usan una vez, al final, para comprobar el modelo con ' +
@@ -210,6 +259,13 @@ export const TEXTOS = {
     trabajadorInactivo:
       'El proceso de entrenamiento no está en marcha: el experimento esperará en cola hasta que se inicie.',
     actualizando: 'La página se actualiza sola cada pocos segundos mientras dura el entrenamiento.',
+    transcurrido: 'Tiempo transcurrido',
+    mientrasEspera:
+      'Mientras espera, puede cerrar esta página: el entrenamiento sigue en el equipo y su estado se consulta en ' +
+      '«Entrenamientos anteriores». También puede consultar los resultados de entrenamientos anteriores y los modelos ' +
+      'disponibles.',
+    verAnteriores: 'Entrenamientos anteriores',
+    verModelos: 'Modelos disponibles',
     resultados: 'Resultados',
     verEvaluacion: 'Ver la evaluación',
     reintentar: 'Reintentar con la misma configuración',

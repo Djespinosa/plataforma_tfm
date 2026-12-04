@@ -59,99 +59,104 @@
       </p>
     </fieldset>
 
-    <fieldset aria-describedby="cohorte-ayuda">
-      <legend>{{ t.configuracion.cohorteGrupo }}</legend>
-      <p id="cohorte-ayuda" class="ayuda">{{ t.configuracion.cohorteAyuda }}</p>
-      <p><label><input type="radio" formControlName="cohorteModo" value="ninguna" /> {{ t.configuracion.cohorteNinguna }}</label></p>
-      <p><label><input type="radio" formControlName="cohorteModo" value="valores" /> {{ t.configuracion.cohorteValores }}</label></p>
-      <p><label><input type="radio" formControlName="cohorteModo" value="aleatoria" /> {{ t.configuracion.cohorteAleatoria }}</label></p>
-      @if (valor().cohorteModo === 'valores') {
-        <p>
-          <label for="cohorte-columna">{{ t.configuracion.cohorteColumna }}</label><br />
-          <select id="cohorte-columna" formControlName="cohorteColumna">
-            <option value="">{{ t.configuracion.elegirColumna }}</option>
-            @for (c of otras(); track c.nombre) {
-              <option [value]="c.nombre">{{ c.nombre }}</option>
-            }
-          </select>
-        </p>
-        @if (columnaCohorte(); as col) {
-          <fieldset>
-            <legend>{{ t.configuracion.cohorteValoresLeyenda }}</legend>
-            @for (v of col.valores_frecuentes; track v.valor) {
-              <p>
-                <label>
-                  <input type="checkbox" [checked]="marcado(form.controls.cohorteValores, v.valor)"
-                         (change)="alternar(form.controls.cohorteValores, v.valor, $event)" />
-                  {{ v.valor }} ({{ miles(v.n) }})
-                </label>
-              </p>
-            }
-            @if (col.valores_distintos > maxValores) {
-              <p class="ayuda">{{ t.configuracion.cohorteMasValores }}</p>
-            }
-          </fieldset>
-        }
-      }
-    </fieldset>
-
-    <fieldset aria-describedby="variables-ayuda">
-      <legend>{{ t.configuracion.variablesGrupo }}</legend>
-      <p id="variables-ayuda" class="ayuda">{{ t.configuracion.variablesAyuda }}</p>
-      <div class="tabla-contenedor" tabindex="0" [attr.aria-label]="t.configuracion.tablaVariables">
-        <table>
-          <caption>{{ t.configuracion.tablaVariables }}</caption>
-          <thead>
-            <tr>
-              <th scope="col">{{ t.configuracion.columna }}</th>
-              <th scope="col">{{ t.configuracion.tipo }}</th>
-              <th scope="col">{{ t.configuracion.excluir }}</th>
-              <th scope="col">{{ t.configuracion.sensible }}</th>
-              <th scope="col">{{ t.configuracion.nombreLlano }}</th>
-            </tr>
-          </thead>
-          <tbody>
-            @for (c of otras(); track c.nombre) {
-              <tr>
-                <th scope="row">{{ c.nombre }}</th>
-                <td>{{ t.carga.tipos[c.tipo] }}</td>
-                <td>
-                  <input type="checkbox" [attr.aria-label]="t.configuracion.excluir + ': ' + c.nombre"
-                         [checked]="marcado(form.controls.excluidas, c.nombre)"
-                         (change)="alternar(form.controls.excluidas, c.nombre, $event)" />
-                </td>
-                <td>
-                  <input type="checkbox" [attr.aria-label]="t.configuracion.sensible + ': ' + c.nombre"
-                         [checked]="marcado(form.controls.sensibles, c.nombre)"
-                         (change)="alternar(form.controls.sensibles, c.nombre, $event)" />
-                </td>
-                <td>
-                  <input type="text" maxlength="80" [attr.aria-label]="t.configuracion.nombreLlano + ': ' + c.nombre"
-                         aria-describedby="nombre-llano-ayuda" [value]="nombres()[c.nombre] ?? ''"
-                         (input)="nombreLlano(c.nombre, $event)" />
-                </td>
-              </tr>
-            }
-          </tbody>
-        </table>
-      </div>
-      <p id="nombre-llano-ayuda" class="ayuda">{{ t.configuracion.nombreLlanoAyuda }}</p>
-    </fieldset>
-
-    <fieldset>
-      <legend>{{ t.configuracion.presupuestoGrupo }}</legend>
-      <p><label><input type="radio" formControlName="presupuesto" value="completo" /> {{ t.configuracion.presupuestoCompleto }}</label></p>
-      <p><label><input type="radio" formControlName="presupuesto" value="demostracion" /> {{ t.configuracion.presupuestoDemostracion }}</label></p>
-      @if (valor().presupuesto === 'demostracion') {
-        <app-aviso tipo="cautela"><p>{{ t.apiCopias.avisoDemostracion }}</p></app-aviso>
-      }
-    </fieldset>
-
     <p>
       <label for="descripcion">{{ t.configuracion.descripcion }}</label><br />
       <textarea id="descripcion" rows="2" formControlName="descripcion" aria-describedby="descripcion-ayuda"></textarea>
       <br /><span id="descripcion-ayuda" class="ayuda">{{ t.configuracion.descripcionAyuda }}</span>
     </p>
+
+    <details class="avanzado" [open]="d.avisos.length > 0">
+      <summary>{{ t.configuracion.avanzado }}</summary>
+      <p class="ayuda">{{ t.configuracion.avanzadoAyuda }}</p>
+      <fieldset aria-describedby="variables-ayuda">
+        <legend>{{ t.configuracion.variablesGrupo }}</legend>
+        <p id="variables-ayuda" class="ayuda">{{ t.configuracion.variablesAyuda }}</p>
+        <div class="tabla-contenedor" tabindex="0" [attr.aria-label]="t.configuracion.tablaVariables">
+          <table>
+            <caption>{{ t.configuracion.tablaVariables }}</caption>
+            <thead>
+              <tr>
+                <th scope="col">{{ t.configuracion.columna }}</th>
+                <th scope="col">{{ t.configuracion.tipo }}</th>
+                <th scope="col">{{ t.configuracion.excluir }}</th>
+                <th scope="col">{{ t.configuracion.sensible }}</th>
+                <th scope="col">{{ t.configuracion.nombreLlano }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (c of otras(); track c.nombre) {
+                <tr>
+                  <th scope="row">{{ c.nombre }}</th>
+                  <td>{{ t.carga.tipos[c.tipo] }}</td>
+                  <td>
+                    <input type="checkbox" [attr.aria-label]="t.configuracion.excluir + ': ' + c.nombre"
+                           [checked]="marcado(form.controls.excluidas, c.nombre)"
+                           (change)="alternar(form.controls.excluidas, c.nombre, $event)" />
+                  </td>
+                  <td>
+                    <input type="checkbox" [attr.aria-label]="t.configuracion.sensible + ': ' + c.nombre"
+                           [checked]="marcado(form.controls.sensibles, c.nombre)"
+                           (change)="alternar(form.controls.sensibles, c.nombre, $event)" />
+                  </td>
+                  <td>
+                    <input type="text" maxlength="80" [attr.aria-label]="t.configuracion.nombreLlano + ': ' + c.nombre"
+                           aria-describedby="nombre-llano-ayuda" [value]="nombres()[c.nombre] ?? ''"
+                           (input)="nombreLlano(c.nombre, $event)" />
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+        <p id="nombre-llano-ayuda" class="ayuda">{{ t.configuracion.nombreLlanoAyuda }}</p>
+      </fieldset>
+
+      <fieldset aria-describedby="cohorte-ayuda">
+        <legend>{{ t.configuracion.cohorteGrupo }}</legend>
+        <p id="cohorte-ayuda" class="ayuda">{{ t.configuracion.cohorteAyuda }}</p>
+        <p><label><input type="radio" formControlName="cohorteModo" value="ninguna" /> {{ t.configuracion.cohorteNinguna }}</label></p>
+        <p><label><input type="radio" formControlName="cohorteModo" value="valores" /> {{ t.configuracion.cohorteValores }}</label></p>
+        <p><label><input type="radio" formControlName="cohorteModo" value="aleatoria" /> {{ t.configuracion.cohorteAleatoria }}</label></p>
+        @if (valor().cohorteModo === 'valores') {
+          <p>
+            <label for="cohorte-columna">{{ t.configuracion.cohorteColumna }}</label><br />
+            <select id="cohorte-columna" formControlName="cohorteColumna">
+              <option value="">{{ t.configuracion.elegirColumna }}</option>
+              @for (c of otras(); track c.nombre) {
+                <option [value]="c.nombre">{{ c.nombre }}</option>
+              }
+            </select>
+          </p>
+          @if (columnaCohorte(); as col) {
+            <fieldset>
+              <legend>{{ t.configuracion.cohorteValoresLeyenda }}</legend>
+              @for (v of col.valores_frecuentes; track v.valor) {
+                <p>
+                  <label>
+                    <input type="checkbox" [checked]="marcado(form.controls.cohorteValores, v.valor)"
+                           (change)="alternar(form.controls.cohorteValores, v.valor, $event)" />
+                    {{ v.valor }} ({{ miles(v.n) }})
+                  </label>
+                </p>
+              }
+              @if (col.valores_distintos > maxValores) {
+                <p class="ayuda">{{ t.configuracion.cohorteMasValores }}</p>
+              }
+            </fieldset>
+          }
+        }
+      </fieldset>
+
+      <fieldset>
+        <legend>{{ t.configuracion.presupuestoGrupo }}</legend>
+        <p><label><input type="radio" formControlName="presupuesto" value="completo" /> {{ t.configuracion.presupuestoCompleto }}</label></p>
+        <p><label><input type="radio" formControlName="presupuesto" value="demostracion" /> {{ t.configuracion.presupuestoDemostracion }}</label></p>
+        @if (valor().presupuesto === 'demostracion') {
+          <app-aviso tipo="cautela"><p>{{ t.apiCopias.avisoDemostracion }}</p></app-aviso>
+        }
+      </fieldset>
+
+    </details>
 
     @if (error(); as e) {
       <app-aviso tipo="error">

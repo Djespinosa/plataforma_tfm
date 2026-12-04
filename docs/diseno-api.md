@@ -1101,7 +1101,20 @@ estudiante se retiró, grupo reservado para la comprobación final, semana del c
 
 ### 14.5 Seguimiento (B5)
 
-`ETAPAS` en lenguaje llano («Probando siete tipos de modelos…», «Ajustando las probabilidades…»).
+- `ETAPAS` y `etapa_familia` en lenguaje llano y en gerundio, en el orden de `motor.modelar` y
+  `servicios/entrenamiento.py`: una etapa por tipo de modelo («Probando 7 tipos de modelos y ajustando sus
+  probabilidades: ahora, LightGBM (3 de 7)…»; el número sale de la configuración, no se escribe «siete»), referencias,
+  combinación, comparación, modelo final («…con todos los cursos y ajustando sus probabilidades…»), explicación global y
+  subgrupos. Se guardan como texto en `experimento.etapa`: los entrenamientos anteriores conservan el texto antiguo.
+- `GET /api/experimentos/{id}` ya devolvía `iniciado_en`; la interfaz lo usa para el tiempo transcurrido (recalculado en
+  cada sondeo de 3 s) y, mientras dura, dice qué se puede hacer (cerrar la página, ver entrenamientos anteriores y
+  modelos disponibles).
+- Interfaz (sin cambios de la API): inicio con los tres caminos en el dominio y un recorrido de primeros pasos con los
+  CSV de `data/procesado/demo/` y los modelos importados; bajo el indicador, qué va a pasar en el paso actual y qué
+  necesita (`TEXTOS.pasosAyuda`); configuración con preguntas («¿Qué columna indica si el estudiante se retiró?»…) y la
+  parte avanzada (datos que no se usan, grupo reservado, duración) plegada en un `<details>` con su explicación, abierto
+  si la carga dejó avisos. Valores por defecto sin cambios: todas las columnas salvo el retiro, sin grupo reservado,
+  búsqueda completa.
 
 ### 14.6 Scripts de evidencia del cierre (`scripts/`)
 

@@ -92,6 +92,16 @@ h1:focus {
   color: var(--texto-secundario);
 }
 
+.paso-ayuda {
+  margin: 0.25rem 0 0;
+  max-width: 60rem;
+  color: var(--texto-secundario);
+}
+
+.avanzado {
+  margin: 1rem 0;
+}
+
 .pasos li.actual {
   color: var(--texto);
   font-weight: 700;

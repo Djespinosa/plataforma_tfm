@@ -378,10 +378,12 @@ EXCLUIDA_GRUPO = "identifica el curso"
 EXCLUIDA_COHORTE = "define el grupo reservado"
 COHORTE_VALORES = "matrículas cuyo valor está en la lista"
 COHORTE_ALEATORIA = "20 % de las matrículas al azar, con la misma proporción de retiros y con semilla"
-ETAPAS = {"referencias": "Modelos sencillos de referencia", "apilamiento": "Combinación de modelos",
-          "comparacion": "Comparación y elección del modelo",
-          "final": "Entrenamiento del modelo elegido con todos los cursos",
-          "global": "Explicación global", "equidad": "Resultados por subgrupo"}
+# Etapas del seguimiento en llano (B5), en el orden en que llegan.
+ETAPAS = {"referencias": "Calculando modelos sencillos de referencia…",
+          "apilamiento": "Probando una combinación de los mejores modelos…",
+          "comparacion": "Comparando los modelos y eligiendo uno…",
+          "final": "Entrenando el modelo elegido con todos los cursos y ajustando sus probabilidades…",
+          "global": "Preparando la explicación global…", "equidad": "Calculando los resultados por subgrupo…"}
 
 
 def error_falta_campo(campo: str) -> str:
@@ -425,7 +427,9 @@ def aviso_excluida(columna: str, motivo: str) -> str:
 
 
 def etapa_familia(familia: str, numero: int, total: int) -> str:
-    return f"Probando configuraciones de {nombre_modelo(familia)} (tipo de modelo {numero} de {total})"
+    """Una etapa por tipo de modelo: búsqueda de su configuración y ajuste de sus probabilidades (motor.modelar)."""
+    return (f"Probando {total} tipos de modelos y ajustando sus probabilidades: ahora, {nombre_modelo(familia)} "
+            f"({numero} de {total})…")
 
 
 # Diccionario de variables (B2, §14.2)
