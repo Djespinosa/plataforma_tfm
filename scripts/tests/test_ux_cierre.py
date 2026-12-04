@@ -146,3 +146,40 @@ def test_comparacion_antes_despues_por_vista_con_nuevas_y_retiradas():
     assert "| `inicio` | 95 → 100 | 1 / 0 / 0 / 0 → 0 / 0 / 0 / 0 |  |" in texto
     assert "| `glosario` | — → 100 |" in texto and "Línea base ux-1 (código abc)" in texto
 
+
+
+def test_textos_py_resuelve_constantes_y_guarda_el_codigo_de_las_funciones():
+    from scripts.exportar_textos import textos_py
+
+    codigo = ('from __future__ import annotations\nA = "uno"\nB = (A + " y dos")\nC = frozenset({"b", "a"})\n\n\n'
+              'def f(x: int) -> str:\n    return f"{x} días"\n')
+    assert textos_py(codigo) == {"A": "uno", "B": "uno y dos", "C": '["a", "b"]',
+                                 "f": 'def f(x: int) -> str:\n    return f"{x} días"'}
+
+
+def test_textos_ts_aplana_textos_y_funciones():
+    from scripts.exportar_textos import textos_ts
+
+    codigo = ("import { miles } from './formato';\n"
+              "export const TEXTOS = { inicio: { titulo: 'Inicio', lista: ['a'] } };\n"
+              "export function total(n: number): string {\n  return `${miles(n)} estudiantes`;\n}\n")
+    plano = textos_ts(codigo)
+    assert plano["inicio.titulo"] == "Inicio" and plano["inicio.lista"] == '["a"]'
+    assert plano["total"].startswith("function total(n)")
+
+
+def test_comparar_textos_y_tabla_markdown():
+    from scripts.exportar_textos import comparar, markdown
+
+    filas, iguales = comparar({"a": "caso", "b": "igual", "c": "viejo"},
+                              {"a": "estudiante", "b": "igual", "d": "x|`y`"})
+    assert filas == [{"clave": "a", "estado": "cambiado", "antes": "caso", "despues": "estudiante"},
+                     {"clave": "d", "estado": "nuevo", "antes": None, "despues": "x|`y`"},
+                     {"clave": "c", "estado": "retirado", "antes": "viejo", "despues": None}]
+    assert iguales == ["b"]
+    informe = {"id": "ux-1", "commit_base": "aaa", "commit_codigo": "bbb", "commit": "ccc", "archivos": [
+        {"ruta": "t.ts", "recuento": {"cambiado": 1, "nuevo": 1, "retirado": 1, "sin_cambio": 1}, "filas": filas,
+         "sin_cambio": iguales}]}
+    texto = markdown(informe)
+    assert "| `d` | nuevo | — | x\|\`y\` |" in texto and "Sin cambio: `b`." in texto
+    assert "Informe ux-1: `v1.1.0` (código aaa) frente al código bbb (HEAD ccc)" in texto

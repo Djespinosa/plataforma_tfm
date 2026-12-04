@@ -13,7 +13,7 @@ evidencias/
 ├── capturas/                # Capturas de pantalla de la interfaz (PNG) e indice.md
 ├── arquitectura/            # Diagramas (PNG/SVG + fuente: script versionado o .mmd/.puml/.drawio)
 ├── pruebas/                 # Informes de pruebas y cobertura (JUnit XML, HTML o resumen JSON)
-└── usabilidad/              # Resultados anonimizados (CSV) + instrumento utilizado (cuestionario)
+└── usabilidad/              # Cierre de la interfaz: linea-base/ y final/ (ux-…), textos_antes_despues.md
 ```
 
 ## Campos comunes a todo experimento
@@ -393,6 +393,37 @@ scripts.diagrama_arquitectura`, desde un árbol limpio, añade o sustituye en `a
 `python -m scripts.documentar_arquitectura` añade igual `arquitectura/modelo_datos.md` (DDL de PostgreSQL de las 6
 tablas y disparadores de D-2, desde `api/tablas.py` y la migración) y `arquitectura/endpoints.md` (método, ruta,
 requisito y descripción; falla si la tabla del script no coincide con las rutas registradas en Flask).
+
+## Cierre de la interfaz (`usabilidad/{linea-base|final}/ux-AAAA-MM-DD-NN_*`)
+
+Identificador `ux-AAAA-MM-DD-NN`, correlativo en toda `usabilidad/` (`scripts/ux_comun.py`); cada informe va en
+`manifest.json` → `usabilidad` como `{archivo, descripcion, informe, commit}`. Todos llevan `id`, `tipo`, `fecha`,
+`commit` (HEAD) y `commit_codigo` (último commit que cambia algo fuera de `evidencias/`). Solo desde un árbol limpio, con
+`--salida <carpeta>` para ensayar. Ninguno usa 2014J.
+
+- **`_auditoria.json`** (`tipo: "auditoria_interfaz"`, `python -m scripts.exportar_auditoria_interfaz --carpeta
+  linea-base|final`): `carpeta`, `modo`, `herramientas` (versiones), `objetivos` (Lighthouse ≥ 90, 0 críticas de axe),
+  `datos` (base de datos recreada, `csv` con SHA-256 y `filas_2014j`, identificadores, diccionario de variables),
+  `carpeta_vistas` y `vistas`: `{nombre, fase, ruta, descripcion, datos, ventana, captura, axe: {violaciones por
+  gravedad, reglas, archivo}, lighthouse: {puntuacion, archivo} | null, lighthouse_motivo_null}`; `resumen` (vistas, con
+  Lighthouse, mínimo, por debajo del objetivo, críticas). En `final`, `comparacion` con la última auditoría de la línea
+  base: `{linea_base, commit_linea_base, gravedades_axe, vistas: [{vista, antes, despues, motivo_null}]}`, con
+  `antes`/`despues` = `{lighthouse, axe: [críticas, graves, moderadas, menores]}` o null («vista nueva en el cierre»,
+  «vista que ya no se audita»). Con `_indice.md` (tabla por vista y, en `final`, la tabla antes → después) y la carpeta
+  `_vistas/` (capturas, informes de axe y de Lighthouse).
+- **`_vectores.json`** (`tipo: "no_regresion_referencia"`, `python -m scripts.no_regresion_interfaz referencia`, con el
+  código de v1.1.0): `experimento_paquetes`, `excluidos` (con motivo), `entorno`, `codigo_base`, `camino` (el de
+  `POST /api/modelos/{id}/predicciones`) y `paquetes`: `{paquete, sha256, semana, variante, desplegado, csv, filas,
+  vectores: {ruta, sha256}}`; los vectores (`.parquet`) no se versionan.
+- **`_no_regresion.json`** (`tipo: "no_regresion"`, `python -m scripts.no_regresion_interfaz comparar <ux-…>`):
+  `referencia`, `referencia_commit`, `filas_comparadas`, `alertas_distintas`, `diferencia_max_abs` (probabilidad,
+  log-odds, base y SHAP), `identico` y `por_paquete`; todo debe ser 0 (tolerancia nula).
+- **`_sin_2014j.json`** (`tipo: "comprobacion_2014j"`, `python -m scripts.comprobar_2014j --carpeta … <csv…>`):
+  `criterio`, `csv: [{ruta, sha256, filas, filas_2014j}]` y `filas_2014j_total`.
+- **`_textos.json`** (`tipo: "textos_antes_despues"`, `python -m scripts.exportar_textos`): `base` (v1.1.0),
+  `commit_base` y `archivos: [{ruta, recuento: {cambiado, nuevo, retirado, sin_cambio}, filas: [{clave, estado, antes,
+  despues}], sin_cambio}]`, extraídos de git para `web/src/app/textos.ts` y `api/textos.py`. Escribe también
+  `usabilidad/textos_antes_despues.md` (la misma tabla, con el identificador y los commits en la cabecera).
 
 ## `version.json` (versión final citable)
 

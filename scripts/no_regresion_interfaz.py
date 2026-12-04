@@ -15,7 +15,7 @@ Escribe evidencias/usabilidad/{linea-base|final}/ux-AAAA-MM-DD-NN_{vectores|no_r
 manifest.json. Solo desde un árbol limpio; desde la raíz:
 
     python -m scripts.no_regresion_interfaz referencia
-    python -m scripts.no_regresion_interfaz comparar ux-2026-12-03-01
+    python -m scripts.no_regresion_interfaz comparar ux-2026-12-03-02
 """
 
 from __future__ import annotations
