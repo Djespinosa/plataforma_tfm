@@ -14,7 +14,7 @@ const ANTERIOR: ConjuntoResumen = {
 const NUEVO: Conjunto = {
   id: 4, nombre_archivo: 'nuevo.csv', momento: 'semana 4', n_filas: 1000, n_columnas: 2, sha256: 'abc',
   creado_en: '2026-11-03T10:00:00+00:00', aviso_privacidad: 'aviso de la API',
-  avisos: ['La columna «codigo» parece un identificador.'],
+  avisos: ['La columna «codigo» parece un identificador.'], resumen_texto: 'resumen de la API',
   columnas: [
     { nombre: 'codigo', tipo: 'categorica', faltantes: 0, proporcion_faltantes: 0, valores_distintos: 1000,
       valores_frecuentes: [] },
@@ -88,6 +88,7 @@ describe('Carga', () => {
     await new Promise((r) => setTimeout(r)); // afterNextRender
     const texto = html.textContent ?? '';
     expect(texto).toContain('La columna «codigo» parece un identificador.');
+    expect(texto).toContain('resumen de la API');
     expect(filas(tabla(html, TEXTOS.carga.tablaColumnas))).toEqual([
       ['codigo', TEXTOS.carga.tipos.categorica, '0 (0,0 %)', '1000'],
       ['edad', TEXTOS.carga.tipos.numerica, '3 (0,3 %)', '40'],

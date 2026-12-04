@@ -60,7 +60,8 @@ def reservar_prueba(datos: pd.DataFrame, y: pd.Series, cohorte: dict | None, gru
     pedidos = {normalizar_valor(v) for v in cohorte["valores"]}
     mascara = valores.isin(pedidos).rename("prueba")
     if not mascara.any():
-        raise ErrorValidacion(f"Ningún valor elegido para el grupo reservado aparece en «{columna}».")
+        raise ErrorValidacion(f"Ningún valor elegido para el grupo reservado aparece en «{columna}». Elija otros "
+                              "valores.")
     ausentes = sorted(pedidos - set(valores.dropna()))
     if ausentes:
         raise ErrorValidacion(f"Los valores «{', '.join(ausentes)}» elegidos para el grupo reservado no aparecen en "
@@ -83,11 +84,12 @@ def asignar_pliegues(y: pd.Series, grupos: pd.Series | None, semilla: int) -> pd
     """
     if y.nunique() < 2:
         raise ErrorValidacion("Entre las matrículas para entrenar, o todas son retiros o ninguna; se necesitan de los dos "
-                              "tipos.")
+                              "tipos. Compruebe la columna y el valor que indican el retiro.")
     for clase, n in y.value_counts().items():
         if n < MINIMO_POR_CLASE:
             raise ErrorValidacion(f"Hay {n} matrículas con el valor «{clase}» para entrenar; la validación en {K} partes "
-                             f"necesita al menos {MINIMO_POR_CLASE} con retiro y {MINIMO_POR_CLASE} sin retiro.")
+                             f"necesita al menos {MINIMO_POR_CLASE} con retiro y {MINIMO_POR_CLASE} sin retiro. Use un archivo con "
+                             "más matrículas o revise el valor que indica el retiro.")
     if grupos is None:
         divisor = StratifiedKFold(K, shuffle=True, random_state=semilla)
         particiones = divisor.split(np.zeros(len(y)), y.to_numpy())
@@ -96,7 +98,8 @@ def asignar_pliegues(y: pd.Series, grupos: pd.Series | None, semilla: int) -> pd
             raise ErrorValidacion("La columna de grupo y el objetivo deben tener el mismo índice")
         vacios = int(grupos.isna().sum())
         if vacios:
-            raise ErrorValidacion(f"La columna del curso «{grupos.name}» tiene valores vacíos en {vacios} filas.")
+            raise ErrorValidacion(f"La columna del curso «{grupos.name}» tiene valores vacíos en {vacios} filas; "
+                                  "complételos en el archivo o elija otra columna.")
         n_grupos = grupos.nunique()
         if n_grupos < K:
             raise ErrorValidacion(f"La columna del curso «{grupos.name}» tiene {n_grupos} valores distintos; la validación "

@@ -61,7 +61,8 @@ def test_validacion_con_grupo_y_cohorte_por_valores(cliente, conjunto):
     assert v["validacion"] == {"tipo": "agrupada_estratificada", "k": 5, "semilla": 42, "columna_grupo": "grupo",
                                "n_grupos": 8}
     assert v["cohorte_prueba"]["filas"] == v["filas_prueba"] and v["cohorte_prueba"]["semilla"] is None
-    assert "3 matrículas no tienen valor en la columna del retiro y no se usan." in v["avisos"]
+    assert "Hay 3 filas sin valor en la columna del retiro: no se usarán para entrenar." in v["avisos"]
+    assert v["resumen_texto"].startswith(f"Para entrenar hay {v['filas_entrenamiento']} matrículas de ")
     assert not any("Sin columna del curso" in a for a in v["avisos"])
 
 
@@ -82,7 +83,7 @@ def test_validacion_sin_grupo_avisa_y_cohorte_aleatoria(cliente, conjunto):
     ({"clase_positiva": "Suspenso"}, "El valor de retiro «Suspenso» no aparece en la columna del retiro."),
     ({"excluidas": ["dni"], "sensibles": ["edad"]}, "El archivo no tiene estas columnas: dni, edad."),
     ({"sensibles": ["objetivo"]}, "La columna que indica el retiro no puede ser también la del curso, ni estar marcada como «No usar» o «Sensible»."),
-    ({"excluidas": ["matricula", "x1", "x2", "nivel"]}, "No queda ningún dato para entrenar después de quitar las columnas marcadas."),
+    ({"excluidas": ["matricula", "x1", "x2", "nivel"]}, "No queda ningún dato para entrenar después de quitar las columnas marcadas. Desmarque alguna columna de «No usar»."),
     ({"columna_grupo": "cohorte", "cohorte_prueba": None},
      "La columna del curso «cohorte» tiene 3 valores distintos; la validación necesita al menos 5. Indique otra "
      "columna o ninguna."),
@@ -90,7 +91,7 @@ def test_validacion_sin_grupo_avisa_y_cohorte_aleatoria(cliente, conjunto):
      "Con columna del curso, el grupo reservado se elige por valores (cursos completos), no al azar, para que "
      "matrículas relacionadas no queden a ambos lados."),
     ({"cohorte_prueba": {"modo": "valores", "columna": "cohorte", "valores": ["2015B"]}},
-     "Ningún valor elegido para el grupo reservado aparece en «cohorte»."),
+     "Ningún valor elegido para el grupo reservado aparece en «cohorte». Elija otros valores."),
     ({"cohorte_prueba": {"modo": "valores", "columna": "cohorte", "valores": []}}, None),
     ({"presupuesto": "rapido"}, "La duración de la búsqueda debe ser «completo» o «demostracion»."),
     ({"excluidas": "matricula"}, "El campo «excluidas» debe ser una lista de nombres de columna."),
@@ -142,7 +143,8 @@ def test_una_sola_clase_en_entrenamiento(cliente):
     datos["objetivo"] = np.where(datos["cohorte"] == "2014J", "Retirado", "Aprobado")
     r = cliente.post("/api/experimentos/validacion", json=cuerpo(subir_conjunto(cliente, datos)))
     assert r.get_json() == {"error": "Entre las matrículas para entrenar, o todas son retiros o ninguna; se "
-                                     "necesitan de los dos tipos."}
+                                     "necesitan de los dos tipos. Compruebe la columna y el valor que indican el "
+                                     "retiro."}
 
 
 def test_crear_guarda_configuracion_efectiva_y_clave_de_cohorte(app, cliente, conjunto):

@@ -28,6 +28,7 @@ import { problemas } from './vocabulario';
  */
 
 const ESQUEMA: ValidacionExperimento = {
+  resumen_texto: F.API,
   filas_entrenamiento: 80, filas_prueba: 20, filas_sin_objetivo: 1, positivos_entrenamiento: 30,
   prevalencia_entrenamiento: 0.375, variables: { numericas: ['x1'], categoricas: [] },
   excluidas_automaticamente: [{ columna: 'g', motivo: F.API }],

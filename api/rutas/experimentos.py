@@ -66,6 +66,7 @@ def validacion():
         "filas_entrenamiento": len(p.y), "filas_prueba": len(p.filas_prueba),
         "filas_sin_objetivo": p.filas_sin_objetivo, "positivos_entrenamiento": int(p.y.sum()),
         "prevalencia_entrenamiento": float(p.y.mean()),
+        "resumen_texto": textos.texto_resumen_entrenamiento(len(p.y), p.n_grupos, float(p.y.mean())),
         "variables": {c: config["variables"][c] for c in ("numericas", "categoricas")},
         "excluidas_automaticamente": config["excluidas_automaticamente"],
         "validacion": {c: config["validacion"][c] for c in ("tipo", "k", "semilla", "columna_grupo", "n_grupos")},

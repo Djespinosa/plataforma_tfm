@@ -24,14 +24,16 @@
         <br /><span id="objetivo-ayuda" class="ayuda">{{ t.configuracion.objetivoAyuda }}</span>
       </p>
       @if (columnaObjetivo(); as obj) {
+        <p id="valores-retiro" class="ayuda">{{ valoresRetiro() }}</p>
         <p>
           <label for="clase-positiva">{{ t.configuracion.clasePositiva }}</label><br />
           @if (obj.valores_distintos > maxValores) {
             <input id="clase-positiva" type="text" formControlName="clasePositiva"
-                   aria-describedby="clase-positiva-ayuda clase-positiva-texto" />
+                   aria-describedby="valores-retiro clase-positiva-ayuda clase-positiva-texto" />
             <br /><span id="clase-positiva-texto" class="ayuda">{{ t.configuracion.clasePositivaTexto }}</span>
           } @else {
-            <select id="clase-positiva" formControlName="clasePositiva" aria-describedby="clase-positiva-ayuda">
+            <select id="clase-positiva" formControlName="clasePositiva"
+                    aria-describedby="valores-retiro clase-positiva-ayuda">
               <option value="">{{ t.configuracion.elegirValor }}</option>
               @for (v of obj.valores_frecuentes; track v.valor) {
                 <option [value]="v.valor">{{ v.valor }} ({{ miles(v.n) }})</option>
@@ -176,6 +178,7 @@
       <section aria-labelledby="esquema">
         <h2 id="esquema" tabindex="-1">{{ t.configuracion.esquema }}</h2>
         @let s = r.esquema;
+        <p>{{ s.resumen_texto }}</p>
         <dl class="datos">
           <dt>{{ t.configuracion.filasEntrenamiento }}</dt>
           <dd>{{ miles(s.filas_entrenamiento) }}</dd>

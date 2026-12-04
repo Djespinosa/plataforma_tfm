@@ -5,6 +5,8 @@ import io
 
 import pytest
 
+from api import textos
+
 CSV = "grupo,anio,edad,activo,y\ng1,2013,20,True,si\ng2,2014,,False,no\ng3,,31,True,no\ng4,2014,45,False,si\n"
 
 
@@ -34,6 +36,7 @@ def test_sube_guarda_y_resume_la_tabla(cliente, app):
     assert columnas["anio"]["valores_frecuentes"] == [{"valor": "2014", "n": 2}, {"valor": "2013", "n": 1}]
     assert columnas["anio"]["faltantes"] == 1 and columnas["anio"]["proporcion_faltantes"] == 0.25
     assert columnas["activo"]["valores_distintos"] == 2
+    assert cuerpo["resumen_texto"] == "El archivo tiene 4 filas y 5 columnas; 2 columnas tienen valores vacíos."
 
 
 def test_punto_y_coma_y_bom(cliente):
@@ -46,11 +49,36 @@ def test_avisos_de_identificador_vacia_y_constante(cliente):
     filas = "".join(f"id{i},,7,{i % 2}\n" for i in range(10))
     avisos = subir(cliente, "codigo,nada,fija,y\n" + filas).get_json()["avisos"]
     assert avisos == [
-        "La columna «codigo» parece un identificador; márquela como «No usar»: así se protege la privacidad y el modelo "
-        "no memoriza a estudiantes concretos.",
-        "La columna «nada» no tiene ningún valor.",
-        "La columna «fija» tiene el mismo valor en todas las filas; no aporta información al modelo.",
+        "La columna «codigo» parece un identificador; en el paso siguiente márquela como «No usar»: así se protege la "
+        "privacidad y el modelo no memoriza a estudiantes concretos.",
+        "La columna «nada» no tiene ningún valor; márquela como «No usar» en el paso siguiente.",
+        "La columna «fija» tiene el mismo valor en todas las filas; no aporta información al modelo y puede marcarla "
+        "como «No usar» en el paso siguiente.",
     ]
+
+
+def test_avisos_de_dato_del_final_del_curso_personal_e_identificador(cliente):
+    # B4: avisos, nunca bloqueo. Por el nombre (sin tildes ni mayúsculas, por palabras: «trabaja» no es «baja») y por
+    # los valores (correos); una numérica es identificador solo por el nombre.
+    filas = "".join(f"{i % 3},{i % 2},{i % 4},a{i}@x.es,{100 + i},{i % 5},{i % 2}\n" for i in range(10))
+    r = subir(cliente, "Nota_Final,fecha_baja,trabaja,contacto,Código_alumno,DNI,y\n" + filas)
+    assert r.status_code == 201
+    assert r.get_json()["avisos"] == [
+        textos.aviso_posterior("Nota_Final"), textos.aviso_posterior("fecha_baja"),
+        textos.aviso_dato_personal("contacto"), textos.aviso_identificador("Código_alumno"),
+        textos.aviso_dato_personal("DNI")]
+
+
+def test_coma_decimal_solo_con_punto_y_coma(cliente):
+    # U-3: con «;», una columna con todos los valores de la forma -12,5 se lee como número; con «,» no hay coma decimal
+    # posible, y «1.234,5» (miles con punto) sigue siendo texto.
+    r = subir(cliente, "nota;miles;y\n7,5;1.234,5;si\n-3;2.000,0;no\n;10,0;si\n")
+    columnas = {c["nombre"]: c for c in r.get_json()["columnas"]}
+    assert columnas["nota"]["tipo"] == "numerica"
+    assert [v["valor"] for v in columnas["nota"]["valores_frecuentes"]] == ["7.5", "-3"]
+    assert columnas["miles"]["tipo"] == "categorica"
+    assert r.get_json()["avisos"][-1] == ("La columna «nota» usa coma decimal y se ha leído como número; compruébelo "
+                                          "en la tabla.")
 
 
 def test_numerica_con_muchos_valores_no_es_identificador(cliente):
@@ -59,17 +87,18 @@ def test_numerica_con_muchos_valores_no_es_identificador(cliente):
 
 
 @pytest.mark.parametrize("contenido, codigo, mensaje", [
-    ("a,b\n".encode(), 422, "El archivo no tiene filas de datos."),
-    (b"", 422, "El archivo no tiene filas de datos."),
-    ("a,b,a\n1,2,3\n".encode(), 422, "Hay columnas con el mismo nombre: a."),
-    ("solo\n1\n2\n".encode(), 422, "Se necesitan al menos 2 columnas."),
-    ("año,b\n1,ñ\n".encode("latin-1"), 415, "El archivo debe ser un CSV en UTF-8 separado por comas o por punto y coma."),
-    ('a,b\n1,"2\n'.encode(), 415, "El archivo debe ser un CSV en UTF-8 separado por comas o por punto y coma."),
+    ("a,b\n".encode(), 422, textos.ERROR_SIN_FILAS),
+    (b"", 422, textos.ERROR_SIN_FILAS),
+    ("a,b,a\n1,2,3\n".encode(), 422, "Hay varias columnas con el mismo nombre: a. Cambie el nombre en el archivo para "
+                                     "que cada columna tenga uno distinto y súbalo de nuevo."),
+    ("solo\n1\n2\n".encode(), 422, textos.ERROR_POCAS_COLUMNAS),
+    ("año,b\n1,ñ\n".encode("latin-1"), 415, textos.ERROR_NO_CSV),
+    ('a,b\n1,"2\n'.encode(), 415, textos.ERROR_NO_CSV),
     # Un campo más en todas las filas: pandas desplazaría las columnas usando la primera como índice.
-    ("a,b\n1,2,3\n4,5,6\n".encode(), 415, "El archivo debe ser un CSV en UTF-8 separado por comas o por punto y coma."),
-    ("a,b\n0,2,3\n1,5,6\n".encode(), 415, "El archivo debe ser un CSV en UTF-8 separado por comas o por punto y coma."),
+    ("a,b\n1,2,3\n4,5,6\n".encode(), 415, textos.ERROR_NO_CSV),
+    ("a,b\n0,2,3\n1,5,6\n".encode(), 415, textos.ERROR_NO_CSV),
     # Con «;» final, el Sniffer no detecta el separador: se rechaza igual (una sola columna con «,»).
-    ("a;b\n1;2;\n4;5;\n".encode(), 422, "Se necesitan al menos 2 columnas."),
+    ("a;b\n1;2;\n4;5;\n".encode(), 422, textos.ERROR_POCAS_COLUMNAS),
 ])
 def test_archivos_no_validos(cliente, contenido, codigo, mensaje):
     r = subir(cliente, contenido)
@@ -88,7 +117,7 @@ def test_archivo_demasiado_grande(app, cliente):
     app.config["MAX_CONTENT_LENGTH"] = 1024
     r = subir(cliente, "a,b\n" + "1,2\n" * 1000)
     assert r.status_code == 413
-    assert r.get_json() == {"error": "El archivo supera el tamaño máximo de 50 MB."}
+    assert r.get_json() == {"error": textos.error_tamano_maximo(50)}
 
 
 def test_archivo_guardado_truncado_se_reescribe(cliente, app):

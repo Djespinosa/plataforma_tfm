@@ -462,6 +462,16 @@ const VALIDACIONES: Record<string, string> = {
   estratificada: 'estratificada',
 };
 
+/** Valores de la columna del retiro antes de elegir el que significa retiro (B4); «vacío» si hay filas sin valor. */
+export function textoValoresRetiro(columna: string, valores: string[], distintos: number, vacias: boolean): string {
+  const lista = [...valores, ...(distintos > valores.length ? ['…'] : []), ...(vacias ? ['vacío'] : [])];
+  const n = distintos + (vacias ? 1 : 0);
+  return (
+    `La columna «${columna}» tiene ${n} ${n === 1 ? 'valor distinto' : 'valores distintos'} (${lista.join(', ')}). ` +
+    'Elija abajo cuál significa que el estudiante se retiró.'
+  );
+}
+
 export function textoValidacion(tipo: string, k: number): string {
   return `validación cruzada en ${k} partes (${VALIDACIONES[tipo] ?? tipo})`;
 }

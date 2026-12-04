@@ -35,6 +35,7 @@
 @if (cargado(); as c) {
   <section aria-labelledby="archivo-cargado">
     <h2 id="archivo-cargado" tabindex="-1">{{ t.carga.cargado }}: {{ c.nombre_archivo }}</h2>
+    <p>{{ c.resumen_texto }}</p>
     <dl class="datos">
       <dt>{{ t.carga.filas }}</dt>
       <dd>{{ miles(c.n_filas) }}</dd>

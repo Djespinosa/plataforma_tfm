@@ -6,6 +6,8 @@ import csv
 import hashlib
 import io
 import os
+import re
+import unicodedata
 import uuid
 from collections import Counter
 from pathlib import Path
@@ -21,11 +23,15 @@ from automl.validacion import normalizar_valor
 MUESTRA_SEPARADOR = 64 * 1024
 MAX_VALORES_FRECUENTES = 20
 PROPORCION_IDENTIFICADOR = 0.5
+# U-3: coma decimal solo con separador «;» y si todos los valores de la columna tienen esta forma.
+COMA_DECIMAL = re.compile(r"^-?\d+(,\d+)?$")
+CORREO = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 
 
 def leer_csv(contenido: bytes) -> pd.DataFrame:
-    """CSV en UTF-8 (con o sin BOM), separado por «,» o «;» (detectado en los primeros 64 KB), decimal «.». Lanza
-    ErrorPlataforma 415 si no es un CSV así y 422 si no tiene filas, tiene columnas repetidas o menos de 2 columnas."""
+    """CSV en UTF-8 (con o sin BOM), separado por «,» o «;» (detectado en los primeros 64 KB), decimal «.»; con «;», una
+    columna de texto cuyos valores son todos números con coma decimal (U-3) se lee como numérica. Lanza ErrorPlataforma
+    415 si no es un CSV así y 422 si no tiene filas, tiene columnas repetidas o menos de 2 columnas."""
     try:
         texto = contenido.decode("utf-8-sig")
     except UnicodeDecodeError:
@@ -54,12 +60,49 @@ def leer_csv(contenido: bytes) -> pd.DataFrame:
         raise ErrorPlataforma(422, textos.ERROR_POCAS_COLUMNAS)
     if datos.empty:
         raise ErrorPlataforma(422, textos.ERROR_SIN_FILAS)
+    coma_decimal = []
+    if separador == ";":
+        for nombre in datos.columns:
+            valores = datos[nombre].dropna()
+            if (pd.api.types.is_object_dtype(datos[nombre]) or pd.api.types.is_string_dtype(datos[nombre])) \
+                    and len(valores) and valores.astype(str).str.fullmatch(COMA_DECIMAL).all():
+                datos[nombre] = pd.to_numeric(datos[nombre].str.replace(",", ".", regex=False))
+                coma_decimal.append(nombre)
+    datos.attrs["coma_decimal"] = coma_decimal
     return datos
+
+
+def _palabras(nombre: str) -> set[str]:
+    """Palabras del nombre de una columna en minúsculas y sin tildes («Nota_Final» → {"nota", "final"})."""
+    sin_tildes = unicodedata.normalize("NFKD", str(nombre)).encode("ascii", "ignore").decode()
+    return set(re.split(r"[^a-z0-9]+", sin_tildes.lower())) - {""}
+
+
+def _avisos_columna(nombre: str, serie: pd.Series, numerica: bool, distintos: int) -> list[str]:
+    """Avisos de la carga (B4) para una columna, sin bloquear nunca."""
+    if distintos == 0:
+        return [textos.aviso_columna_vacia(nombre)]
+    if distintos == 1:
+        return [textos.aviso_columna_constante(nombre)]
+    avisos = []
+    palabras = _palabras(nombre)
+    if palabras & textos.PALABRAS_POSTERIORES:
+        avisos.append(textos.aviso_posterior(nombre))
+    valores = serie.dropna()
+    correos = not numerica and valores.astype(str).str.fullmatch(CORREO).mean() > 0.5
+    if palabras & textos.PALABRAS_PERSONALES or correos:
+        avisos.append(textos.aviso_dato_personal(nombre))
+    elif palabras & textos.PALABRAS_IDENTIFICADOR or (not numerica and distintos > PROPORCION_IDENTIFICADOR * len(serie)):
+        avisos.append(textos.aviso_identificador(nombre))
+    return avisos
 
 
 def resumir_columnas(datos: pd.DataFrame) -> tuple[list[dict], list[str]]:
     """(columnas, avisos). Tipo «numerica» si pandas la lee como número (los booleanos no) y «categorica» en otro caso.
-    Los valores frecuentes van como texto normalizado (2014.0 → "2014"), el mismo con que se elige la cohorte de prueba."""
+    Los valores frecuentes van como texto normalizado (2014.0 → "2014"), el mismo con que se elige la cohorte de prueba.
+    Avisos (B4): columnas leídas con coma decimal (U-3), columna vacía o constante, nombre que sugiere un dato del final del curso, dato personal (por el nombre
+    o por valores con forma de correo) e identificador (por el nombre o por valores casi todos distintos en una de texto;
+    en una numérica, solo por el nombre: unos clics de un archivo pequeño también pueden ser todos distintos)."""
     columnas, avisos = [], []
     for nombre in datos.columns:
         serie = datos[nombre]
@@ -74,12 +117,9 @@ def resumir_columnas(datos: pd.DataFrame) -> tuple[list[dict], list[str]]:
             "valores_frecuentes": [{"valor": v, "n": int(n)}
                                    for v, n in frecuencias.head(MAX_VALORES_FRECUENTES).items()],
         })
-        if frecuencias.empty:
-            avisos.append(textos.aviso_columna_vacia(nombre))
-        elif len(frecuencias) == 1:
-            avisos.append(textos.aviso_columna_constante(nombre))
-        elif not numerica and len(frecuencias) > PROPORCION_IDENTIFICADOR * len(serie):
-            avisos.append(textos.aviso_identificador(nombre))
+        avisos += _avisos_columna(nombre, serie, numerica, len(frecuencias))
+    if datos.attrs.get("coma_decimal"):
+        avisos.append(textos.aviso_coma_decimal(datos.attrs["coma_decimal"]))
     return columnas, avisos
 
 

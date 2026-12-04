@@ -39,6 +39,8 @@ export interface Conjunto extends ConjuntoResumen {
   columnas: Columna[];
   avisos: string[];
   aviso_privacidad: string;
+  /** «El archivo tiene 1245 filas y 13 columnas; …» (B4). */
+  resumen_texto: string;
 }
 
 export type CohortePrueba = null | { modo: 'aleatoria' } | { modo: 'valores'; columna: string; valores: string[] };
@@ -76,6 +78,8 @@ export interface NombreVariable {
 
 /** POST /api/experimentos/validacion → 200 (esquema efectivo) */
 export interface ValidacionExperimento {
+  /** «Para entrenar hay 1245 matrículas de 6 cursos; el 18 % se retiró.» (B4). */
+  resumen_texto: string;
   filas_entrenamiento: number;
   filas_prueba: number;
   filas_sin_objetivo: number;

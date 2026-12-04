@@ -12,6 +12,7 @@ import pandas as pd
 import pytest
 
 import modelo_final
+from api import textos
 from api.servicios import explicaciones
 from api.tablas import Experimento, Explicacion, LotePrediccion, Modelo
 from automl import busqueda, explicacion, motor
@@ -98,15 +99,16 @@ def test_errores_de_prediccion(app, cliente, importados):
     assert subir(cliente, 99, tabla).get_json() == {"error": "No existe el modelo 99."}
     assert cliente.post(f"/api/modelos/{modelo.id}/predicciones").status_code == 400
     assert subir(cliente, modelo.id, tabla.drop(columns=["x1", "c"])).get_json() == {
-        "error": "Faltan columnas que el modelo necesita: x1, c."}
+        "error": "El archivo para estimar no trae las columnas «x1», «c», que el modelo necesita. Añádalas con el "
+                 "mismo nombre que tenían en el archivo de entrenamiento."}
     malo = tabla.astype({"x2": object})
     malo.loc[5, "x2"] = "abc"
     assert subir(cliente, modelo.id, malo).get_json() == {
-        "error": "La columna «x2» debe ser numérica (fila 6: «abc»)."}
+        "error": textos.error_no_numerica("x2", 6, "abc")}
     infinito = tabla.copy()
     infinito.loc[2, "x1"] = np.inf  # pandas lo lee como float inf: sklearn lo rechaza y JSONB no lo admite
     assert subir(cliente, modelo.id, infinito).get_json() == {
-        "error": "La columna «x1» debe ser numérica (fila 3: «inf»)."}
+        "error": textos.error_no_numerica("x1", 3, "inf")}
     assert subir(cliente, modelo.id, tabla, columna_id="dni").get_json() == {
         "error": "La columna identificadora «dni» no existe."}
     app.config["PLATAFORMA_MAX_FILAS_PREDICCION"] = 30

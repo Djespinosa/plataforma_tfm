@@ -13,17 +13,29 @@ ERROR_PETICION = "La petición no se ha podido atender."
 AVISO_PRIVACIDAD_CARGA = ("No suba datos personales identificables sin autorización. La plataforma no envía datos a "
                           "servicios externos.")
 ERROR_SIN_ARCHIVO = "No se ha recibido ningún archivo."
-ERROR_NO_CSV = "El archivo debe ser un CSV en UTF-8 separado por comas o por punto y coma."
-ERROR_SIN_FILAS = "El archivo no tiene filas de datos."
-ERROR_POCAS_COLUMNAS = "Se necesitan al menos 2 columnas."
+# B4: cada error o aviso dice qué pasa, dónde y qué hacer.
+GUIA_DATOS = "«Cómo preparar sus datos»"
+ERROR_NO_CSV = ("El archivo no se puede leer como CSV. Guárdelo como «CSV UTF-8», con las columnas separadas por comas o "
+                f"por punto y coma, y súbalo de nuevo; la guía {GUIA_DATOS} explica cómo hacerlo.")
+ERROR_SIN_FILAS = ("El archivo no tiene filas de datos debajo de la fila con los nombres de las columnas. Compruebe que ha "
+                   "elegido el archivo correcto.")
+ERROR_POCAS_COLUMNAS = ("Solo se ha encontrado una columna. Compruebe que las columnas están separadas por comas o por "
+                        "punto y coma; se necesitan al menos 2.")
+# Posible información posterior al momento de estimar, por el nombre de la columna (aviso, nunca bloqueo).
+PALABRAS_POSTERIORES = frozenset({"final", "resultado", "result", "baja", "unregistration"})
+# Posible dato personal por el nombre de la columna; también se avisa si la mayoría de los valores son correos.
+PALABRAS_PERSONALES = frozenset({"nombre", "nombres", "apellido", "apellidos", "name", "surname", "correo", "email",
+                                 "mail", "dni", "nif", "nie", "documento", "pasaporte", "telefono", "phone"})
+PALABRAS_IDENTIFICADOR = frozenset({"id", "codigo", "identificador"})
 
 
 def error_columnas_repetidas(nombres: list[str]) -> str:
-    return f"Hay columnas con el mismo nombre: {', '.join(nombres)}."
+    return (f"Hay varias columnas con el mismo nombre: {', '.join(nombres)}. Cambie el nombre en el archivo para que cada "
+            "columna tenga uno distinto y súbalo de nuevo.")
 
 
 def error_tamano_maximo(mb: int) -> str:
-    return f"El archivo supera el tamaño máximo de {mb} MB."
+    return f"El archivo supera el tamaño máximo de {mb} MB. Quite las columnas que no vaya a usar y súbalo de nuevo."
 
 
 def error_no_existe(recurso: str, id_: object) -> str:
@@ -31,16 +43,53 @@ def error_no_existe(recurso: str, id_: object) -> str:
 
 
 def aviso_identificador(columna: str) -> str:
-    return (f"La columna «{columna}» parece un identificador; márquela como «No usar»: así se protege la privacidad y el "
-            "modelo no memoriza a estudiantes concretos.")
+    return (f"La columna «{columna}» parece un identificador; en el paso siguiente márquela como «No usar»: así se "
+            "protege la privacidad y el modelo no memoriza a estudiantes concretos.")
+
+
+def aviso_dato_personal(columna: str) -> str:
+    return (f"La columna «{columna}» parece contener datos personales (nombres, correos o documentos de identidad). La "
+            "plataforma no los necesita: lo más prudente es quitarla del archivo y subirlo de nuevo; si no, márquela como "
+            "«No usar» en el paso siguiente.")
+
+
+def aviso_posterior(columna: str) -> str:
+    return (f"El nombre de la columna «{columna}» sugiere un dato que solo se conoce al final del curso (resultado final, "
+            "baja…). Si es así y no es la columna del retiro, márquela como «No usar» en el paso siguiente: en la semana "
+            f"del curso en que se estima, ese dato todavía no existe. Lo explica la guía {GUIA_DATOS}.")
+
+
+def aviso_coma_decimal(columnas: list[str]) -> str:
+    nombres = ", ".join(f"«{c}»" for c in columnas)
+    if len(columnas) == 1:
+        return f"La columna {nombres} usa coma decimal y se ha leído como número; compruébelo en la tabla."
+    return f"Las columnas {nombres} usan coma decimal y se han leído como números; compruébelo en la tabla."
 
 
 def aviso_columna_vacia(columna: str) -> str:
-    return f"La columna «{columna}» no tiene ningún valor."
+    return f"La columna «{columna}» no tiene ningún valor; márquela como «No usar» en el paso siguiente."
 
 
 def aviso_columna_constante(columna: str) -> str:
-    return f"La columna «{columna}» tiene el mismo valor en todas las filas; no aporta información al modelo."
+    return (f"La columna «{columna}» tiene el mismo valor en todas las filas; no aporta información al modelo y puede "
+            "marcarla como «No usar» en el paso siguiente.")
+
+
+def texto_resumen_carga(n_filas: int, n_columnas: int, n_con_vacios: int) -> str:
+    """Frase antes de la tabla de columnas (B4); el retiro y los cursos se resumen al configurar (texto_resumen_entrenamiento)."""
+    filas = "1 fila" if n_filas == 1 else f"{miles(n_filas)} filas"
+    vacios = ("ninguna columna tiene valores vacíos" if not n_con_vacios else
+              "1 columna tiene valores vacíos" if n_con_vacios == 1 else f"{n_con_vacios} columnas tienen valores vacíos")
+    return f"El archivo tiene {filas} y {n_columnas} columnas; {vacios}."
+
+
+def texto_resumen_entrenamiento(n: int, n_grupos: int | None, prevalencia: float) -> str:
+    """«Para entrenar hay 1245 matrículas de 6 cursos; el 18 % se retiró.» Solo con las filas de entrenamiento: el grupo
+    reservado no se describe antes de la comprobación final."""
+    porcentaje = round(100 * prevalencia)
+    cifra = "menos del 1 %" if prevalencia and not porcentaje else f"el {porcentaje} %"
+    cursos = "" if n_grupos is None else (" de 1 curso" if n_grupos == 1 else f" de {miles(n_grupos)} cursos")
+    return f"Para entrenar hay {miles(n)} matrículas{cursos}; {cifra} se retiró."
 
 
 # Resultados (§4, §4.3)
@@ -106,11 +155,6 @@ def error_ya_evaluado(fecha: str) -> str:
 
 def coma(valor: float, decimales: int = 2) -> str:
     return f"{valor:.{decimales}f}".replace(".", ",")
-
-
-def miles(n: int) -> str:
-    """Entero con espacio de miles a partir de 10 000, como formato.miles de la interfaz."""
-    return f"{n:,}".replace(",", " ") if n >= 10000 else str(n)
 
 
 def nombre_modelo(modelo: str) -> str:
@@ -222,11 +266,17 @@ def error_max_filas(n: int, maximo: int) -> str:
 
 
 def error_faltan_columnas(columnas: list[str]) -> str:
-    return f"Faltan columnas que el modelo necesita: {', '.join(columnas)}."
+    nombres = ", ".join(f"«{c}»" for c in columnas)
+    if len(columnas) == 1:
+        return (f"El archivo para estimar no trae la columna {nombres}, que el modelo necesita. Añádala con el mismo "
+                "nombre que tenía en el archivo de entrenamiento.")
+    return (f"El archivo para estimar no trae las columnas {nombres}, que el modelo necesita. Añádalas con el mismo "
+            "nombre que tenían en el archivo de entrenamiento.")
 
 
 def error_no_numerica(columna: str, fila: int, valor: str) -> str:
-    return f"La columna «{columna}» debe ser numérica (fila {fila}: «{valor}»)."
+    return (f"La columna «{columna}» debe tener números, pero en la fila {fila} (sin contar la de los nombres de las "
+            f"columnas) hay «{valor}». Corrija ese valor o deje la celda vacía, y suba el archivo de nuevo.")
 
 
 def error_columna_id(columna: str) -> str:
@@ -303,7 +353,8 @@ def fuente_global(n_filas: int) -> str:
 # Configuración y entrenamiento (RF-02, RF-03, §4.2 y §5)
 ERROR_JSON = "La petición no es JSON válido."
 ERROR_PRESUPUESTO = "La duración de la búsqueda debe ser «completo» o «demostracion»."
-ERROR_SIN_VARIABLES = "No queda ningún dato para entrenar después de quitar las columnas marcadas."
+ERROR_SIN_VARIABLES = ("No queda ningún dato para entrenar después de quitar las columnas marcadas. Desmarque alguna "
+                       "columna de «No usar».")
 ERROR_OBJETIVO_EXCLUIDO = ("La columna que indica el retiro no puede ser también la del curso, ni estar marcada como "
                            "«No usar» o «Sensible».")
 ERROR_COHORTE = ("El grupo reservado debe ser {\"modo\": \"aleatoria\"} o {\"modo\": \"valores\", \"columna\": …, "
@@ -364,7 +415,9 @@ def error_columnas_desconocidas(columnas: list[str]) -> str:
 
 
 def aviso_sin_objetivo(n: int) -> str:
-    return f"{miles(n)} matrículas no tienen valor en la columna del retiro y no se usan."
+    if n == 1:
+        return "Hay 1 fila sin valor en la columna del retiro: no se usará para entrenar."
+    return f"Hay {miles(n)} filas sin valor en la columna del retiro: no se usarán para entrenar."
 
 
 def aviso_excluida(columna: str, motivo: str) -> str:

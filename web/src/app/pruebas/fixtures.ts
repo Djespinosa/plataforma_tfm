@@ -147,7 +147,7 @@ export const CONJUNTOS: ConjuntoResumen[] = [
 ];
 
 export const CONJUNTO: Conjunto = {
-  ...CONJUNTOS[0], sha256: 'f00', aviso_privacidad: API, avisos: [API],
+  ...CONJUNTOS[0], sha256: 'f00', aviso_privacidad: API, avisos: [API], resumen_texto: API,
   columnas: [
     { nombre: 'y', tipo: 'categorica', faltantes: 0, proporcion_faltantes: 0, valores_distintos: 2,
       valores_frecuentes: [{ valor: 'p', n: 60 }, { valor: 'q', n: 40 }] },

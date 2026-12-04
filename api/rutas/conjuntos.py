@@ -18,6 +18,8 @@ bp = Blueprint("conjuntos", __name__, url_prefix="/api")
 def _resumen(c: ConjuntoDatos) -> dict:
     return {"id": c.id, "nombre_archivo": c.nombre_archivo, "momento": c.momento, "sha256": c.sha256,
             "n_filas": c.n_filas, "n_columnas": c.n_columnas, "columnas": c.columnas, "avisos": c.avisos,
+            "resumen_texto": textos.texto_resumen_carga(c.n_filas, c.n_columnas,
+                                                        sum(1 for col in c.columnas if col["faltantes"])),
             "aviso_privacidad": textos.AVISO_PRIVACIDAD_CARGA, "creado_en": fecha_iso(c.creado_en)}
 
 

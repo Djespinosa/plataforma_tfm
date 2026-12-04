@@ -207,7 +207,8 @@ Toda respuesta de resultados (evaluación, predicciones, explicaciones) incluye 
 ### 4.1 Conjuntos de datos (RF-01, M)
 
 `POST /api/conjuntos` — multipart: `archivo` (CSV), `momento` (opcional). → **201**
-`{id, nombre_archivo, momento, sha256, n_filas, n_columnas, columnas: [...], avisos: [...], aviso_privacidad}`.
+`{id, nombre_archivo, momento, sha256, n_filas, n_columnas, columnas: [...], avisos: [...], aviso_privacidad,
+resumen_texto}` (`resumen_texto` y avisos de la carga desde B4: §14.3).
 
 - Lectura: UTF-8 (con o sin BOM), separador «,» o «;» detectado en los primeros 64 KB (`csv.Sniffer` restringido a esos
   dos), decimal «.», vacíos estándar de pandas. Tipo: numérica si pandas la lee como número; categórica en otro caso
@@ -1034,15 +1035,28 @@ estudiante se retiró, grupo reservado para la comprobación final, semana del c
 
 ### 14.3 Lectura del CSV y avisos de la carga (B4, U-3)
 
-- U-3 en `tablas_csv.leer_csv` (también lo usa la estimación): con «;», las columnas cuyos valores no vacíos cumplen
-  `^-?\d+(,\d+)?$` se leen como número con coma decimal; sin millares. Aviso con las columnas interpretadas.
-- Avisos nuevos (nunca bloquean): posible fuga por el nombre de la columna (`final`, `resultado`, `baja`, `nota_final`,
-  `unregistration`, `final_result`…), posible identificador (todos los valores distintos, también numéricos) y posible
-  dato personal por el nombre (nombre, apellido, correo, email, documento, dni, teléfono) o por valores con forma de
-  correo. Cada aviso dice qué pasa, dónde y qué hacer, y remite a la guía.
-- Resumen: al cargar, «N filas y M columnas»; en `/validacion`, con la columna del retiro y la de grupo ya elegidas,
-  `resumen_texto` («1245 estudiantes de 6 cursos; el 18 % se retiró») y los avisos de la columna del retiro (valores
-  distintos, filas sin valor que no se usarán).
+- U-3 en `tablas_csv.leer_csv` (también lo usan la estimación y el entrenamiento): con «;», las columnas de texto cuyos
+  valores no vacíos cumplen todos `^-?\d+(,\d+)?$` se leen como número con coma decimal; sin millares («1.234,5» sigue
+  siendo texto). Las columnas interpretadas quedan en `datos.attrs["coma_decimal"]` y la carga avisa
+  (`aviso_coma_decimal`). Un CSV con «;» y coma decimal subido antes de B4 se leía como categórico: un modelo entrenado
+  así lo leería ahora como número (no hay ninguno en las evidencias; los CSV de OULAD van con «,»).
+- Avisos de la carga (`tablas_csv._avisos_columna`, nunca bloquean): vacía o constante (no se evalúa nada más); nombre
+  que sugiere un dato del final del curso (`textos.PALABRAS_POSTERIORES`: final, resultado, result, baja,
+  unregistration, por palabras del nombre en minúsculas y sin tildes, así «trabaja» no avisa); dato personal por el
+  nombre (`PALABRAS_PERSONALES`) o porque más de la mitad de los valores tienen forma de correo; identificador por el
+  nombre (`id`, `codigo`, `identificador`) o por > 50 % de valores distintos en una categórica; en una numérica solo por
+  el nombre, porque en un archivo pequeño unos clics también pueden ser todos distintos (si es personal, solo ese
+  aviso). Cada aviso dice qué pasa, dónde y qué hacer; el de dato
+  del final del curso remite a la guía «Cómo preparar sus datos» (B3).
+- Errores reescritos con qué hacer: CSV ilegible, sin filas, una sola columna, columnas repetidas, tamaño máximo, columna
+  no numérica (fila sin contar la de los nombres), columnas que faltan en el archivo para estimar, sin variables, y las
+  cadenas de `ml/automl/validacion.py` que no lo decían (U-2).
+- Resúmenes en una frase: al cargar, `resumen_texto` = «El archivo tiene N filas y M columnas; K columnas tienen valores
+  vacíos.» (aún no se sabe qué columna es el retiro); en `/validacion`, `resumen_texto` = «Para entrenar hay N matrículas
+  de G cursos; el P % se retiró.», solo con las filas de entrenamiento, para no describir el grupo reservado antes de la
+  comprobación final. La interfaz muestra, al elegir la columna del retiro, sus valores distintos en una frase
+  (`textoValoresRetiro`, con «vacío» si hay filas sin valor), y `/validacion` avisa de las filas sin valor en el retiro
+  («Hay 37 filas sin valor en la columna del retiro: no se usarán para entrenar.»).
 
 ### 14.4 Ficha de evaluación, lista y explicación en frases (B6, B7, U-4, U-5, U-8)
 

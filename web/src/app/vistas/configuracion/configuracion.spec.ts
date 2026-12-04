@@ -14,7 +14,7 @@ function columna(nombre: string, tipo: Columna['tipo'], valores: string[] = [], 
 
 const CONJUNTO: Conjunto = {
   id: 3, nombre_archivo: 'datos.csv', momento: 'semana 4', n_filas: 12000, n_columnas: 5, sha256: 'abc',
-  creado_en: '2026-11-03T10:00:00+00:00', aviso_privacidad: 'aviso', avisos: [],
+  creado_en: '2026-11-03T10:00:00+00:00', aviso_privacidad: 'aviso', avisos: [], resumen_texto: 'resumen',
   columnas: [
     columna('resultado', 'categorica', ['Pass', 'Withdrawn']),
     columna('cohorte', 'categorica', ['2013B', '2013J', '2014B']),
@@ -25,6 +25,7 @@ const CONJUNTO: Conjunto = {
 };
 
 const ESQUEMA: ValidacionExperimento = {
+  resumen_texto: 'resumen del entrenamiento de la API',
   filas_entrenamiento: 9000, filas_prueba: 3000, filas_sin_objetivo: 0, positivos_entrenamiento: 2700,
   prevalencia_entrenamiento: 0.3, variables: { numericas: ['clics'], categoricas: [] },
   excluidas_automaticamente: [{ columna: 'cohorte', motivo: 'motivo de la API' }],
@@ -78,6 +79,10 @@ describe('Configuracion', () => {
     await elegir('#objetivo', 'resultado');
     expect([...html.querySelectorAll('#clase-positiva option')].map((o) => o.textContent?.trim()))
       .toEqual([TEXTOS.configuracion.elegirValor, 'Pass (100)', 'Withdrawn (99)']);
+    // B4: los valores de la columna del retiro, en una frase antes de elegir el que significa retiro.
+    expect(html.querySelector('#valores-retiro')?.textContent?.trim()).toBe(
+      'La columna «resultado» tiene 2 valores distintos (Pass, Withdrawn). Elija abajo cuál significa que el ' +
+        'estudiante se retiró.');
     expect(fila('resultado')).toBeUndefined(); // la objetivo no aparece entre las variables
     await elegir('#clase-positiva', 'Withdrawn');
     await elegir('#columna-grupo', 'cohorte');
@@ -108,7 +113,7 @@ describe('Configuracion', () => {
     expect(document.activeElement?.id).toBe('esquema');
 
     const texto = (html.textContent ?? '').replace(/\s+/g, ' ');
-    for (const t of ['9000', '2700 (30,0 %)', 'cohorte: motivo de la API', 'aviso de demostración de la API',
+    for (const t of ['resumen del entrenamiento de la API', '9000', '2700 (30,0 %)', 'cohorte: motivo de la API', 'aviso de demostración de la API',
       'validación cruzada en 5 partes (agrupada por curso y estratificada) · cohorte (3 cursos)',
       'método de la API · cohorte: 2014B · 3000 matrículas', '5 configuraciones probadas por tipo de modelo',
       '200 remuestreos para los intervalos (bootstrap)']) {

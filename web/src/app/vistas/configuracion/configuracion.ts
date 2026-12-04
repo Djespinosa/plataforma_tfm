@@ -21,7 +21,7 @@ import { ExperimentosService } from '../../api/experimentos.service';
 import { Columna, Conjunto, CuerpoExperimento, ValidacionExperimento } from '../../api/tipos';
 import { Aviso } from '../../comun/aviso';
 import { miles, porcentaje1 } from '../../formato';
-import { TEXTOS, nombreModelo, textoValidacion } from '../../textos';
+import { TEXTOS, nombreModelo, textoValidacion, textoValoresRetiro } from '../../textos';
 
 /** Con más valores distintos, la clase positiva se escribe (la API solo da los 20 más frecuentes). */
 const MAX_VALORES_LISTADOS = 20;
@@ -70,6 +70,12 @@ export class Configuracion implements OnInit {
     (this.datos()?.columnas ?? []).filter((c) => c.nombre !== this.valor().objetivo));
 
   protected readonly columnaObjetivo = computed(() => this.columna(this.valor().objetivo));
+  protected readonly valoresRetiro = computed(() => {
+    const c = this.columnaObjetivo();
+    return c
+      ? textoValoresRetiro(c.nombre, c.valores_frecuentes.map((v) => v.valor), c.valores_distintos, c.faltantes > 0)
+      : '';
+  });
   protected readonly columnaCohorte = computed(() => this.columna(this.valor().cohorteColumna));
 
   /** Cuerpo de la petición con los valores actuales del formulario (docs/diseno-api.md §4.2). */
