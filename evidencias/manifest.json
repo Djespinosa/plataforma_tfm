@@ -1,6 +1,6 @@
 {
-  "generado": "2026-12-04T18:19:26",
-  "commit": "7faa03c",
+  "generado": "2026-12-04T18:21:41",
+  "commit": "8482b8c",
   "experimentos": [
     "experimentos/exp-2026-10-05-01.json",
     "experimentos/exp-2026-10-05-02.json",
@@ -775,6 +775,12 @@
       "descripcion": "No regresión frente a ux-2026-12-03-02",
       "informe": "ux-2026-12-04-02",
       "commit": "7faa03c"
+    },
+    {
+      "archivo": "usabilidad/final/ux-2026-12-04-03_sin_2014j.json",
+      "descripcion": "Comprobación de que los CSV usados no tienen filas de 2014J",
+      "informe": "ux-2026-12-04-03",
+      "commit": "8482b8c"
     }
   ]
 }
