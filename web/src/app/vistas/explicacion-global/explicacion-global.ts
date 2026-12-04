@@ -7,6 +7,7 @@ import { ErrorLegible, leerError } from '../../api/errores';
 import { ModelosService } from '../../api/modelos.service';
 import { ExplicacionGlobal as RespuestaGlobal, ModeloDetalle } from '../../api/tipos';
 import { Aviso } from '../../comun/aviso';
+import { Termino } from '../../comun/termino';
 import { Barra, GraficoBarras } from '../../comun/grafico-barras';
 import { PieDecision } from '../../comun/pie-decision';
 import { decimal } from '../../formato';
@@ -17,7 +18,7 @@ const EN_RESUMEN = 15;
 
 @Component({
   selector: 'app-explicacion-global',
-  imports: [RouterLink, Aviso, GraficoBarras, PieDecision],
+  imports: [RouterLink, Aviso, GraficoBarras, PieDecision, Termino],
   templateUrl: './explicacion-global.html',
 })
 export class ExplicacionGlobal implements OnInit {

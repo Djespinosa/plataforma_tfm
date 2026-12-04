@@ -484,6 +484,8 @@ export const TEXTOS = {
   ayuda: {
     navegacion: 'Ayuda',
     guia: 'Cómo preparar sus datos',
+    glosario: 'Glosario',
+    queHace: 'Qué hace y qué no hace la plataforma',
     antesDeCargar: 'Antes de preparar el archivo, lea la guía',
   },
   guia: {
@@ -592,6 +594,131 @@ export const TEXTOS = {
       'el archivo para estimar tiene las mismas columnas, con los mismos nombres, que el de entrenar.',
     ],
   },
+  glosario: {
+    titulo: 'Glosario',
+    introduccion:
+      'Los términos que usa la plataforma, en el orden en que aparecen al trabajar con ella. Junto a cada uno, en las ' +
+      'vistas, el botón «?» muestra esta misma definición.',
+    enEstaPagina: 'Términos de esta página:',
+    queSignifica: 'Qué significa',
+    verEnGlosario: 'Ver en el glosario',
+    terminos: {
+      probabilidad: {
+        termino: 'probabilidad estimada',
+        definicion:
+          'Lo que el modelo calcula para un estudiante a partir de los datos de cursos anteriores, de 0 a 100 %. Es una ' +
+          'estimación, no una certeza: si el modelo está bien calibrado, de cada 10 estudiantes con una estimación del ' +
+          '30 % se retiran aproximadamente 3.',
+      },
+      umbral: {
+        termino: 'umbral de alerta',
+        definicion:
+          'La probabilidad estimada a partir de la cual se marca a un estudiante para seguimiento. Se fijó al entrenar ' +
+          'el modelo, con los cursos anteriores, para que quedara marcado al menos el 70 % de los estudiantes que se ' +
+          'retiraron.',
+      },
+      marcado: {
+        termino: 'marcado para seguimiento',
+        definicion:
+          'Estudiante cuya probabilidad estimada alcanza el umbral de alerta. No es un diagnóstico ni una decisión: ' +
+          'qué hacer, si algo, lo decide el personal académico.',
+      },
+      sensibilidad: {
+        termino: 'sensibilidad',
+        definicion:
+          'De los estudiantes que se retiraron, la proporción que el modelo habría marcado para seguimiento. Con una ' +
+          'sensibilidad del 70 %, se habría marcado a unos 7 de cada 10.',
+      },
+      precision: {
+        termino: 'precisión',
+        definicion: 'De los estudiantes marcados para seguimiento, la proporción que se retiró.',
+      },
+      tasaAlerta: {
+        termino: 'tasa de alerta',
+        definicion: 'La proporción de todos los estudiantes que quedan marcados para seguimiento.',
+      },
+      calibracion: {
+        termino: 'calibración',
+        definicion:
+          'Hasta qué punto la probabilidad estimada coincide con lo que ocurrió: si el modelo está bien calibrado, de ' +
+          'los estudiantes con una estimación del 30 % se retiran aproximadamente 3 de cada 10. La curva de calibración ' +
+          'lo muestra por tramos.',
+      },
+      rocAuc: {
+        termino: 'ROC-AUC',
+        definicion:
+          'Mide lo bien que el modelo ordena a los estudiantes: la probabilidad de que, tomando al azar uno que se ' +
+          'retiró y otro que no, el primero tenga una estimación más alta. 0,5 equivale a ordenar al azar y 1, a ' +
+          'ordenar sin ningún error.',
+      },
+      contribucion: {
+        termino: 'contribución de una variable',
+        definicion:
+          'Cuánto eleva o reduce un dato la estimación del modelo para un estudiante, comparado con un estudiante ' +
+          'medio. Describe cómo calcula el modelo; no indica qué lleva a un estudiante a retirarse.',
+      },
+      explicacionGlobal: {
+        termino: 'explicación global',
+        definicion:
+          'Los datos que más contribuyen, en conjunto, a las estimaciones del modelo con los cursos usados para entrenar.',
+      },
+      explicacionLocal: {
+        termino: 'explicación local',
+        definicion: 'Los datos que más elevan o reducen la estimación del modelo para un estudiante concreto.',
+      },
+      validacion: {
+        termino: 'validación con cursos anteriores',
+        definicion:
+          'La forma de comprobar el modelo sin datos nuevos: se entrena varias veces, dejando aparte cada vez una parte ' +
+          'de los cursos, y se mide cómo estima en esa parte, que no ha visto. Las cifras de la evaluación proceden de ' +
+          'aquí, no de un curso nuevo.',
+      },
+      comprobacionFinal: {
+        termino: 'comprobación final',
+        definicion:
+          'Una medición única con un grupo de matrículas apartado antes de entrenar (el grupo reservado). Se hace una ' +
+          'sola vez, al final, y no sirve para cambiar el modelo.',
+      },
+      fuga: {
+        termino: 'fuga de información',
+        definicion:
+          'Incluir en los datos algo que solo se sabe después de la semana del curso en que se estima, como la nota ' +
+          'final o la fecha de baja. Hace que el modelo parezca mucho mejor de lo que es.',
+      },
+      sensible: {
+        termino: 'variable sensible',
+        definicion:
+          'Un dato personal como el sexo, la edad, la discapacidad o el nivel socioeconómico. La plataforma no lo usa ' +
+          'para estimar; sirve para revisar si el modelo funciona igual en los distintos subgrupos.',
+      },
+      desplegado: {
+        termino: 'modelo desplegado',
+        definicion:
+          'El modelo que la plataforma usa para estimar, elegido entre los probados al entrenar: el que mejor ordena a ' +
+          'los estudiantes o, si los más complejos no son claramente mejores, el más sencillo.',
+      },
+    },
+  },
+  queHace: {
+    titulo: 'Qué hace y qué no hace la plataforma',
+    hace: 'Qué hace',
+    puntosHace: [
+      'Estima la probabilidad de que cada estudiante se retire, con un modelo entrenado con cursos anteriores.',
+      'Marca para seguimiento a quien alcanza el umbral de alerta del modelo.',
+      'Explica qué datos elevan o reducen cada estimación y cuáles pesan más en el modelo.',
+      'Muestra cómo funcionó el modelo con los cursos usados para entrenar, con sus limitaciones.',
+    ],
+    noHace: 'Qué no hace',
+    puntosNoHace: [
+      'No decide: la decisión corresponde siempre al personal académico.',
+      'No diagnostica ni etiqueta a nadie: una probabilidad estimada no es una certeza y puede equivocarse.',
+      'No propone actuaciones.',
+      'No envía datos fuera del equipo: todo se calcula en él, sin servicios externos.',
+      'Las contribuciones de los datos describen cómo calcula el modelo; no indican qué lleva a un estudiante a ' +
+        'retirarse.',
+      'No tiene usuarios ni contraseñas: está pensada para usarse en el propio equipo.',
+    ],
+  },
   noEncontrada: {
     titulo: 'Página no encontrada',
     texto: 'La dirección no corresponde a ninguna vista de la plataforma.',
@@ -631,6 +758,8 @@ export function textosLimites(l: {
       'matrículas y retiros, más estables son.',
   ];
 }
+
+export type ClaveGlosario = keyof (typeof TEXTOS)['glosario']['terminos'];
 
 export function nombreModelo(modelo: string): string {
   return NOMBRES_MODELOS[modelo] ?? modelo;

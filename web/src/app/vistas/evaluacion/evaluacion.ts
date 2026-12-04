@@ -26,6 +26,7 @@ import {
   FilaMetricas,
 } from '../../api/tipos';
 import { Aviso } from '../../comun/aviso';
+import { Termino } from '../../comun/termino';
 import { GraficoCalibracion } from '../../comun/grafico-calibracion';
 import { PieDecision } from '../../comun/pie-decision';
 import { decimal, fecha, intervalo, miles, pValor, porcentaje1, puntos } from '../../formato';
@@ -33,7 +34,7 @@ import { TEXTOS, nombreModelo, textoValidacion } from '../../textos';
 
 @Component({
   selector: 'app-evaluacion',
-  imports: [KeyValuePipe, RouterLink, Aviso, GraficoCalibracion, PieDecision],
+  imports: [KeyValuePipe, RouterLink, Aviso, GraficoCalibracion, PieDecision, Termino],
   templateUrl: './evaluacion.html',
 })
 export class Evaluacion implements OnInit {

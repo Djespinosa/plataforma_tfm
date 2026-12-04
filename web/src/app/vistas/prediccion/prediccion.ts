@@ -9,11 +9,12 @@ import { ModelosService } from '../../api/modelos.service';
 import { PrediccionesService } from '../../api/predicciones.service';
 import { ExperimentoDetalle, ModeloDetalle } from '../../api/tipos';
 import { Aviso } from '../../comun/aviso';
+import { Termino } from '../../comun/termino';
 import { TEXTOS, nombreModelo } from '../../textos';
 
 @Component({
   selector: 'app-prediccion',
-  imports: [RouterLink, Aviso],
+  imports: [RouterLink, Aviso, Termino],
   templateUrl: './prediccion.html',
 })
 export class Prediccion implements OnInit {

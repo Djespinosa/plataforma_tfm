@@ -3,6 +3,11 @@
 @if (error(); as e) {
   <app-aviso tipo="error"><p>{{ e.mensaje }}</p></app-aviso>
 } @else if (respuesta(); as r) {
+  <p class="terminos">{{ t.glosario.enEstaPagina }}
+    <app-termino clave="explicacionGlobal" />
+    <app-termino clave="contribucion" />
+    <app-termino clave="desplegado" />
+  </p>
   @if (detalle(); as m) {
     <dl class="datos">
       <dt>{{ t.explicacionGlobal.modelo }}</dt>

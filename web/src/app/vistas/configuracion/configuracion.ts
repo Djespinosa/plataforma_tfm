@@ -20,6 +20,7 @@ import { ErrorLegible, leerError } from '../../api/errores';
 import { ExperimentosService } from '../../api/experimentos.service';
 import { Columna, Conjunto, CuerpoExperimento, ValidacionExperimento } from '../../api/tipos';
 import { Aviso } from '../../comun/aviso';
+import { Termino } from '../../comun/termino';
 import { miles, porcentaje1 } from '../../formato';
 import { TEXTOS, nombreModelo, textoValidacion, textoValoresRetiro } from '../../textos';
 
@@ -28,7 +29,7 @@ const MAX_VALORES_LISTADOS = 20;
 
 @Component({
   selector: 'app-configuracion',
-  imports: [ReactiveFormsModule, Aviso],
+  imports: [ReactiveFormsModule, Aviso, Termino],
   templateUrl: './configuracion.html',
 })
 export class Configuracion implements OnInit {

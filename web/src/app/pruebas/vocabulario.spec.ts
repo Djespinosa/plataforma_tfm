@@ -10,6 +10,7 @@ import { Configuracion } from '../vistas/configuracion/configuracion';
 import { Evaluacion } from '../vistas/evaluacion/evaluacion';
 import { ExplicacionGlobal } from '../vistas/explicacion-global/explicacion-global';
 import { ExplicacionLocal } from '../vistas/explicacion-local/explicacion-local';
+import { Glosario } from '../vistas/glosario/glosario';
 import { Guia } from '../vistas/guia/guia';
 import { Historial } from '../vistas/historial/historial';
 import { Inicio } from '../vistas/inicio/inicio';
@@ -17,6 +18,7 @@ import { Lote } from '../vistas/lote/lote';
 import { Modelos } from '../vistas/modelos/modelos';
 import { NoEncontrada } from '../vistas/no-encontrada/no-encontrada';
 import { Prediccion } from '../vistas/prediccion/prediccion';
+import { QueHace } from '../vistas/que-hace/que-hace';
 import { Seguimiento } from '../vistas/seguimiento/seguimiento';
 import * as F from './fixtures';
 import { problemas } from './vocabulario';
@@ -95,6 +97,8 @@ describe('vocabulario renderizado', () => {
   const casos: [string, Type<unknown>, Record<string, string>][] = [
     ['inicio', Inicio, {}],
     ['guía de datos', Guia, {}],
+    ['glosario', Glosario, {}],
+    ['qué hace', QueHace, {}],
     ['modelos', Modelos, {}],
     ['estimación', Prediccion, { modelo: '2' }],
     ['lote', Lote, { lote: '7' }],

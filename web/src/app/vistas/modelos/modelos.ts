@@ -6,12 +6,13 @@ import { ErrorLegible, leerError } from '../../api/errores';
 import { ModelosService } from '../../api/modelos.service';
 import { Modelo } from '../../api/tipos';
 import { Aviso } from '../../comun/aviso';
+import { Termino } from '../../comun/termino';
 import { porcentaje1 } from '../../formato';
 import { TEXTOS, nombreModelo } from '../../textos';
 
 @Component({
   selector: 'app-modelos',
-  imports: [RouterLink, Aviso],
+  imports: [RouterLink, Aviso, Termino],
   templateUrl: './modelos.html',
 })
 export class Modelos {

@@ -6,6 +6,7 @@ import { ErrorLegible, leerError } from '../../api/errores';
 import { PrediccionesService } from '../../api/predicciones.service';
 import { ExplicacionLocal as RespuestaLocal } from '../../api/tipos';
 import { Aviso } from '../../comun/aviso';
+import { Termino } from '../../comun/termino';
 import { Barra, GraficoBarras } from '../../comun/grafico-barras';
 import { PieDecision } from '../../comun/pie-decision';
 import { contribucion, decimal, probabilidad as formatoProbabilidad } from '../../formato';
@@ -13,7 +14,7 @@ import { TEXTOS, textoProbabilidad, textoResto } from '../../textos';
 
 @Component({
   selector: 'app-explicacion-local',
-  imports: [RouterLink, Aviso, GraficoBarras, PieDecision],
+  imports: [RouterLink, Aviso, GraficoBarras, PieDecision, Termino],
   templateUrl: './explicacion-local.html',
 })
 export class ExplicacionLocal implements OnInit {

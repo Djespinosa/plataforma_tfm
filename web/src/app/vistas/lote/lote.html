@@ -9,6 +9,11 @@
     <h2 id="resumen-lote">{{ t.lote.resumen }}</h2>
     <p>{{ r.encabezado_texto }}</p>
     <p class="ayuda">{{ t.lote.umbralAyuda }}</p>
+    <p class="terminos">{{ t.glosario.enEstaPagina }}
+      <app-termino clave="probabilidad" />
+      <app-termino clave="umbral" />
+      <app-termino clave="marcado" />
+    </p>
     <dl class="datos">
       <dt>{{ t.lote.archivo }}</dt>
       <dd>{{ r.lote.nombre_archivo }}</dd>

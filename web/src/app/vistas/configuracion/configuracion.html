@@ -47,6 +47,9 @@
 
     <fieldset>
       <legend>{{ t.configuracion.validacionGrupo }}</legend>
+      <p class="terminos">{{ t.glosario.enEstaPagina }}
+        <app-termino clave="validacion" />
+      </p>
       <p>
         <label for="columna-grupo">{{ t.configuracion.columnaGrupo }}</label><br />
         <select id="columna-grupo" formControlName="columnaGrupo" aria-describedby="columna-grupo-ayuda">
@@ -71,6 +74,10 @@
       <fieldset aria-describedby="variables-ayuda">
         <legend>{{ t.configuracion.variablesGrupo }}</legend>
         <p id="variables-ayuda" class="ayuda">{{ t.configuracion.variablesAyuda }}</p>
+        <p class="terminos">{{ t.glosario.enEstaPagina }}
+          <app-termino clave="sensible" />
+          <app-termino clave="fuga" />
+        </p>
         <div class="tabla-contenedor" tabindex="0" [attr.aria-label]="t.configuracion.tablaVariables">
           <table>
             <caption>{{ t.configuracion.tablaVariables }}</caption>
@@ -113,6 +120,9 @@
 
       <fieldset aria-describedby="cohorte-ayuda">
         <legend>{{ t.configuracion.cohorteGrupo }}</legend>
+        <p class="terminos">{{ t.glosario.enEstaPagina }}
+          <app-termino clave="comprobacionFinal" />
+        </p>
         <p id="cohorte-ayuda" class="ayuda">{{ t.configuracion.cohorteAyuda }}</p>
         <p><label><input type="radio" formControlName="cohorteModo" value="ninguna" /> {{ t.configuracion.cohorteNinguna }}</label></p>
         <p><label><input type="radio" formControlName="cohorteModo" value="valores" /> {{ t.configuracion.cohorteValores }}</label></p>

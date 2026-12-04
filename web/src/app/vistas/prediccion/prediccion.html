@@ -16,6 +16,10 @@
 
   <app-aviso><p>{{ t.apiCopias.avisoPrivacidad }}</p></app-aviso>
   <p>{{ t.ayuda.antesDeCargar }}: <a routerLink="/guia-datos">{{ t.ayuda.guia }}</a>.</p>
+  <p class="terminos">{{ t.glosario.enEstaPagina }}
+    <app-termino clave="probabilidad" />
+    <app-termino clave="fuga" />
+  </p>
 
   <details>
     <summary>{{ t.prediccion.columnasNecesarias }}</summary>

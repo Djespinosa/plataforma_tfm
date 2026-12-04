@@ -19,6 +19,11 @@
 
   <section aria-labelledby="factores">
     <h2 id="factores">{{ t.explicacionLocal.factores }}</h2>
+    <p class="terminos">{{ t.glosario.enEstaPagina }}
+      <app-termino clave="explicacionLocal" />
+      <app-termino clave="contribucion" />
+      <app-termino clave="probabilidad" />
+    </p>
     <div class="resumen-local">
       @for (frase of r.resumen; track $index) {
         <p>{{ frase }}</p>

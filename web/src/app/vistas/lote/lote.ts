@@ -6,6 +6,7 @@ import { ErrorLegible, leerError } from '../../api/errores';
 import { PrediccionesService } from '../../api/predicciones.service';
 import { Lote as RespuestaLote } from '../../api/tipos';
 import { Aviso } from '../../comun/aviso';
+import { Termino } from '../../comun/termino';
 import { PieDecision } from '../../comun/pie-decision';
 import { porcentaje1, probabilidad } from '../../formato';
 import { TEXTOS, textoMostrando, textoPagina } from '../../textos';
@@ -13,7 +14,7 @@ import { Columna, Direccion, filtrar, ordenar, paginar } from './lista';
 
 @Component({
   selector: 'app-lote',
-  imports: [RouterLink, Aviso, PieDecision],
+  imports: [RouterLink, Aviso, PieDecision, Termino],
   templateUrl: './lote.html',
 })
 export class Lote implements OnInit {

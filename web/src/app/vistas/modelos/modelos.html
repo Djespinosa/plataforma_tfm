@@ -1,5 +1,9 @@
 <h1 tabindex="-1">{{ t.modelos.titulo }}</h1>
 <p>{{ t.modelos.introduccion }}</p>
+<p class="terminos">{{ t.glosario.enEstaPagina }}
+  <app-termino clave="desplegado" />
+  <app-termino clave="umbral" />
+</p>
 
 @if (error(); as e) {
   <app-aviso tipo="error"><p>{{ e.mensaje }}</p></app-aviso>

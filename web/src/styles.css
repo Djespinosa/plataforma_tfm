@@ -92,6 +92,45 @@ h1:focus {
   color: var(--texto-secundario);
 }
 
+/* Términos con ayuda (B8): botón con foco visible del tema y definición en su propio bloque */
+.terminos {
+  font-size: 0.95rem;
+}
+
+.termino {
+  display: inline-block;
+  margin-right: 0.75rem;
+}
+
+.ayuda-boton {
+  min-width: 1.75rem;
+  min-height: 1.75rem;
+  margin-left: 0.25rem;
+  padding: 0 0.4rem;
+  border-radius: 50%;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.ayuda-definicion {
+  display: block;
+  max-width: 40rem;
+  margin: 0.25rem 0 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border-left: 0.25rem solid var(--primario);
+  background: var(--informacion-fondo);
+}
+
+.glosario dt {
+  font-weight: 700;
+  margin-top: 1rem;
+}
+
+.glosario dd {
+  margin-left: 0;
+  max-width: 48rem;
+}
+
 .ayuda-enlaces {
   margin: 0.25rem 0;
 }

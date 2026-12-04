@@ -38,6 +38,15 @@
         }
       </div>
       <p>{{ t.evaluacion.umbral }}: {{ porcentaje1(m.punto_operacion.umbral) }}</p>
+      <p class="terminos">{{ t.glosario.enEstaPagina }}
+        <app-termino clave="sensibilidad" />
+        <app-termino clave="precision" />
+        <app-termino clave="tasaAlerta" />
+        <app-termino clave="calibracion" />
+        <app-termino clave="rocAuc" />
+        <app-termino clave="validacion" />
+        <app-termino clave="desplegado" />
+      </p>
 
       <h3>{{ t.evaluacion.ordenacion }}</h3>
       @if (filaDesplegado(); as d) {
@@ -232,6 +241,9 @@
   @if (prueba() || puedeEvaluarPrueba()) {
     <section aria-labelledby="evaluacion-prueba">
       <h2 id="evaluacion-prueba" tabindex="-1">{{ t.evaluacionPrueba.titulo }}</h2>
+      <p class="terminos">{{ t.glosario.enEstaPagina }}
+        <app-termino clave="comprobacionFinal" />
+      </p>
       @if (prueba(); as p) {
         <app-aviso><p>{{ p.aviso_fuente }}</p></app-aviso>
         <dl class="datos">

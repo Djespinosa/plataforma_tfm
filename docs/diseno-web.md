@@ -442,15 +442,18 @@ siendo una verificación técnica.
 
 ### 15.2 Rutas nuevas de la interfaz (sin rutas nuevas en la API)
 
-`/guia` (cómo preparar sus datos, con las plantillas ficticias en `public/plantillas/`), `/glosario` y `/acerca` (qué hace
-y qué no hace la plataforma), enlazadas desde el inicio, la carga, la estimación y la cabecera. Contenido estático en
-`textos.ts`; las cifras de la guía (mínimo por clase, tamaño máximo, filas por estimación, separadores) se leen de la API
-cuando las expone y, si no, se citan sin número.
+`/guia-datos` (cómo preparar sus datos, con las plantillas ficticias en `public/plantillas/`), `/glosario` (16
+términos con ancla, `/glosario#umbral`) y `/que-hace` (qué hace y qué no hace la plataforma), enlazadas desde la cabecera
+(menú «Ayuda»); la guía, además, desde el inicio, la carga y la estimación. Contenido estático en `textos.ts`; los límites
+de la guía se leen de `GET /api/estado` (`limites`, campo aditivo) y, si la API no responde, la guía lo dice sin cifras.
 
 ### 15.3 Componentes y textos
 
-- Icono de ayuda accesible (botón con `aria-expanded` y `aria-describedby`, operable por teclado) junto a cada término
-  del glosario.
+- `comun/termino.ts` (`<app-termino clave="umbral" />`): el término y un botón «?» con nombre accesible «Qué significa
+  «umbral de alerta»», `aria-expanded` y `aria-controls`; Intro o espacio abre la definición (con enlace a su entrada del
+  glosario) y Escape la cierra. Cada vista lleva una línea «Términos de esta página» junto a la sección donde aparecen
+  (lista, explicaciones, evaluación, comprobación final, modelos, estimación y configuración), en lugar de botones dentro
+  de encabezados, leyendas o cabeceras de tabla, que cambiarían su nombre accesible.
 - Ficha de evaluación (B6), resumen local en frases (B7) y encabezado de la lista: frases construidas en la API con
   plantillas deterministas (`api/textos.py`); la web las muestra tal cual (invariante 4).
 - Todos los textos nuevos pasan las pruebas de vocabulario (también «por qué» y «motivo»), incluidas la guía y la ficha.
