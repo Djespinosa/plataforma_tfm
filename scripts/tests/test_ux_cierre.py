@@ -14,6 +14,7 @@ import modelo_final  # noqa: E402
 from automl import busqueda
 from evidencias import sha256
 from scripts.comprobar_2014j import filas_2014j
+from scripts.exportar_auditoria_interfaz import comparar, indice
 from scripts.no_regresion_interfaz import comparar_vectores, seleccionar, vectores
 from scripts.ux_comun import siguiente_id
 
@@ -120,3 +121,28 @@ def test_diccionario_oulad_cubre_las_variables_del_catalogo_y_es_valido():
     assert len({e["nombre"] for e in nombres.values()}) == len(nombres)  # sin nombres repetidos
     assert diccionario.valor("12", nombres, "dias_desde_ultima_actividad") == "12 días"
     assert diccionario.valor("55<=", nombres, "age_band") == "55 años o más"
+
+
+def _vista(nombre, faro, criticas=0):
+    return {"nombre": nombre, "ruta": "/", "descripcion": nombre, "datos": None, "captura": f"{nombre}.png",
+            "lighthouse": {"puntuacion": faro} if faro is not None else None,
+            "axe": {"violaciones": {"critical": criticas, "serious": 0, "moderate": 0, "minor": 0}}}
+
+
+def test_comparacion_antes_despues_por_vista_con_nuevas_y_retiradas():
+    base = {"id": "ux-1", "commit_codigo": "abc", "vistas": [_vista("inicio", 95, 1), _vista("vieja", 100),
+                                                              _vista("error", None)]}
+    final = {"id": "ux-2", "commit": "def", "commit_codigo": "def", "modo": "m",
+             "vistas": [_vista("inicio", 100), _vista("error", None), _vista("glosario", 100)]}
+    c = comparar(base, final)
+    por = {f["vista"]: f for f in c["vistas"]}
+    assert [f["vista"] for f in c["vistas"]] == ["inicio", "vieja", "error", "glosario"]
+    assert por["inicio"]["antes"] == {"lighthouse": 95, "axe": [1, 0, 0, 0]}
+    assert por["inicio"]["despues"] == {"lighthouse": 100, "axe": [0, 0, 0, 0]} and por["inicio"]["motivo_null"] is None
+    assert por["vieja"]["despues"] is None and por["vieja"]["motivo_null"] == "vista que ya no se audita"
+    assert por["glosario"]["antes"] is None and por["glosario"]["motivo_null"] == "vista nueva en el cierre"
+    assert por["error"]["antes"]["lighthouse"] is None
+    texto = indice(final | {"comparacion": c})
+    assert "| `inicio` | 95 → 100 | 1 / 0 / 0 / 0 → 0 / 0 / 0 / 0 |  |" in texto
+    assert "| `glosario` | — → 100 |" in texto and "Línea base ux-1 (código abc)" in texto
+

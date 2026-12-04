@@ -10,7 +10,9 @@ Pasos, todos en el equipo:
    sintético (scripts/datos_sinteticos.py) para la evaluación del grupo reservado, que nunca se hace con datos de OULAD
    (U-1).
 5. Fase `poblado`: el resto de las vistas.
-6. Escribe evidencias/usabilidad/<carpeta>/ux-AAAA-MM-DD-NN_vistas/ (capturas a 2×, axe y Lighthouse por vista),
+6. Con --carpeta final, compara cada vista con la última auditoría de evidencias/usabilidad/linea-base/ (C2): tabla
+   antes → después en el JSON (`comparacion`) y en el índice.
+7. Escribe evidencias/usabilidad/<carpeta>/ux-AAAA-MM-DD-NN_vistas/ (capturas a 2×, axe y Lighthouse por vista),
    ux-…_auditoria.json (resumen por vista, versiones, navegador y modo) e ux-…_indice.md, y los añade a manifest.json.
 
 Es una comprobación técnica, no una evaluación de usabilidad. Solo desde un árbol limpio; desde la raíz, con Docker en
@@ -95,6 +97,54 @@ def version_node(paquete: str) -> str:
     return json.loads((WEB / "node_modules" / paquete / "package.json").read_text(encoding="utf-8"))["version"]
 
 
+LINEA_BASE = EVIDENCIAS / "usabilidad" / "linea-base"
+GRAVEDADES = ("critical", "serious", "moderate", "minor")
+
+
+def ultima_linea_base(carpeta: Path = LINEA_BASE) -> dict:
+    """Auditoría más reciente de la línea base (siempre la de evidencias/, también en un ensayo)."""
+    rutas = sorted(carpeta.glob("ux-*_auditoria.json"))
+    if not rutas:
+        sys.exit(f"No hay auditoría de la línea base en {carpeta}: no se puede comparar.")
+    return json.loads(rutas[-1].read_text(encoding="utf-8"))
+
+
+def comparar(base: dict, final: dict) -> dict:
+    """Antes → después por vista (por nombre): Lighthouse y violaciones de axe por gravedad. Una vista que solo está en
+    una de las dos auditorías lleva null en la otra y su motivo."""
+    def datos(v: dict | None) -> dict | None:
+        if v is None:
+            return None
+        return {"lighthouse": v["lighthouse"]["puntuacion"] if v["lighthouse"] else None,
+                "axe": [v["axe"]["violaciones"][g] for g in GRAVEDADES]}
+
+    antes = {v["nombre"]: v for v in base["vistas"]}
+    despues = {v["nombre"]: v for v in final["vistas"]}
+    filas = []
+    for nombre in list(antes) + [n for n in despues if n not in antes]:
+        a, d = antes.get(nombre), despues.get(nombre)
+        motivo = None if a and d else ("vista nueva en el cierre" if d else "vista que ya no se audita")
+        filas.append({"vista": nombre, "antes": datos(a), "despues": datos(d), "motivo_null": motivo})
+    return {"linea_base": base["id"], "commit_linea_base": base["commit_codigo"], "gravedades_axe": list(GRAVEDADES),
+            "vistas": filas}
+
+
+def tabla_comparacion(comparacion: dict) -> str:
+    def lh(d: dict | None) -> str:
+        return "—" if d is None else ("— (tras una interacción)" if d["lighthouse"] is None else str(d["lighthouse"]))
+
+    def axe(d: dict | None) -> str:
+        return "—" if d is None else " / ".join(map(str, d["axe"]))
+
+    filas = ["| Vista | Lighthouse antes → después | axe antes → después (críticas / graves / moderadas / menores) | "
+             "Nota |", "|---|---|---|---|"]
+    for f in comparacion["vistas"]:
+        filas.append(f"| `{f['vista']}` | {lh(f['antes'])} → {lh(f['despues'])} | {axe(f['antes'])} → "
+                     f"{axe(f['despues'])} | {f['motivo_null'] or ''} |")
+    return (f"\n\n## Antes → después\n\nLínea base {comparacion['linea_base']} (código "
+            f"{comparacion['commit_linea_base']}).\n\n" + "\n".join(filas) + "\n")
+
+
 def indice(auditoria: dict) -> str:
     filas = ["| Vista | Ruta | Descripción | Datos | Lighthouse (accesibilidad) | axe: críticas / graves / moderadas / "
              "menores |", "|---|---|---|---|---|---|"]
@@ -108,7 +158,8 @@ def indice(auditoria: dict) -> str:
             f"Commit del código: {auditoria['commit_codigo']} (HEAD {auditoria['commit']}). {auditoria['modo']}. "
             "Comprobación técnica, no evaluación de usabilidad. Las estimaciones de 2014B son filas que pueden haber "
             "formado parte del entrenamiento (no miden rendimiento); la evaluación del grupo reservado usa un conjunto "
-            "sintético y ficticio. Ninguna vista muestra métricas de 2014J.\n\n" + "\n".join(filas) + "\n")
+            "sintético y ficticio. Ninguna vista muestra métricas de 2014J.\n\n" + "\n".join(filas) + "\n"
+            + (tabla_comparacion(auditoria["comparacion"]) if "comparacion" in auditoria else ""))
 
 
 def resumir(destino: Path, salida: Path, id_: str, fecha: datetime, commit: str, carpeta: str,
@@ -208,6 +259,8 @@ def main() -> None:
         shutil.rmtree(proxy.parent, ignore_errors=True)
 
     auditoria = resumir(destino, args.salida, id_, fecha, commit, args.carpeta, revisados)
+    if args.carpeta == "final":
+        auditoria["comparacion"] = comparar(ultima_linea_base(), auditoria)
     carpeta = usabilidad / args.carpeta
     escribir_json(carpeta / f"{id_}_auditoria.json", auditoria)
     (carpeta / f"{id_}_indice.md").write_text(indice(auditoria), encoding="utf-8")
