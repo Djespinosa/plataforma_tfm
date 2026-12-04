@@ -15,6 +15,18 @@ const ANCHO = 720;
 const ETIQUETAS = 260; // ancho reservado a los nombres de variable
 const VALORES = 80; // ancho reservado al valor escrito
 const ALTO_FILA = 24;
+const ALTO_FILA_DOBLE = 40; // si alguna etiqueta ocupa dos líneas (B10)
+const CARACTERES_LINEA = 37; // caben en ETIQUETAS a 13 px
+
+/** Parte una etiqueta en una o dos líneas por un espacio; solo la segunda se recorta con «…» (B10). */
+export function partirEtiqueta(etiqueta: string): string[] {
+  if (etiqueta.length <= CARACTERES_LINEA) return [etiqueta];
+  const corte = etiqueta.lastIndexOf(' ', CARACTERES_LINEA);
+  const [primera, resto] = corte > 0
+    ? [etiqueta.slice(0, corte), etiqueta.slice(corte + 1)]
+    : [etiqueta.slice(0, CARACTERES_LINEA), etiqueta.slice(CARACTERES_LINEA)];
+  return [primera, resto.length > CARACTERES_LINEA ? `${resto.slice(0, CARACTERES_LINEA - 1)}…` : resto];
+}
 
 /**
  * Barras horizontales en SVG (docs/diseno-web.md §7): sin signo (importancia global) o con signo (contribuciones,
@@ -41,8 +53,12 @@ const ALTO_FILA = 24;
           <line [attr.x1]="eje()" [attr.x2]="eje()" y1="0" [attr.y2]="alto()" stroke="#1a1a1a" stroke-width="1" />
         }
         @for (b of geometria(); track b.etiqueta; let i = $index) {
-          <g [attr.transform]="'translate(0,' + i * altoFila + ')'">
-            <text x="0" y="16" font-size="13" fill="#1a1a1a">{{ b.etiquetaCorta }}</text>
+          <g [attr.transform]="'translate(0,' + i * altoFila() + ')'">
+            <text x="0" y="16" font-size="13" fill="#1a1a1a">
+              @for (linea of b.lineas; track $index) {
+                <tspan x="0" [attr.dy]="$index === 0 ? 0 : 16">{{ linea }}</tspan>
+              }
+            </text>
             <rect [attr.x]="b.x" y="4" [attr.width]="b.ancho" height="16"
                   [attr.fill]="b.valor < 0 ? 'url(#' + id + '-rayado)' : '#1d4f91'"
                   [attr.stroke]="b.valor < 0 ? '#8a5300' : '#1d4f91'" />
@@ -87,8 +103,10 @@ export class GraficoBarras {
   protected readonly t = TEXTOS;
   protected readonly id = `grafico-barras-${siguienteId++}`;
   protected readonly ancho = ANCHO;
-  protected readonly altoFila = ALTO_FILA;
-  protected readonly alto = computed(() => Math.max(1, this.barras().length) * ALTO_FILA);
+  protected readonly altoFila = computed(() =>
+    this.barras().some((b) => b.etiqueta.length > CARACTERES_LINEA) ? ALTO_FILA_DOBLE : ALTO_FILA,
+  );
+  protected readonly alto = computed(() => Math.max(1, this.barras().length) * this.altoFila());
 
   /** Posición x del eje 0: a la izquierda sin signo; en el centro de la zona de barras con signo. */
   protected readonly eje = computed(() =>
@@ -106,7 +124,7 @@ export class GraficoBarras {
       const x = b.valor < 0 ? eje - ancho : eje;
       return {
         ...b,
-        etiquetaCorta: b.etiqueta.length > 34 ? `${b.etiqueta.slice(0, 33)}…` : b.etiqueta,
+        lineas: partirEtiqueta(b.etiqueta),
         x,
         ancho,
         xTexto: b.valor < 0 ? x - 4 : x + ancho + 4,

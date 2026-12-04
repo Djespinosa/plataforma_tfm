@@ -462,6 +462,8 @@ de la guía se leen de `GET /api/estado` (`limites`, campo aditivo) y, si la API
   de 75 caracteres como máximo; por debajo de 48rem los pares dato-valor se apilan y los márgenes se reducen. La
   auditoría (`web/scripts/capturas.mjs`) añade la guía, el glosario y «Qué hace», y una pasada a 768 × 1024 (tableta en
   vertical, sufijo `-tableta`) de inicio, configuración, evaluación, lista y explicación local, con axe y Lighthouse.
+  En las barras, una etiqueta de más de 37 caracteres (nombre llano y valor) se parte en dos líneas por un espacio y solo
+  se recorta la segunda; el texto completo está en la tabla equivalente.
 
 ### 15.4 Evidencias del cierre
 
