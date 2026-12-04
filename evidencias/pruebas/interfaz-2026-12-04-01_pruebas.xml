@@ -1,0 +1,230 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="vitest tests" tests="86" failures="0" errors="0" time="12.5678217">
+    <testsuite name="src/app/app.spec.ts" timestamp="2026-12-04T21:13:17.045Z" tests="1" failures="0" errors="0" skipped="0" time="0.3489986">
+        <testcase classname="src/app/app.spec.ts" name="App &gt; muestra la cabecera, el enlace para saltar al contenido y los seis pasos" time="0.3430962">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/app/formato.spec.ts" timestamp="2026-12-04T21:13:17.048Z" tests="9" failures="0" errors="0" skipped="0" time="0.0337386">
+        <testcase classname="src/app/formato.spec.ts" name="formato &gt; porcentaje entero sin sugerir certeza en los extremos" time="0.0018908">
+        </testcase>
+        <testcase classname="src/app/formato.spec.ts" name="formato &gt; duración en segundos, minutos u horas" time="0.0022198">
+        </testcase>
+        <testcase classname="src/app/formato.spec.ts" name="formato &gt; probabilidad de un caso: nunca 0 % ni 100 %, tampoco con 0 o 1 exactos" time="0.0040006">
+        </testcase>
+        <testcase classname="src/app/formato.spec.ts" name="formato &gt; porcentaje con un decimal y coma" time="0.0037972">
+        </testcase>
+        <testcase classname="src/app/formato.spec.ts" name="formato &gt; decimal con coma y signo menos tipográfico" time="0.0048534">
+        </testcase>
+        <testcase classname="src/app/formato.spec.ts" name="formato &gt; miles con espacio desde 10 000, como la API" time="0.0024875">
+        </testcase>
+        <testcase classname="src/app/formato.spec.ts" name="formato &gt; intervalo con punto y coma y p-valor" time="0.0027161">
+        </testcase>
+        <testcase classname="src/app/formato.spec.ts" name="formato &gt; diferencias de proporciones en puntos porcentuales" time="0.001204">
+        </testcase>
+        <testcase classname="src/app/formato.spec.ts" name="formato &gt; fecha en hora local" time="0.0035449">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/app/textos.spec.ts" timestamp="2026-12-04T21:13:17.054Z" tests="3" failures="0" errors="0" skipped="0" time="0.0123974">
+        <testcase classname="src/app/textos.spec.ts" name="textos &gt; ningún texto propio usa el vocabulario prohibido ni códigos de decisión" time="0.0062303">
+        </testcase>
+        <testcase classname="src/app/textos.spec.ts" name="textos &gt; el detector encuentra los prohibidos, salvo en la nota fija de causalidad" time="0.0038724">
+        </testcase>
+        <testcase classname="src/app/textos.spec.ts" name="textos &gt; los valores de la columna del retiro cuentan el vacío y marcan los que no se listan (B4)" time="0.0014924">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/app/api/errores.spec.ts" timestamp="2026-12-04T21:13:17.056Z" tests="3" failures="0" errors="0" skipped="0" time="0.0089652">
+        <testcase classname="src/app/api/errores.spec.ts" name="leerError &gt; muestra el mensaje y los detalles de la API tal cual" time="0.003363">
+        </testcase>
+        <testcase classname="src/app/api/errores.spec.ts" name="leerError &gt; sin conexión: cualquier respuesta HTTP sin el cuerpo de la API" time="0.0016682">
+        </testcase>
+        <testcase classname="src/app/api/errores.spec.ts" name="leerError &gt; lo que no es una respuesta HTTP: mensaje genérico" time="0.0020228">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/app/api/servicios.spec.ts" timestamp="2026-12-04T21:13:17.057Z" tests="2" failures="0" errors="0" skipped="0" time="0.2401398">
+        <testcase classname="src/app/api/servicios.spec.ts" name="servicios de la API &gt; GET de estado, modelos, experimento y lote con sus rutas" time="0.0827533">
+        </testcase>
+        <testcase classname="src/app/api/servicios.spec.ts" name="servicios de la API &gt; POST de predicciones con FormData: archivo y columna_id solo si se indica" time="0.1460994">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/app/comun/grafico-barras.spec.ts" timestamp="2026-12-04T21:13:17.059Z" tests="2" failures="0" errors="0" skipped="0" time="0.4085457">
+        <testcase classname="src/app/comun/grafico-barras.spec.ts" name="GraficoBarras &gt; parte las etiquetas largas en dos líneas por un espacio y solo recorta la segunda (B10)" time="0.0194831">
+        </testcase>
+        <testcase classname="src/app/comun/grafico-barras.spec.ts" name="GraficoBarras &gt; con alguna etiqueta de dos líneas, todas las filas crecen y el texto completo sigue en la tabla" time="0.3808187">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/app/comun/pasos.spec.ts" timestamp="2026-12-04T21:13:17.060Z" tests="2" failures="0" errors="0" skipped="0" time="0.3349018">
+        <testcase classname="src/app/comun/pasos.spec.ts" name="Pasos &gt; cada paso tiene qué va a pasar y qué necesita; se muestra la del paso actual (B5)" time="0.2798467">
+        </testcase>
+        <testcase classname="src/app/comun/pasos.spec.ts" name="Pasos &gt; fuera del flujo no hay paso actual ni ayuda" time="0.0441565">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/app/comun/termino.spec.ts" timestamp="2026-12-04T21:13:17.061Z" tests="2" failures="0" errors="0" skipped="0" time="0.4308224">
+        <testcase classname="src/app/comun/termino.spec.ts" name="Termino &gt; el botón de ayuda abre y cierra la definición con aria-expanded y Escape, y enlaza con el glosario" time="0.3415694">
+        </testcase>
+        <testcase classname="src/app/comun/termino.spec.ts" name="Glosario &gt; tiene los 16 términos del encargo, en orden y con ancla" time="0.0833693">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/app/pruebas/vocabulario.spec.ts" timestamp="2026-12-04T21:13:17.063Z" tests="20" failures="0" errors="0" skipped="0" time="2.4542594">
+        <testcase classname="src/app/pruebas/vocabulario.spec.ts" name="vocabulario renderizado &gt; inicio" time="0.387541">
+        </testcase>
+        <testcase classname="src/app/pruebas/vocabulario.spec.ts" name="vocabulario renderizado &gt; guía de datos" time="0.1033234">
+        </testcase>
+        <testcase classname="src/app/pruebas/vocabulario.spec.ts" name="vocabulario renderizado &gt; glosario" time="0.1008341">
+        </testcase>
+        <testcase classname="src/app/pruebas/vocabulario.spec.ts" name="vocabulario renderizado &gt; qué hace" time="0.0904679">
+        </testcase>
+        <testcase classname="src/app/pruebas/vocabulario.spec.ts" name="vocabulario renderizado &gt; modelos" time="0.112636">
+        </testcase>
+        <testcase classname="src/app/pruebas/vocabulario.spec.ts" name="vocabulario renderizado &gt; estimación" time="0.1103148">
+        </testcase>
+        <testcase classname="src/app/pruebas/vocabulario.spec.ts" name="vocabulario renderizado &gt; lote" time="0.1066303">
+        </testcase>
+        <testcase classname="src/app/pruebas/vocabulario.spec.ts" name="vocabulario renderizado &gt; explicación global" time="0.1111768">
+        </testcase>
+        <testcase classname="src/app/pruebas/vocabulario.spec.ts" name="vocabulario renderizado &gt; explicación local" time="0.1069338">
+        </testcase>
+        <testcase classname="src/app/pruebas/vocabulario.spec.ts" name="vocabulario renderizado &gt; evaluación" time="0.1480614">
+        </testcase>
+        <testcase classname="src/app/pruebas/vocabulario.spec.ts" name="vocabulario renderizado &gt; evaluación de otro momento (sin curva)" time="0.1208162">
+        </testcase>
+        <testcase classname="src/app/pruebas/vocabulario.spec.ts" name="vocabulario renderizado &gt; seguimiento completado" time="0.1018275">
+        </testcase>
+        <testcase classname="src/app/pruebas/vocabulario.spec.ts" name="vocabulario renderizado &gt; historial" time="0.0773393">
+        </testcase>
+        <testcase classname="src/app/pruebas/vocabulario.spec.ts" name="vocabulario renderizado &gt; carga" time="0.078449">
+        </testcase>
+        <testcase classname="src/app/pruebas/vocabulario.spec.ts" name="vocabulario renderizado &gt; configuración" time="0.1251169">
+        </testcase>
+        <testcase classname="src/app/pruebas/vocabulario.spec.ts" name="vocabulario renderizado &gt; no encontrada" time="0.0752381">
+        </testcase>
+        <testcase classname="src/app/pruebas/vocabulario.spec.ts" name="vocabulario renderizado &gt; evaluación con la evaluación única ya hecha" time="0.1316918">
+        </testcase>
+        <testcase classname="src/app/pruebas/vocabulario.spec.ts" name="vocabulario renderizado &gt; seguimiento fallido y sin respuesta" time="0.0725911">
+        </testcase>
+        <testcase classname="src/app/pruebas/vocabulario.spec.ts" name="vocabulario renderizado &gt; carga tras subir un archivo" time="0.1266009">
+            <system-err>
+NG0955: The provided track expression resulted in duplicated keys for a given collection. Adjust the tracking expression such that it uniquely identifies all the items in the collection. Duplicated keys were: 
+key "3" at index "0" and "1". Find more at https://v21.angular.dev/errors/NG0955
+
+NG0955: The provided track expression resulted in duplicated keys for a given collection. Adjust the tracking expression such that it uniquely identifies all the items in the collection. Duplicated keys were: 
+key "3" at index "0" and "1". Find more at https://v21.angular.dev/errors/NG0955
+
+NG0955: The provided track expression resulted in duplicated keys for a given collection. Adjust the tracking expression such that it uniquely identifies all the items in the collection. Duplicated keys were: 
+key "3" at index "0" and "1". Find more at https://v21.angular.dev/errors/NG0955
+
+NG0955: The provided track expression resulted in duplicated keys for a given collection. Adjust the tracking expression such that it uniquely identifies all the items in the collection. Duplicated keys were: 
+key "3" at index "0" and "1". Find more at https://v21.angular.dev/errors/NG0955
+
+NG0955: The provided track expression resulted in duplicated keys for a given collection. Adjust the tracking expression such that it uniquely identifies all the items in the collection. Duplicated keys were: 
+key "3" at index "0" and "1". Find more at https://v21.angular.dev/errors/NG0955
+
+            </system-err>
+        </testcase>
+        <testcase classname="src/app/pruebas/vocabulario.spec.ts" name="vocabulario renderizado &gt; configuración comprobada, con cohorte y demostración" time="0.1582366">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/app/vistas/configuracion/configuracion.spec.ts" timestamp="2026-12-04T21:13:17.074Z" tests="8" failures="0" errors="0" skipped="0" time="1.6655391">
+        <testcase classname="src/app/vistas/configuracion/configuracion.spec.ts" name="Configuracion &gt; compone el cuerpo del formulario, muestra el esquema efectivo y entrena con el cuerpo validado" time="0.8391736">
+        </testcase>
+        <testcase classname="src/app/vistas/configuracion/configuracion.spec.ts" name="Configuracion &gt; pregunta en lugar de etiquetar y pliega la parte avanzada, abierta si la carga dejó avisos (B5)" time="0.1632267">
+        </testcase>
+        <testcase classname="src/app/vistas/configuracion/configuracion.spec.ts" name="Configuracion &gt; si la configuración cambia tras comprobarla, «Entrenar» se desactiva y lo dice" time="0.1269951">
+        </testcase>
+        <testcase classname="src/app/vistas/configuracion/configuracion.spec.ts" name="Configuracion &gt; al cambiar el objetivo se vacía la clase y se quita de grupo, excluidas y sensibles" time="0.122875">
+        </testcase>
+        <testcase classname="src/app/vistas/configuracion/configuracion.spec.ts" name="Configuracion &gt; los nombres para mostrar escritos llegan como diccionario; los vacíos no se envían" time="0.116129">
+        </testcase>
+        <testcase classname="src/app/vistas/configuracion/configuracion.spec.ts" name="Configuracion &gt; con más de 20 valores distintos, la clase positiva se escribe" time="0.0562992">
+        </testcase>
+        <testcase classname="src/app/vistas/configuracion/configuracion.spec.ts" name="Configuracion &gt; cada 422 de la API se muestra tal cual, con sus detalles, y no deja entrenar" time="0.1014601">
+        </testcase>
+        <testcase classname="src/app/vistas/configuracion/configuracion.spec.ts" name="Configuracion &gt; sin objetivo o sin valores de la cohorte no llama a la API" time="0.1315489">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/app/vistas/carga/carga.spec.ts" timestamp="2026-12-04T21:13:17.076Z" tests="5" failures="0" errors="0" skipped="0" time="0.9461823">
+        <testcase classname="src/app/vistas/carga/carga.spec.ts" name="Carga &gt; muestra el aviso de privacidad antes del formulario y los conjuntos ya cargados con su enlace" time="0.4529425">
+        </testcase>
+        <testcase classname="src/app/vistas/carga/carga.spec.ts" name="Carga &gt; sin conjuntos, lo dice" time="0.0667189">
+        </testcase>
+        <testcase classname="src/app/vistas/carga/carga.spec.ts" name="Carga &gt; sube archivo y momento; muestra el resumen, los avisos de la API y las columnas, y lo añade a la lista" time="0.2160546">
+        </testcase>
+        <testcase classname="src/app/vistas/carga/carga.spec.ts" name="Carga &gt; un 415 o un 422 de la API se muestran tal cual, con sus detalles, y se puede reintentar" time="0.1231708">
+        </testcase>
+        <testcase classname="src/app/vistas/carga/carga.spec.ts" name="Carga &gt; sin archivo no envía nada" time="0.0800539">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/app/vistas/evaluacion/evaluacion.spec.ts" timestamp="2026-12-04T21:13:17.078Z" tests="9" failures="0" errors="0" skipped="0" time="1.5123463">
+        <testcase classname="src/app/vistas/evaluacion/evaluacion.spec.ts" name="Evaluacion &gt; sin ?modelo= muestra el primero, con los textos de la API tal cual y la curva" time="0.6163492">
+        </testcase>
+        <testcase classname="src/app/vistas/evaluacion/evaluacion.spec.ts" name="Evaluacion &gt; con ?modelo= muestra ese modelo; sin curva, el motivo; la matriz con encabezados en su sitio" time="0.1779922">
+        </testcase>
+        <testcase classname="src/app/vistas/evaluacion/evaluacion.spec.ts" name="Evaluacion &gt; equidad: proporciones e intervalos en %, diferencias en puntos porcentuales, nulos y solo descriptiva" time="0.1472633">
+        </testcase>
+        <testcase classname="src/app/vistas/evaluacion/evaluacion.spec.ts" name="Evaluacion &gt; el selector cambia ?modelo= sin añadir una entrada al historial" time="0.1326862">
+        </testcase>
+        <testcase classname="src/app/vistas/evaluacion/evaluacion.spec.ts" name="Evaluacion &gt; un error de la API se muestra tal cual" time="0.0366258">
+        </testcase>
+        <testcase classname="src/app/vistas/evaluacion/evaluacion.spec.ts" name="Evaluacion &gt; evaluación única: nunca en los importados" time="0.0674152">
+        </testcase>
+        <testcase classname="src/app/vistas/evaluacion/evaluacion.spec.ts" name="Evaluacion &gt; evaluación única: texto previo, botón solo con la casilla, una petición y después solo lectura" time="0.1430512">
+        </testcase>
+        <testcase classname="src/app/vistas/evaluacion/evaluacion.spec.ts" name="Evaluacion &gt; evaluación única: un 409 de la API se muestra tal cual y se puede volver a intentar" time="0.1011485">
+        </testcase>
+        <testcase classname="src/app/vistas/evaluacion/evaluacion.spec.ts" name="Evaluacion &gt; evaluación única ya hecha: solo lectura desde el detalle del experimento" time="0.0824536">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/app/vistas/explicacion-global/explicacion-global.spec.ts" timestamp="2026-12-04T21:13:17.082Z" tests="2" failures="0" errors="0" skipped="0" time="0.8293187">
+        <testcase classname="src/app/vistas/explicacion-global/explicacion-global.spec.ts" name="ExplicacionGlobal &gt; 15 barras en el resumen, todas las variables en el detalle y las sin contribución aparte" time="0.748247">
+        </testcase>
+        <testcase classname="src/app/vistas/explicacion-global/explicacion-global.spec.ts" name="ExplicacionGlobal &gt; sin filas de referencia: muestra el motivo de la API y ningún gráfico" time="0.0742285">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/app/vistas/explicacion-local/explicacion-local.spec.ts" timestamp="2026-12-04T21:13:17.084Z" tests="1" failures="0" errors="0" skipped="0" time="0.5612804">
+        <testcase classname="src/app/vistas/explicacion-local/explicacion-local.spec.ts" name="ExplicacionLocal &gt; muestra la probabilidad, los factores por signo, las extremas, el resto y todos los avisos" time="0.5399171">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/app/vistas/guia/guia.spec.ts" timestamp="2026-12-04T21:13:17.086Z" tests="2" failures="0" errors="0" skipped="0" time="0.552538">
+        <testcase classname="src/app/vistas/guia/guia.spec.ts" name="Guia &gt; cita los límites de la API, enlaza las plantillas y termina con la lista de comprobación (B3)" time="0.3874515">
+        </testcase>
+        <testcase classname="src/app/vistas/guia/guia.spec.ts" name="Guia &gt; si el servidor no responde, lo dice en lugar de inventar los límites" time="0.1545845">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/app/vistas/historial/historial.spec.ts" timestamp="2026-12-04T21:13:17.087Z" tests="2" failures="0" errors="0" skipped="0" time="0.5673576">
+        <testcase classname="src/app/vistas/historial/historial.spec.ts" name="Historial &gt; lista web e importados con estado, datos, objetivo, presupuesto y enlaces para reabrirlos" time="0.3938429">
+        </testcase>
+        <testcase classname="src/app/vistas/historial/historial.spec.ts" name="Historial &gt; sin experimentos lo dice; un error de la API se muestra tal cual" time="0.1590626">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/app/vistas/lote/lista.spec.ts" timestamp="2026-12-04T21:13:17.089Z" tests="3" failures="0" errors="0" skipped="0" time="0.0506511">
+        <testcase classname="src/app/vistas/lote/lista.spec.ts" name="lista del lote &gt; ordena por probabilidad, fila e identificador, con desempate por fila" time="0.0426321">
+        </testcase>
+        <testcase classname="src/app/vistas/lote/lista.spec.ts" name="lista del lote &gt; filtra por alerta, identificador (contiene, sin mayúsculas) y probabilidad mínima" time="0.0031686">
+        </testcase>
+        <testcase classname="src/app/vistas/lote/lista.spec.ts" name="lista del lote &gt; pagina de 50 en 50 y ajusta la página al intervalo válido" time="0.0042121">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/app/vistas/lote/lote.spec.ts" timestamp="2026-12-04T21:13:17.091Z" tests="1" failures="0" errors="0" skipped="0" time="0.5371353">
+        <testcase classname="src/app/vistas/lote/lote.spec.ts" name="Lote &gt; ofrece la descarga del CSV del lote completo (RF-09) como enlace directo a la API" time="0.5282468">
+        </testcase>
+    </testsuite>
+    <testsuite name="src/app/vistas/seguimiento/seguimiento.spec.ts" timestamp="2026-12-04T21:13:17.092Z" tests="9" failures="0" errors="0" skipped="0" time="1.072704">
+        <testcase classname="src/app/vistas/seguimiento/seguimiento.spec.ts" name="Seguimiento &gt; en curso muestra el tiempo transcurrido y qué se puede hacer mientras espera (B5)" time="0.4328118">
+        </testcase>
+        <testcase classname="src/app/vistas/seguimiento/seguimiento.spec.ts" name="Seguimiento &gt; sondea cada 3 s mientras está en cola o en curso y para al completar, con los enlaces" time="0.1307522">
+        </testcase>
+        <testcase classname="src/app/vistas/seguimiento/seguimiento.spec.ts" name="Seguimiento &gt; en cola con el proceso detenido avisa; en demostración, la etiqueta y los avisos" time="0.1066534">
+        </testcase>
+        <testcase classname="src/app/vistas/seguimiento/seguimiento.spec.ts" name="Seguimiento &gt; muestra el aviso de la API cuando el proceso no responde" time="0.0545075">
+        </testcase>
+        <testcase classname="src/app/vistas/seguimiento/seguimiento.spec.ts" name="Seguimiento &gt; un error de red no corta el sondeo; un 404 sí" time="0.0883564">
+        </testcase>
+        <testcase classname="src/app/vistas/seguimiento/seguimiento.spec.ts" name="Seguimiento &gt; fallido: el error tal cual y «Reintentar» lleva al experimento nuevo; un 409 se muestra" time="0.0978904">
+        </testcase>
+        <testcase classname="src/app/vistas/seguimiento/seguimiento.spec.ts" name="Seguimiento &gt; al cambiar el id (tras reintentar) vuelve a sondear el nuevo" time="0.0505728">
+        </testcase>
+        <testcase classname="src/app/vistas/seguimiento/seguimiento.spec.ts" name="Seguimiento &gt; una lectura que tarda más de 3 s no se cancela ni se duplica" time="0.0473463">
+        </testcase>
+        <testcase classname="src/app/vistas/seguimiento/seguimiento.spec.ts" name="Seguimiento &gt; la reproducibilidad va en el detalle técnico" time="0.0583186">
+        </testcase>
+    </testsuite>
+</testsuites>
