@@ -1,0 +1,2224 @@
+{
+  "id": "ux-2026-12-04-04",
+  "tipo": "textos_antes_despues",
+  "fecha": "2026-12-04T18:35:36",
+  "commit": "b76732e",
+  "commit_codigo": "b76732e",
+  "base": "v1.1.0",
+  "commit_base": "f839dbb",
+  "descripcion": "Textos de la interfaz y de la API que cambian, se añaden o se retiran entre v1.1.0 y el código actual (bloques B1-B10 del cierre), extraídos de git",
+  "archivos": [
+    {
+      "ruta": "web/src/app/textos.ts",
+      "recuento": {
+        "cambiado": 148,
+        "nuevo": 82,
+        "retirado": 6,
+        "sin_cambio": 189
+      },
+      "filas": [
+        {
+          "clave": "pasosAyuda",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "[{\"pasa\":\"Aquí se carga el archivo de cursos anteriores y se revisan sus columnas.\",\"necesita\":\"Necesita un CSV con una fila por matrícula y una columna que indique si el estudiante se retiró.\"},{\"pasa\":\"Aquí se indica qué columna es la del retiro, cuál agrupa a los estudiantes de un mismo curso y qué datos no se usan.\",\"necesita\":\"Necesita el archivo ya cargado; antes de entrenar, la plataforma comprueba la configuración.\"},{\"pasa\":\"Aquí la plataforma prueba varios tipos de modelos y elige uno; puede tardar de minutos a horas.\",\"necesita\":\"Necesita una configuración comprobada. Puede cerrar la página: el entrenamiento sigue en el equipo.\"},{\"pasa\":\"Aquí se resume cómo funcionó el modelo con los cursos usados para entrenar.\",\"necesita\":\"Necesita un entrenamiento terminado o un modelo ya disponible.\"},{\"pasa\":\"Aquí se obtiene la probabilidad estimada de retiro de cada estudiante de un curso.\",\"necesita\":\"Necesita un modelo disponible y un CSV con las mismas columnas que el de entrenamiento; la del retiro no hace falta.\"},{\"pasa\":\"Aquí se muestra qué datos elevan o reducen la estimación del modelo para un estudiante o en conjunto.\",\"necesita\":\"Necesita una estimación ya hecha o un modelo disponible.\"}]"
+        },
+        {
+          "clave": "inicio.introduccion",
+          "estado": "cambiado",
+          "antes": "La plataforma estima, a partir de datos tabulares, la probabilidad de que un caso pertenezca a la clase elegida y explica qué variables contribuyen a cada estimación. Es una herramienta de apoyo: la decisión corresponde siempre a las personas.",
+          "despues": "La plataforma estima la probabilidad de que cada estudiante se retire del curso, a partir de los datos de cursos anteriores, y muestra qué datos contribuyen más a cada estimación. Es una herramienta de apoyo: la decisión corresponde siempre al personal académico."
+        },
+        {
+          "clave": "inicio.usarModelo",
+          "estado": "cambiado",
+          "antes": "Usar un modelo ya entrenado",
+          "despues": "Estimar con un modelo ya entrenado"
+        },
+        {
+          "clave": "inicio.usarModeloAyuda",
+          "estado": "cambiado",
+          "antes": "Estime una cohorte con un modelo desplegado y consulte su evaluación y sus explicaciones.",
+          "despues": "Suba la lista de estudiantes de un curso y obtenga la probabilidad estimada de retiro de cada uno, con su explicación."
+        },
+        {
+          "clave": "inicio.entrenar",
+          "estado": "cambiado",
+          "antes": "Entrenar con mis datos",
+          "despues": "Entrenar un modelo con cursos anteriores"
+        },
+        {
+          "clave": "inicio.entrenarAyuda",
+          "estado": "cambiado",
+          "antes": "Cargue un CSV, configure la validación y entrene un modelo nuevo.",
+          "despues": "Suba las matrículas de cursos ya terminados, en los que se sabe quién se retiró; la plataforma prueba varios tipos de modelos y elige uno."
+        },
+        {
+          "clave": "inicio.historial",
+          "estado": "cambiado",
+          "antes": "Ver los experimentos anteriores",
+          "despues": "Consultar los entrenamientos anteriores"
+        },
+        {
+          "clave": "inicio.historialAyuda",
+          "estado": "cambiado",
+          "antes": "Consulte el estado y los resultados de cada entrenamiento y reintente los que no terminaron.",
+          "despues": "Vea el estado y los resultados de cada entrenamiento y reintente los que no terminaron."
+        },
+        {
+          "clave": "inicio.primerosPasos",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "Primeros pasos con los datos de demostración"
+        },
+        {
+          "clave": "inicio.primerosPasosIntro",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "Los datos de demostración son matrículas de OULAD, un conjunto público de una universidad a distancia, ya usadas para entrenar: sirven para recorrer la plataforma, no para medir cómo funcionaría con estudiantes nuevos."
+        },
+        {
+          "clave": "inicio.recorrido",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "[\"Abra «Estimar con un modelo ya entrenado» y, en el modelo de la semana 4, pulse «Estimar la probabilidad de retiro».\",\"Suba el archivo data/procesado/demo/semana_4_2014B.csv y pulse «Estimar».\",\"Lea la frase que abre la lista y abra la explicación local de un estudiante.\",\"Vuelva a los modelos y abra «Ver evaluación» para leer, en pocas palabras, cómo funcionó el modelo.\",\"Si quiere probar un entrenamiento, suba data/procesado/demo/entrenamiento_semana_4.csv en «Entrenar un modelo con cursos anteriores»: el retiro es la columna «etiqueta» con el valor 1, el curso es «presentacion» y, en las opciones avanzadas, marque «id_student» como «No usar» y elija la duración de demostración.\"]"
+        },
+        {
+          "clave": "inicio.recorridoNota",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "Si no aparece ningún modelo, los de demostración no se han importado en este equipo (véase el README del repositorio)."
+        },
+        {
+          "clave": "modelos.titulo",
+          "estado": "cambiado",
+          "antes": "Modelos desplegados",
+          "despues": "Modelos disponibles"
+        },
+        {
+          "clave": "modelos.introduccion",
+          "estado": "cambiado",
+          "antes": "Modelos ya entrenados y listos para estimar. Cada uno conserva la evaluación con la que se eligió y su umbral.",
+          "despues": "Modelos ya entrenados y listos para estimar la probabilidad de retiro. Cada uno conserva la evaluación con la que se eligió y su umbral de alerta."
+        },
+        {
+          "clave": "modelos.tabla",
+          "estado": "cambiado",
+          "antes": "Modelos desplegados",
+          "despues": "Modelos disponibles"
+        },
+        {
+          "clave": "modelos.experimento",
+          "estado": "cambiado",
+          "antes": "Experimento",
+          "despues": "Entrenamiento"
+        },
+        {
+          "clave": "modelos.momento",
+          "estado": "cambiado",
+          "antes": "Momento",
+          "despues": "Semana del curso"
+        },
+        {
+          "clave": "modelos.familia",
+          "estado": "cambiado",
+          "antes": "Modelo",
+          "despues": "Tipo de modelo"
+        },
+        {
+          "clave": "modelos.estimar",
+          "estado": "cambiado",
+          "antes": "Estimar una cohorte",
+          "despues": "Estimar la probabilidad de retiro"
+        },
+        {
+          "clave": "modelos.ninguno",
+          "estado": "cambiado",
+          "antes": "Todavía no hay modelos desplegados. Entrene uno con sus datos o importe un modelo ya preparado.",
+          "despues": "Todavía no hay modelos disponibles. Entrene uno con sus datos o importe los modelos de demostración (véase el README del repositorio)."
+        },
+        {
+          "clave": "modelos.entrenarPrimero",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "Entrenar un modelo con cursos anteriores"
+        },
+        {
+          "clave": "carga.titulo",
+          "estado": "cambiado",
+          "antes": "Datos para entrenar",
+          "despues": "Datos de cursos anteriores"
+        },
+        {
+          "clave": "carga.introduccion",
+          "estado": "cambiado",
+          "antes": "Cargue un CSV con una fila por caso y una columna con el resultado que se quiere anticipar. En el paso siguiente elegirá esa columna y las variables.",
+          "despues": "Cargue un CSV con una fila por matrícula de cursos ya terminados y una columna que indique si el estudiante se retiró. En el paso siguiente elegirá esa columna y los datos que usará el modelo."
+        },
+        {
+          "clave": "carga.archivo",
+          "estado": "cambiado",
+          "antes": "Archivo CSV con los datos de entrenamiento",
+          "despues": "Archivo CSV con las matrículas de cursos anteriores"
+        },
+        {
+          "clave": "carga.momento",
+          "estado": "cambiado",
+          "antes": "Momento de predicción (opcional)",
+          "despues": "Semana del curso en la que se hace la estimación (opcional)"
+        },
+        {
+          "clave": "carga.momentoAyuda",
+          "estado": "cambiado",
+          "antes": "Por ejemplo, «semana 4». Solo sirve para reconocer el conjunto y los modelos que se entrenen con él.",
+          "despues": "Por ejemplo, «semana 4»: el modelo de la semana 4 usa solo lo que se sabe en las cuatro primeras semanas. La plataforma usa este nombre para reconocer el entrenamiento y sus modelos; no comprueba las fechas de los datos."
+        },
+        {
+          "clave": "carga.filas",
+          "estado": "cambiado",
+          "antes": "Filas",
+          "despues": "Matrículas (filas)"
+        },
+        {
+          "clave": "carga.anteriores",
+          "estado": "cambiado",
+          "antes": "Conjuntos ya cargados",
+          "despues": "Archivos ya cargados"
+        },
+        {
+          "clave": "carga.tablaAnteriores",
+          "estado": "cambiado",
+          "antes": "Conjuntos ya cargados, del más reciente al más antiguo",
+          "despues": "Archivos ya cargados, del más reciente al más antiguo"
+        },
+        {
+          "clave": "carga.ninguno",
+          "estado": "cambiado",
+          "antes": "Todavía no se ha cargado ningún conjunto.",
+          "despues": "Todavía no se ha cargado ningún archivo. Cargue el primero con el formulario de arriba."
+        },
+        {
+          "clave": "carga.leyendo",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "Leyendo el archivo y revisando sus columnas…"
+        },
+        {
+          "clave": "carga.cargando",
+          "estado": "cambiado",
+          "antes": "Cargando los conjuntos…",
+          "despues": "Cargando los archivos…"
+        },
+        {
+          "clave": "configuracion.conjunto",
+          "estado": "cambiado",
+          "antes": "Conjunto de datos",
+          "despues": "Archivo"
+        },
+        {
+          "clave": "configuracion.objetivoGrupo",
+          "estado": "cambiado",
+          "antes": "Qué se quiere anticipar",
+          "despues": "Qué se quiere anticipar: el retiro"
+        },
+        {
+          "clave": "configuracion.objetivo",
+          "estado": "cambiado",
+          "antes": "Columna objetivo",
+          "despues": "¿Qué columna indica si el estudiante se retiró?"
+        },
+        {
+          "clave": "configuracion.objetivoAyuda",
+          "estado": "cambiado",
+          "antes": "La columna con el resultado que el modelo aprenderá a estimar.",
+          "despues": "El modelo aprende de esta columna a estimar la probabilidad de retiro."
+        },
+        {
+          "clave": "configuracion.clasePositiva",
+          "estado": "cambiado",
+          "antes": "Clase que se quiere anticipar",
+          "despues": "¿Qué valor significa que se retiró?"
+        },
+        {
+          "clave": "configuracion.clasePositivaAyuda",
+          "estado": "cambiado",
+          "antes": "Los casos con este valor cuentan como positivos; todos los demás valores, como negativos. Las filas sin valor en la columna objetivo no se usan.",
+          "despues": "Las matrículas con este valor cuentan como retiro; todas las demás, como no retiro. Las filas sin valor en esta columna no se usan."
+        },
+        {
+          "clave": "configuracion.validacionGrupo",
+          "estado": "cambiado",
+          "antes": "Validación",
+          "despues": "Cómo se comprueba el modelo"
+        },
+        {
+          "clave": "configuracion.columnaGrupo",
+          "estado": "cambiado",
+          "antes": "Columna de grupo (opcional)",
+          "despues": "¿Qué columna agrupa a los estudiantes del mismo curso? (opcional)"
+        },
+        {
+          "clave": "configuracion.columnaGrupoAyuda",
+          "estado": "cambiado",
+          "antes": "Si varias filas están relacionadas (por ejemplo, el mismo estudiante o la misma cohorte), indique la columna que las agrupa: así la validación nunca reparte un mismo grupo entre entrenamiento y evaluación.",
+          "despues": "Indique la columna que identifica cada curso (o, si lo prefiere, cada estudiante). El modelo se comprueba entrenándolo varias veces, dejando aparte cada vez una parte de los cursos y midiendo cómo estima en esa parte (validación cruzada); con esta columna, un mismo curso nunca queda a la vez en las dos partes, como ocurrirá con un curso nuevo."
+        },
+        {
+          "clave": "configuracion.avanzado",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "Opciones avanzadas: datos que no se usan, grupo reservado y duración de la búsqueda"
+        },
+        {
+          "clave": "configuracion.avanzadoAyuda",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "Los valores por defecto sirven en la mayoría de los casos: se usan todas las columnas salvo la del retiro, no se reserva ningún grupo y la búsqueda es completa. Revise aquí las columnas señaladas en los avisos de la carga, como los identificadores."
+        },
+        {
+          "clave": "configuracion.cohorteGrupo",
+          "estado": "cambiado",
+          "antes": "Cohorte de prueba (opcional)",
+          "despues": "Grupo reservado para la comprobación final (opcional)"
+        },
+        {
+          "clave": "configuracion.cohorteAyuda",
+          "estado": "cambiado",
+          "antes": "Filas que se apartan antes de entrenar y solo se usan, una vez, para la evaluación final en datos no vistos.",
+          "despues": "Matrículas que se apartan antes de entrenar y solo se usan una vez, al final, para comprobar el modelo con datos que no ha visto."
+        },
+        {
+          "clave": "configuracion.cohorteNinguna",
+          "estado": "cambiado",
+          "antes": "Ninguna: solo validación cruzada",
+          "despues": "Ninguno: solo la comprobación con los cursos usados para entrenar"
+        },
+        {
+          "clave": "configuracion.cohorteValores",
+          "estado": "cambiado",
+          "antes": "Las filas con ciertos valores de una columna (por ejemplo, la cohorte más reciente)",
+          "despues": "Las matrículas con ciertos valores de una columna (por ejemplo, el curso más reciente)"
+        },
+        {
+          "clave": "configuracion.cohorteAleatoria",
+          "estado": "cambiado",
+          "antes": "El 20 % de las filas, al azar (solo sin columna de grupo)",
+          "despues": "El 20 % de las matrículas, al azar (solo sin columna del curso)"
+        },
+        {
+          "clave": "configuracion.cohorteColumna",
+          "estado": "cambiado",
+          "antes": "Columna que define la cohorte",
+          "despues": "Columna que define el grupo reservado"
+        },
+        {
+          "clave": "configuracion.cohorteValoresLeyenda",
+          "estado": "cambiado",
+          "antes": "Valores que forman la cohorte de prueba",
+          "despues": "Valores que forman el grupo reservado"
+        },
+        {
+          "clave": "configuracion.variablesGrupo",
+          "estado": "cambiado",
+          "antes": "Variables",
+          "despues": "Datos que usa el modelo"
+        },
+        {
+          "clave": "configuracion.variablesAyuda",
+          "estado": "cambiado",
+          "antes": "Por defecto se usan todas las columnas salvo la objetivo. Marque las que no deben usarse. Las sensibles (por ejemplo, sexo o discapacidad) tampoco se usan para estimar: sirven para comparar los resultados por subgrupo.",
+          "despues": "Por defecto se usan todas las columnas salvo la que indica el retiro. Marque las que no deben usarse, como los identificadores o cualquier dato que solo se conozca después de la semana de la estimación. Las sensibles (por ejemplo, sexo o discapacidad) tampoco se usan para estimar: sirven para comparar los resultados por subgrupo."
+        },
+        {
+          "clave": "configuracion.tablaVariables",
+          "estado": "cambiado",
+          "antes": "Columnas del conjunto",
+          "despues": "Columnas del archivo"
+        },
+        {
+          "clave": "configuracion.nombreLlano",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "Nombre para mostrar (opcional)"
+        },
+        {
+          "clave": "configuracion.nombreLlanoAyuda",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "Si escribe un nombre, las explicaciones lo mostrarán en lugar del nombre de la columna (por ejemplo, «Días desde la última conexión» en lugar de «dias_ult»)."
+        },
+        {
+          "clave": "configuracion.presupuestoGrupo",
+          "estado": "cambiado",
+          "antes": "Presupuesto de búsqueda",
+          "despues": "Duración de la búsqueda del modelo"
+        },
+        {
+          "clave": "configuracion.presupuestoCompleto",
+          "estado": "cambiado",
+          "antes": "Completo (recomendado)",
+          "despues": "Completa (recomendada)"
+        },
+        {
+          "clave": "configuracion.descripcionAyuda",
+          "estado": "cambiado",
+          "antes": "Una nota para reconocer el experimento en el historial.",
+          "despues": "Una nota para reconocer el entrenamiento en el historial."
+        },
+        {
+          "clave": "configuracion.comprobandoEstado",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "Comprobando la configuración y preparando las partes de la validación…"
+        },
+        {
+          "clave": "configuracion.faltaObjetivo",
+          "estado": "cambiado",
+          "antes": "Elija la columna objetivo y la clase que se quiere anticipar.",
+          "despues": "Elija la columna que indica si el estudiante se retiró y el valor que indica retiro."
+        },
+        {
+          "clave": "configuracion.faltanValores",
+          "estado": "cambiado",
+          "antes": "Elija la columna y al menos un valor de la cohorte de prueba.",
+          "despues": "Elija la columna y al menos un valor del grupo reservado."
+        },
+        {
+          "clave": "configuracion.filasEntrenamiento",
+          "estado": "cambiado",
+          "antes": "Filas de entrenamiento",
+          "despues": "Matrículas para entrenar"
+        },
+        {
+          "clave": "configuracion.filasPrueba",
+          "estado": "cambiado",
+          "antes": "Filas de la cohorte de prueba",
+          "despues": "Matrículas del grupo reservado"
+        },
+        {
+          "clave": "configuracion.filasSinObjetivo",
+          "estado": "cambiado",
+          "antes": "Filas sin valor en la columna objetivo (no se usan)",
+          "despues": "Matrículas sin valor en la columna del retiro (no se usan)"
+        },
+        {
+          "clave": "configuracion.positivos",
+          "estado": "cambiado",
+          "antes": "Positivos en entrenamiento",
+          "despues": "Retiros entre las matrículas para entrenar"
+        },
+        {
+          "clave": "configuracion.numericas",
+          "estado": "cambiado",
+          "antes": "Variables numéricas",
+          "despues": "Datos numéricos"
+        },
+        {
+          "clave": "configuracion.categoricas",
+          "estado": "cambiado",
+          "antes": "Variables categóricas",
+          "despues": "Datos de categoría"
+        },
+        {
+          "clave": "configuracion.validacion",
+          "estado": "cambiado",
+          "antes": "Validación",
+          "despues": "Comprobación"
+        },
+        {
+          "clave": "configuracion.grupos",
+          "estado": "cambiado",
+          "antes": "grupos",
+          "despues": "cursos"
+        },
+        {
+          "clave": "configuracion.cohorte",
+          "estado": "cambiado",
+          "antes": "Cohorte de prueba",
+          "despues": "Grupo reservado"
+        },
+        {
+          "clave": "configuracion.filas",
+          "estado": "cambiado",
+          "antes": "filas",
+          "despues": "matrículas"
+        },
+        {
+          "clave": "configuracion.presupuesto",
+          "estado": "cambiado",
+          "antes": "Presupuesto",
+          "despues": "Duración de la búsqueda"
+        },
+        {
+          "clave": "configuracion.modos.completo",
+          "estado": "cambiado",
+          "antes": "completo",
+          "despues": "completa"
+        },
+        {
+          "clave": "configuracion.ensayos",
+          "estado": "cambiado",
+          "antes": "ensayos por familia",
+          "despues": "configuraciones probadas por tipo de modelo"
+        },
+        {
+          "clave": "configuracion.familias",
+          "estado": "cambiado",
+          "antes": "familias de modelos",
+          "despues": "tipos de modelo"
+        },
+        {
+          "clave": "configuracion.replicas",
+          "estado": "cambiado",
+          "antes": "réplicas bootstrap",
+          "despues": "remuestreos para los intervalos (bootstrap)"
+        },
+        {
+          "clave": "configuracion.cargando",
+          "estado": "cambiado",
+          "antes": "Cargando el conjunto…",
+          "despues": "Cargando el archivo…"
+        },
+        {
+          "clave": "seguimiento.experimento",
+          "estado": "cambiado",
+          "antes": "Experimento",
+          "despues": "Entrenamiento"
+        },
+        {
+          "clave": "seguimiento.transcurrido",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "Tiempo transcurrido"
+        },
+        {
+          "clave": "seguimiento.mientrasEspera",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "Mientras espera, puede cerrar esta página: el entrenamiento sigue en el equipo y su estado se consulta en «Entrenamientos anteriores». También puede consultar los resultados de entrenamientos anteriores y los modelos disponibles."
+        },
+        {
+          "clave": "seguimiento.verAnteriores",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "Entrenamientos anteriores"
+        },
+        {
+          "clave": "seguimiento.verModelos",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "Modelos disponibles"
+        },
+        {
+          "clave": "seguimiento.arbolLimpio",
+          "estado": "cambiado",
+          "antes": "Código sin cambios sin confirmar",
+          "despues": "Código sin modificaciones pendientes de confirmar"
+        },
+        {
+          "clave": "seguimiento.huellaDatos",
+          "estado": "cambiado",
+          "antes": "Huella SHA-256 de los datos",
+          "despues": "Huella SHA-256 del archivo (identifica el archivo exacto)"
+        },
+        {
+          "clave": "historial.titulo",
+          "estado": "cambiado",
+          "antes": "Experimentos anteriores",
+          "despues": "Entrenamientos anteriores"
+        },
+        {
+          "clave": "historial.introduccion",
+          "estado": "cambiado",
+          "antes": "Todos los experimentos, del más reciente al más antiguo: los entrenados en la plataforma y los importados. Los que fallaron o se interrumpieron se pueden reintentar desde su página.",
+          "despues": "Todos los entrenamientos, del más reciente al más antiguo: los hechos en la plataforma y los importados. Los que fallaron o se interrumpieron se pueden reintentar desde su página."
+        },
+        {
+          "clave": "historial.tabla",
+          "estado": "cambiado",
+          "antes": "Experimentos, del más reciente al más antiguo",
+          "despues": "Entrenamientos, del más reciente al más antiguo"
+        },
+        {
+          "clave": "historial.experimento",
+          "estado": "cambiado",
+          "antes": "Experimento",
+          "despues": "Entrenamiento"
+        },
+        {
+          "clave": "historial.datos",
+          "estado": "cambiado",
+          "antes": "Datos",
+          "despues": "Archivo"
+        },
+        {
+          "clave": "historial.objetivo",
+          "estado": "cambiado",
+          "antes": "Objetivo",
+          "despues": "Columna del retiro"
+        },
+        {
+          "clave": "historial.presupuesto",
+          "estado": "cambiado",
+          "antes": "Presupuesto",
+          "despues": "Duración de la búsqueda"
+        },
+        {
+          "clave": "historial.verExperimento",
+          "estado": "cambiado",
+          "antes": "Ver el experimento",
+          "despues": "Ver el entrenamiento"
+        },
+        {
+          "clave": "historial.ninguno",
+          "estado": "cambiado",
+          "antes": "Todavía no hay experimentos. Cargue un CSV para entrenar el primero.",
+          "despues": "Todavía no hay entrenamientos. Cargue un archivo de cursos anteriores para entrenar el primero."
+        },
+        {
+          "clave": "historial.cargarPrimero",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "Cargar un archivo de cursos anteriores"
+        },
+        {
+          "clave": "historial.cargando",
+          "estado": "cambiado",
+          "antes": "Cargando los experimentos…",
+          "despues": "Cargando los entrenamientos…"
+        },
+        {
+          "clave": "prediccion.titulo",
+          "estado": "cambiado",
+          "antes": "Estimar una cohorte",
+          "despues": "Estimar la probabilidad de retiro"
+        },
+        {
+          "clave": "prediccion.numericas",
+          "estado": "cambiado",
+          "antes": "Numéricas",
+          "despues": "Datos numéricos"
+        },
+        {
+          "clave": "prediccion.categoricas",
+          "estado": "cambiado",
+          "antes": "Categóricas",
+          "despues": "Datos de categoría"
+        },
+        {
+          "clave": "prediccion.columnasAyuda",
+          "estado": "cambiado",
+          "antes": "Las demás columnas del archivo se ignoran; si trae la columna objetivo, tampoco se usa: aquí no se calcula ninguna métrica.",
+          "despues": "Las demás columnas del archivo se ignoran; si trae la columna del retiro, tampoco se usa: aquí no se mide el acierto del modelo."
+        },
+        {
+          "clave": "prediccion.archivo",
+          "estado": "cambiado",
+          "antes": "Archivo CSV con los casos que se van a estimar",
+          "despues": "Archivo CSV con las matrículas del curso actual, en la misma semana del curso que el modelo"
+        },
+        {
+          "clave": "prediccion.columnaIdAyuda",
+          "estado": "cambiado",
+          "antes": "Solo se muestra en la lista para reconocer cada caso; nunca entra al modelo.",
+          "despues": "Solo se muestra en la lista para reconocer a cada estudiante; nunca entra al modelo."
+        },
+        {
+          "clave": "prediccion.estimando",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "Calculando la probabilidad estimada y la explicación de cada estudiante; con archivos grandes puede tardar un poco."
+        },
+        {
+          "clave": "lote.titulo",
+          "estado": "cambiado",
+          "antes": "Probabilidades estimadas",
+          "despues": "Probabilidad estimada de retiro"
+        },
+        {
+          "clave": "lote.umbralAyuda",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "El umbral de alerta es la probabilidad estimada a partir de la cual se marca a un estudiante para seguimiento; se fijó al entrenar el modelo, con los cursos usados para entrenar."
+        },
+        {
+          "clave": "lote.bajoDemanda",
+          "estado": "cambiado",
+          "antes": "La explicación de cada fila se calcula al abrirla (unos segundos).",
+          "despues": "La explicación local de cada estudiante se calcula al abrirla (unos segundos)."
+        },
+        {
+          "clave": "lote.tabla",
+          "estado": "cambiado",
+          "antes": "Casos del lote",
+          "despues": "Estudiantes del archivo"
+        },
+        {
+          "clave": "lote.alerta",
+          "estado": "cambiado",
+          "antes": "Alerta",
+          "despues": "Seguimiento"
+        },
+        {
+          "clave": "lote.explicacion",
+          "estado": "cambiado",
+          "antes": "Explicación",
+          "despues": "Explicación local"
+        },
+        {
+          "clave": "lote.verExplicacion",
+          "estado": "cambiado",
+          "antes": "Ver la explicación",
+          "despues": "Ver la explicación local"
+        },
+        {
+          "clave": "lote.todos",
+          "estado": "cambiado",
+          "antes": "Todos los casos",
+          "despues": "Todos los estudiantes"
+        },
+        {
+          "clave": "lote.cargando",
+          "estado": "cambiado",
+          "antes": "Cargando el lote…",
+          "despues": "Cargando las estimaciones…"
+        },
+        {
+          "clave": "lote.sinFilas",
+          "estado": "cambiado",
+          "antes": "Ningún caso cumple los filtros.",
+          "despues": "Ningún estudiante cumple los filtros. Quite algún filtro o baje la probabilidad mínima."
+        },
+        {
+          "clave": "lote.descargarAyuda",
+          "estado": "cambiado",
+          "antes": "Todos los casos del lote, sin filtros, con la probabilidad estimada en % y los avisos en las primeras líneas.",
+          "despues": "Todos los estudiantes del archivo, sin filtros, con la probabilidad estimada en % y los avisos en las primeras líneas."
+        },
+        {
+          "clave": "explicacion.sinContribucion",
+          "estado": "cambiado",
+          "antes": "Variables que no intervienen en las estimaciones",
+          "despues": "Datos que no intervienen en las estimaciones"
+        },
+        {
+          "clave": "explicacionGlobal.titulo",
+          "estado": "cambiado",
+          "antes": "Variables que más contribuyen a las estimaciones del modelo",
+          "despues": "Explicación global: datos que más contribuyen a las estimaciones del modelo"
+        },
+        {
+          "clave": "explicacionGlobal.grafico",
+          "estado": "cambiado",
+          "antes": "Contribución media de cada variable (las 15 mayores)",
+          "despues": "Contribución media de cada dato (los 15 mayores)"
+        },
+        {
+          "clave": "explicacionGlobal.graficoDescripcion",
+          "estado": "cambiado",
+          "antes": "Barras horizontales: cuanto más larga la barra, más contribuye en promedio la variable a las estimaciones del modelo, hacia arriba o hacia abajo.",
+          "despues": "Barras horizontales: cuanto más larga la barra, más contribuye en promedio ese dato a las estimaciones del modelo, hacia arriba o hacia abajo."
+        },
+        {
+          "clave": "explicacionGlobal.variable",
+          "estado": "cambiado",
+          "antes": "Variable",
+          "despues": "Dato"
+        },
+        {
+          "clave": "explicacionGlobal.columna",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "Columna del archivo"
+        },
+        {
+          "clave": "explicacionGlobal.tablaCompleta",
+          "estado": "cambiado",
+          "antes": "Todas las variables, de mayor a menor contribución media",
+          "despues": "Todos los datos, de mayor a menor contribución media"
+        },
+        {
+          "clave": "explicacionLocal.titulo",
+          "estado": "cambiado",
+          "antes": "Explicación de una estimación",
+          "despues": "Explicación local de la estimación"
+        },
+        {
+          "clave": "explicacionLocal.estimacion",
+          "estado": "cambiado",
+          "antes": "Estimación",
+          "despues": "Probabilidad estimada de retiro"
+        },
+        {
+          "clave": "explicacionLocal.graficoDescripcion",
+          "estado": "cambiado",
+          "antes": "Barras horizontales a partir de un eje central: hacia la derecha (relleno liso) las variables que aumentan la estimación y hacia la izquierda (relleno rayado) las que la reducen; el valor con signo va junto a cada barra.",
+          "despues": "Barras horizontales a partir de un eje central: hacia la derecha (relleno liso) los datos que aumentan la estimación y hacia la izquierda (relleno rayado) los que la reducen; el valor con signo va junto a cada barra."
+        },
+        {
+          "clave": "explicacionLocal.variableValor",
+          "estado": "cambiado",
+          "antes": "Variable y valor",
+          "despues": "Dato y valor"
+        },
+        {
+          "clave": "explicacionLocal.escala",
+          "estado": "cambiado",
+          "antes": "Escala de las contribuciones",
+          "despues": "Escala de las contribuciones (detalle técnico)"
+        },
+        {
+          "clave": "explicacionLocal.valorBase",
+          "estado": "cambiado",
+          "antes": "Valor base",
+          "despues": "Valor de partida del modelo (antes de mirar los datos del estudiante)"
+        },
+        {
+          "clave": "explicacionLocal.todas",
+          "estado": "cambiado",
+          "antes": "Contribución de todas las variables",
+          "despues": "Contribución de todos los datos"
+        },
+        {
+          "clave": "explicacionLocal.volver",
+          "estado": "cambiado",
+          "antes": "Volver a la lista del lote",
+          "despues": "Volver a la lista de estudiantes"
+        },
+        {
+          "clave": "calibracion.descripcion",
+          "estado": "cambiado",
+          "antes": "Cada punto compara la probabilidad estimada por el modelo en un grupo de casos (eje horizontal) con la proporción de positivos observada en ese grupo (eje vertical). Cuanto más cerca de la diagonal, mejor calibradas están las probabilidades.",
+          "despues": "Cada punto compara la probabilidad estimada por el modelo para un grupo de matrículas (eje horizontal) con la proporción de ese grupo que se retiró (eje vertical). Cuanto más cerca de la diagonal, más se ajustan las probabilidades estimadas a lo que ocurrió."
+        },
+        {
+          "clave": "calibracion.ejeY",
+          "estado": "cambiado",
+          "antes": "Proporción observada de positivos",
+          "despues": "Proporción que se retiró"
+        },
+        {
+          "clave": "evaluacion.elegirMomento",
+          "estado": "cambiado",
+          "antes": "Elegir el momento",
+          "despues": "Elegir la semana del curso"
+        },
+        {
+          "clave": "evaluacion.ficha",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "En pocas palabras"
+        },
+        {
+          "clave": "evaluacion.ordenacion",
+          "estado": "cambiado",
+          "antes": "Capacidad para ordenar los casos",
+          "despues": "Capacidad para ordenar a los estudiantes"
+        },
+        {
+          "clave": "evaluacion.rocAuc",
+          "estado": "cambiado",
+          "antes": "ROC-AUC (out-of-fold)",
+          "despues": "ROC-AUC en la validación con cursos anteriores (out-of-fold)"
+        },
+        {
+          "clave": "evaluacion.calibracion",
+          "estado": "cambiado",
+          "antes": "Calibración",
+          "despues": "Ajuste de las probabilidades (calibración)"
+        },
+        {
+          "clave": "evaluacion.casos",
+          "estado": "cambiado",
+          "antes": "Casos",
+          "despues": "Matrículas"
+        },
+        {
+          "clave": "evaluacion.positivos",
+          "estado": "cambiado",
+          "antes": "Positivos",
+          "despues": "Retiros"
+        },
+        {
+          "clave": "evaluacion.papeles.desplegado",
+          "estado": "cambiado",
+          "antes": "desplegado",
+          "despues": "elegido"
+        },
+        {
+          "clave": "evaluacion.papeles.referencia",
+          "estado": "cambiado",
+          "antes": "referencia",
+          "despues": "referencia (modelo sencillo para comparar)"
+        },
+        {
+          "clave": "evaluacion.rocAucPliegues",
+          "estado": "cambiado",
+          "antes": "ROC-AUC por pliegue (media ± desv.)",
+          "despues": "ROC-AUC por parte de la validación (media ± desviación)"
+        },
+        {
+          "clave": "evaluacion.prAuc",
+          "estado": "cambiado",
+          "antes": "PR-AUC",
+          "despues": "PR-AUC (precisión a lo largo de todos los umbrales)"
+        },
+        {
+          "clave": "evaluacion.brier",
+          "estado": "cambiado",
+          "antes": "Brier",
+          "despues": "Brier (error medio de las probabilidades; cuanto menor, mejor)"
+        },
+        {
+          "clave": "evaluacion.pDelong",
+          "estado": "cambiado",
+          "antes": "p de DeLong",
+          "despues": "p de DeLong (prueba de la diferencia de ROC-AUC)"
+        },
+        {
+          "clave": "evaluacion.pHolm",
+          "estado": "cambiado",
+          "antes": "p corregido (Holm)",
+          "despues": "p corregido por comparar varias semanas (Holm)"
+        },
+        {
+          "clave": "evaluacion.parsimonia",
+          "estado": "cambiado",
+          "antes": "Elección del modelo más simple",
+          "despues": "Elección del modelo más sencillo"
+        },
+        {
+          "clave": "evaluacion.matriz",
+          "estado": "cambiado",
+          "antes": "Casos marcados y no marcados",
+          "despues": "Matrículas marcadas y no marcadas para seguimiento"
+        },
+        {
+          "clave": "evaluacion.positivosReales",
+          "estado": "cambiado",
+          "antes": "Positivos reales",
+          "despues": "Se retiraron"
+        },
+        {
+          "clave": "evaluacion.negativosReales",
+          "estado": "cambiado",
+          "antes": "Negativos reales",
+          "despues": "No se retiraron"
+        },
+        {
+          "clave": "evaluacion.tasaFalsosPositivos",
+          "estado": "cambiado",
+          "antes": "Tasa de falsos positivos",
+          "despues": "Tasa de falsos positivos (marcados entre quienes no se retiraron)"
+        },
+        {
+          "clave": "evaluacion.sensibilidad",
+          "estado": "cambiado",
+          "antes": "Sensibilidad e intervalo del 95 %",
+          "despues": "Sensibilidad (retiros marcados) e intervalo del 95 %"
+        },
+        {
+          "clave": "evaluacion.validacionPresupuesto",
+          "estado": "cambiado",
+          "antes": "Validación y presupuesto",
+          "despues": "Comprobación y duración de la búsqueda"
+        },
+        {
+          "clave": "evaluacion.validacion",
+          "estado": "cambiado",
+          "antes": "Validación",
+          "despues": "Comprobación"
+        },
+        {
+          "clave": "evaluacion.presupuesto",
+          "estado": "cambiado",
+          "antes": "Presupuesto",
+          "despues": "Duración de la búsqueda"
+        },
+        {
+          "clave": "evaluacion.ensayos",
+          "estado": "cambiado",
+          "antes": "ensayos por familia",
+          "despues": "configuraciones probadas por tipo de modelo"
+        },
+        {
+          "clave": "evaluacion.replicas",
+          "estado": "cambiado",
+          "antes": "réplicas bootstrap",
+          "despues": "remuestreos para los intervalos (bootstrap)"
+        },
+        {
+          "clave": "evaluacion.descargarAyuda",
+          "estado": "cambiado",
+          "antes": "Incluye la configuración, la reproducibilidad y, si se hizo, la evaluación en la cohorte de prueba.",
+          "despues": "Incluye la configuración, la reproducibilidad y, si se hizo, la comprobación final en el grupo reservado."
+        },
+        {
+          "clave": "evaluacionPrueba.titulo",
+          "estado": "cambiado",
+          "antes": "Evaluación en la cohorte de prueba",
+          "despues": "Comprobación final en el grupo reservado"
+        },
+        {
+          "clave": "evaluacionPrueba.introduccion",
+          "estado": "cambiado",
+          "antes": "Las métricas anteriores salen de la validación cruzada. La cohorte de prueba, apartada antes de entrenar, permite medir una sola vez el modelo desplegado en datos que no ha visto.",
+          "despues": "Las cifras anteriores salen de la validación con los cursos usados para entrenar. El grupo reservado, apartado antes de entrenar, permite comprobar una sola vez el modelo elegido con matrículas que no ha visto."
+        },
+        {
+          "clave": "evaluacionPrueba.confirmar",
+          "estado": "cambiado",
+          "antes": "He leído que esta evaluación se hace una sola vez",
+          "despues": "He leído que esta comprobación se hace una sola vez"
+        },
+        {
+          "clave": "evaluacionPrueba.evaluar",
+          "estado": "cambiado",
+          "antes": "Evaluar en la cohorte de prueba",
+          "despues": "Hacer la comprobación final"
+        },
+        {
+          "clave": "evaluacionPrueba.casos",
+          "estado": "cambiado",
+          "antes": "Casos",
+          "despues": "Matrículas"
+        },
+        {
+          "clave": "evaluacionPrueba.positivos",
+          "estado": "cambiado",
+          "antes": "Positivos",
+          "despues": "Retiros"
+        },
+        {
+          "clave": "evaluacionPrueba.umbral",
+          "estado": "cambiado",
+          "antes": "Umbral de alerta (el mismo de la validación)",
+          "despues": "Umbral de alerta (el mismo que en la validación)"
+        },
+        {
+          "clave": "ayuda.navegacion",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "Ayuda"
+        },
+        {
+          "clave": "ayuda.guia",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "Cómo preparar sus datos"
+        },
+        {
+          "clave": "ayuda.glosario",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "Glosario"
+        },
+        {
+          "clave": "ayuda.queHace",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "Qué hace y qué no hace la plataforma"
+        },
+        {
+          "clave": "ayuda.antesDeCargar",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "Antes de preparar el archivo, lea la guía"
+        },
+        {
+          "clave": "guia.titulo",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "Cómo preparar sus datos"
+        },
+        {
+          "clave": "guia.introduccion",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "Esta guía explica cómo preparar los archivos CSV que acepta la plataforma. Lo que aquí se describe es lo que la plataforma comprueba de verdad; lo que no puede comprobar se indica como tal."
+        },
+        {
+          "clave": "guia.secciones",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "[{\"titulo\":\"Qué archivos necesita\",\"parrafos\":[],\"puntos\":[\"Archivo para entrenar: las matrículas de cursos ya terminados, con una columna que indique si el estudiante se retiró.\",\"Archivo para estimar: las matrículas del curso en marcha, con las mismas columnas que el de entrenar. La columna del retiro no hace falta; si el archivo la trae, no se usa.\",\"Un archivo por semana del curso: el modelo de la semana 4 se entrena con lo que se sabía en la semana 4 de los cursos anteriores y se usa con lo que se sabe en la semana 4 del curso actual. Para estimar en las semanas 4 y 8 hacen falta dos archivos de entrenamiento y dos modelos.\"]},{\"titulo\":\"Una fila por matrícula\",\"parrafos\":[\"Cada fila es un estudiante en un curso. Si un estudiante cursa dos asignaturas, son dos filas. La primera fila del archivo lleva los nombres de las columnas.\"],\"puntos\":[]},{\"titulo\":\"La regla más importante: solo lo que se sabía en la semana de la estimación\",\"parrafos\":[\"Cada fila solo puede contener lo que se sabía en la semana del curso en que se estima (la semana de corte).\"],\"puntos\":[\"Sí: los clics en el aula virtual hasta la semana 4; las tareas con fecha límite ya vencida y si se entregaron a tiempo; los datos de la matrícula.\",\"Nunca: la fecha de baja, la nota final, el resultado final, la nota de un examen posterior ni ningún otro dato registrado después de la semana de corte.\",\"Si se incluyen, el modelo parece mucho mejor de lo que es: en los cursos anteriores acierta con datos que, en un curso en marcha, todavía no existen, y sus estimaciones dejan de servir.\",\"Los estudiantes que ya se habían retirado antes de la semana de corte no deben estar en el archivo de esa semana: para ellos ya no hay nada que anticipar.\",\"La plataforma avisa cuando el nombre de una columna sugiere un dato del final del curso (por ejemplo, «nota_final» o «fecha_baja»), pero no puede comprobar las fechas de los datos: esa revisión le corresponde a usted.\"]},{\"titulo\":\"Columnas recomendadas\",\"parrafos\":[],\"puntos\":[\"Un identificador seudonimizado, por ejemplo «codigo_estudiante»: solo sirve para reconocer la fila. Al entrenar, márquelo como «No usar»; al estimar, escriba su nombre como columna identificadora. Nunca nombres, correos ni documentos de identidad.\",\"Una columna del curso y su periodo, por ejemplo «curso_periodo»: al configurar, elíjala como la columna que agrupa a los estudiantes del mismo curso. Así la validación no mezcla matrículas de un mismo curso entre las partes con que se comprueba el modelo. No se usa para estimar.\",\"La columna del retiro, con valores claros, por ejemplo «Sí» y «No»: al configurar se elige qué valor significa que el estudiante se retiró. Las filas sin valor en esta columna no se usan para entrenar.\",\"Datos de actividad, de evaluaciones y de matrícula: clics y días activos en el aula virtual, días desde la última conexión, tareas vencidas y entregadas, nota media de las tareas, créditos matriculados.\",\"Datos sensibles, si los tiene (sexo, edad, discapacidad, nivel socioeconómico): márquelos como «Sensible». No se usan para estimar; sirven para revisar si el modelo funciona igual en los distintos subgrupos.\"]},{\"titulo\":\"Formato del archivo\",\"parrafos\":[],\"puntos\":[\"CSV con codificación UTF-8 y una fila de encabezado con los nombres de las columnas, distintos entre sí.\",\"Separador de columnas: coma o punto y coma; la plataforma lo detecta. Separador decimal: el punto (7.5). Si las columnas van separadas por punto y coma, también se acepta la coma decimal (7,5). No use separador de miles.\",\"Deje vacías las celdas de los datos que falten. Convierta las fechas en números, por ejemplo días desde el inicio del curso: una fecha escrita como texto se trataría como una categoría más.\",\"Sin filas de totales, sin celdas combinadas y sin varias tablas en la misma hoja.\",\"Los nombres de las columnas no pueden llevar [ ] < \\\" , : { } y los valores de texto no pueden llevar \\\" , : { }: algunos tipos de modelos no los admiten.\",\"Desde Excel: Archivo › Guardar como › «CSV UTF-8 (delimitado por comas)». Desde LibreOffice Calc: Archivo › Guardar como › «Texto CSV», con el juego de caracteres «Unicode (UTF-8)».\"]}]"
+        },
+        {
+          "clave": "guia.tamano",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "Tamaño de los archivos"
+        },
+        {
+          "clave": "guia.limitesNoDisponibles",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "No se han podido consultar los límites de esta instalación: el servidor no responde."
+        },
+        {
+          "clave": "guia.plantillas",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "Plantillas de ejemplo"
+        },
+        {
+          "clave": "guia.plantillasIntro",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "Dos archivos con filas ficticias, solo para ver el formato: no proceden de ningún curso real y son demasiado pocas para entrenar."
+        },
+        {
+          "clave": "guia.plantillaEntrenamiento",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "Plantilla del archivo para entrenar (CSV)"
+        },
+        {
+          "clave": "guia.plantillaEstimacion",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "Plantilla del archivo para estimar (CSV)"
+        },
+        {
+          "clave": "guia.demostracion",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "Los CSV de demostración de OULAD, un conjunto público de una universidad a distancia, están en la carpeta data/procesado/demo/ del repositorio una vez generados (véase el README). Solo muestran el funcionamiento: sus matrículas ya se usaron para entrenar los modelos de demostración."
+        },
+        {
+          "clave": "guia.comprobacion",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "Antes de subir el archivo, compruebe que…"
+        },
+        {
+          "clave": "guia.listaComprobacion",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "[\"hay una fila por matrícula y una fila de encabezado;\",\"solo hay datos conocidos en la semana de corte, nada del final del curso;\",\"no están los estudiantes que se retiraron antes de esa semana;\",\"no hay nombres, correos ni documentos de identidad, y el identificador está seudonimizado;\",\"en el archivo para entrenar, la columna del retiro tiene valores claros;\",\"hay una columna con el curso y su periodo;\",\"el archivo está guardado como CSV UTF-8, con las fechas como números y celdas vacías donde falta un dato;\",\"el archivo para estimar tiene las mismas columnas, con los mismos nombres, que el de entrenar.\"]"
+        },
+        {
+          "clave": "glosario.titulo",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "Glosario"
+        },
+        {
+          "clave": "glosario.introduccion",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "Los términos que usa la plataforma, en el orden en que aparecen al trabajar con ella. Junto a cada uno, en las vistas, el botón «?» muestra esta misma definición."
+        },
+        {
+          "clave": "glosario.enEstaPagina",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "Términos de esta página:"
+        },
+        {
+          "clave": "glosario.queSignifica",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "Qué significa"
+        },
+        {
+          "clave": "glosario.verEnGlosario",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "Ver en el glosario"
+        },
+        {
+          "clave": "glosario.terminos.probabilidad.termino",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "probabilidad estimada"
+        },
+        {
+          "clave": "glosario.terminos.probabilidad.definicion",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "Lo que el modelo calcula para un estudiante a partir de los datos de cursos anteriores, de 0 a 100 %. Es una estimación, no una certeza: si el modelo está bien calibrado, de cada 10 estudiantes con una estimación del 30 % se retiran aproximadamente 3."
+        },
+        {
+          "clave": "glosario.terminos.umbral.termino",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "umbral de alerta"
+        },
+        {
+          "clave": "glosario.terminos.umbral.definicion",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "La probabilidad estimada a partir de la cual se marca a un estudiante para seguimiento. Se fijó al entrenar el modelo, con los cursos anteriores, para que quedara marcado al menos el 70 % de los estudiantes que se retiraron."
+        },
+        {
+          "clave": "glosario.terminos.marcado.termino",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "marcado para seguimiento"
+        },
+        {
+          "clave": "glosario.terminos.marcado.definicion",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "Estudiante cuya probabilidad estimada alcanza el umbral de alerta. No es un diagnóstico ni una decisión: qué hacer, si algo, lo decide el personal académico."
+        },
+        {
+          "clave": "glosario.terminos.sensibilidad.termino",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "sensibilidad"
+        },
+        {
+          "clave": "glosario.terminos.sensibilidad.definicion",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "De los estudiantes que se retiraron, la proporción que el modelo habría marcado para seguimiento. Con una sensibilidad del 70 %, se habría marcado a unos 7 de cada 10."
+        },
+        {
+          "clave": "glosario.terminos.precision.termino",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "precisión"
+        },
+        {
+          "clave": "glosario.terminos.precision.definicion",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "De los estudiantes marcados para seguimiento, la proporción que se retiró."
+        },
+        {
+          "clave": "glosario.terminos.tasaAlerta.termino",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "tasa de alerta"
+        },
+        {
+          "clave": "glosario.terminos.tasaAlerta.definicion",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "La proporción de todos los estudiantes que quedan marcados para seguimiento."
+        },
+        {
+          "clave": "glosario.terminos.calibracion.termino",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "calibración"
+        },
+        {
+          "clave": "glosario.terminos.calibracion.definicion",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "Hasta qué punto la probabilidad estimada coincide con lo que ocurrió: si el modelo está bien calibrado, de los estudiantes con una estimación del 30 % se retiran aproximadamente 3 de cada 10. La curva de calibración lo muestra por tramos."
+        },
+        {
+          "clave": "glosario.terminos.rocAuc.termino",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "ROC-AUC"
+        },
+        {
+          "clave": "glosario.terminos.rocAuc.definicion",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "Mide lo bien que el modelo ordena a los estudiantes: la probabilidad de que, tomando al azar uno que se retiró y otro que no, el primero tenga una estimación más alta. 0,5 equivale a ordenar al azar y 1, a ordenar sin ningún error."
+        },
+        {
+          "clave": "glosario.terminos.contribucion.termino",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "contribución de una variable"
+        },
+        {
+          "clave": "glosario.terminos.contribucion.definicion",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "Cuánto eleva o reduce un dato la estimación del modelo para un estudiante, comparado con un estudiante medio. Describe cómo calcula el modelo; no indica qué lleva a un estudiante a retirarse."
+        },
+        {
+          "clave": "glosario.terminos.explicacionGlobal.termino",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "explicación global"
+        },
+        {
+          "clave": "glosario.terminos.explicacionGlobal.definicion",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "Los datos que más contribuyen, en conjunto, a las estimaciones del modelo con los cursos usados para entrenar."
+        },
+        {
+          "clave": "glosario.terminos.explicacionLocal.termino",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "explicación local"
+        },
+        {
+          "clave": "glosario.terminos.explicacionLocal.definicion",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "Los datos que más elevan o reducen la estimación del modelo para un estudiante concreto."
+        },
+        {
+          "clave": "glosario.terminos.validacion.termino",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "validación con cursos anteriores"
+        },
+        {
+          "clave": "glosario.terminos.validacion.definicion",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "La forma de comprobar el modelo sin datos nuevos: se entrena varias veces, dejando aparte cada vez una parte de los cursos, y se mide cómo estima en esa parte, que no ha visto. Las cifras de la evaluación proceden de aquí, no de un curso nuevo."
+        },
+        {
+          "clave": "glosario.terminos.comprobacionFinal.termino",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "comprobación final"
+        },
+        {
+          "clave": "glosario.terminos.comprobacionFinal.definicion",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "Una medición única con un grupo de matrículas apartado antes de entrenar (el grupo reservado). Se hace una sola vez, al final, y no sirve para cambiar el modelo."
+        },
+        {
+          "clave": "glosario.terminos.fuga.termino",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "fuga de información"
+        },
+        {
+          "clave": "glosario.terminos.fuga.definicion",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "Incluir en los datos algo que solo se sabe después de la semana del curso en que se estima, como la nota final o la fecha de baja. Hace que el modelo parezca mucho mejor de lo que es."
+        },
+        {
+          "clave": "glosario.terminos.sensible.termino",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "variable sensible"
+        },
+        {
+          "clave": "glosario.terminos.sensible.definicion",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "Un dato personal como el sexo, la edad, la discapacidad o el nivel socioeconómico. La plataforma no lo usa para estimar; sirve para revisar si el modelo funciona igual en los distintos subgrupos."
+        },
+        {
+          "clave": "glosario.terminos.desplegado.termino",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "modelo desplegado"
+        },
+        {
+          "clave": "glosario.terminos.desplegado.definicion",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "El modelo que la plataforma usa para estimar, elegido entre los probados al entrenar: el que mejor ordena a los estudiantes o, si los más complejos no son claramente mejores, el más sencillo."
+        },
+        {
+          "clave": "queHace.titulo",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "Qué hace y qué no hace la plataforma"
+        },
+        {
+          "clave": "queHace.hace",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "Qué hace"
+        },
+        {
+          "clave": "queHace.puntosHace",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "[\"Estima la probabilidad de que cada estudiante se retire, con un modelo entrenado con cursos anteriores.\",\"Marca para seguimiento a quien alcanza el umbral de alerta del modelo.\",\"Explica qué datos elevan o reducen cada estimación y cuáles pesan más en el modelo.\",\"Muestra cómo funcionó el modelo con los cursos usados para entrenar, con sus limitaciones.\"]"
+        },
+        {
+          "clave": "queHace.noHace",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "Qué no hace"
+        },
+        {
+          "clave": "queHace.puntosNoHace",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "[\"No decide: la decisión corresponde siempre al personal académico.\",\"No diagnostica ni etiqueta a nadie: una probabilidad estimada no es una certeza y puede equivocarse.\",\"No propone actuaciones.\",\"No envía datos fuera del equipo: todo se calcula en él, sin servicios externos.\",\"Las contribuciones de los datos describen cómo calcula el modelo; no indican qué lleva a un estudiante a retirarse.\",\"No tiene usuarios ni contraseñas: está pensada para usarse en el propio equipo.\"]"
+        },
+        {
+          "clave": "errores.sinConexion",
+          "estado": "cambiado",
+          "antes": "No se puede conectar con el servidor de la plataforma. Compruebe que la API está en marcha.",
+          "despues": "El servidor de la plataforma no responde. Si usa la plataforma en su equipo, compruebe que está en marcha y vuelva a intentarlo."
+        },
+        {
+          "clave": "errores.inesperado",
+          "estado": "cambiado",
+          "antes": "El servidor ha respondido de forma inesperada. Inténtelo de nuevo.",
+          "despues": "El servidor ha respondido de forma inesperada. Recargue la página y vuelva a intentarlo."
+        },
+        {
+          "clave": "apiCopias.textoPrevioPrueba",
+          "estado": "cambiado",
+          "antes": "Esta evaluación se hace una sola vez y no cambia el modelo ni el umbral.",
+          "despues": "Esta comprobación se hace una sola vez y no cambia el modelo ni el umbral de alerta."
+        },
+        {
+          "clave": "textosLimites",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "function textosLimites(l) {\n    return [\n        \"Cada archivo puede ocupar como m\\u00E1ximo \".concat(l.max_mb, \" MB, y el archivo para estimar puede tener como m\\u00E1ximo \") +\n            \"\".concat((0, formato_1.miles)(l.max_filas_estimacion), \" filas.\"),\n        \"Para entrenar hacen falta al menos \".concat(l.minimo_por_clase, \" matr\\u00EDculas con retiro y \").concat(l.minimo_por_clase, \" sin \") +\n            \"retiro entre las que se usan para entrenar. Con columna del curso, adem\\u00E1s, al menos \".concat(l.minimo_cursos, \" cursos \") +\n            'distintos, y cada parte de la validación debe tener matrículas con retiro y sin retiro.',\n        'Si no se cumple, la plataforma lo dice al comprobar la configuración y no deja entrenar. Con pocas matrículas el ' +\n            'entrenamiento es posible, pero las cifras de la evaluación cambian mucho de un curso a otro: cuantas más ' +\n            'matrículas y retiros, más estables son.',\n    ];\n}"
+        },
+        {
+          "clave": "textoProbabilidad",
+          "estado": "cambiado",
+          "antes": "function textoProbabilidad(porcentaje) {\n    return \"Probabilidad estimada por el modelo: \".concat(porcentaje);\n}",
+          "despues": "function textoProbabilidad(porcentaje) {\n    return \"Probabilidad estimada de retiro: \".concat(porcentaje);\n}"
+        },
+        {
+          "clave": "textoResto",
+          "estado": "cambiado",
+          "antes": "function textoResto(variables, suma) {\n    return \"Otras \".concat(variables, \" variables suman \").concat(suma, \" en la escala del modelo.\");\n}",
+          "despues": "function textoResto(variables, suma) {\n    return \"Otros \".concat(variables, \" datos suman \").concat(suma, \" en la escala del modelo.\");\n}"
+        },
+        {
+          "clave": "textoValoresRetiro",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "function textoValoresRetiro(columna, valores, distintos, vacias) {\n    var lista = __spreadArray(__spreadArray(__spreadArray([], valores, true), (distintos > valores.length ? ['…'] : []), true), (vacias ? ['vacío'] : []), true);\n    var n = distintos + (vacias ? 1 : 0);\n    return (\"La columna \\u00AB\".concat(columna, \"\\u00BB tiene \").concat(n, \" \").concat(n === 1 ? 'valor distinto' : 'valores distintos', \" (\").concat(lista.join(', '), \"). \") +\n        'Elija abajo cuál significa que el estudiante se retiró.');\n}"
+        },
+        {
+          "clave": "textoValidacion",
+          "estado": "cambiado",
+          "antes": "function textoValidacion(tipo, k) {\n    var _a;\n    return \"\".concat((_a = VALIDACIONES[tipo]) !== null && _a !== void 0 ? _a : tipo, \" de \").concat(k, \" pliegues\");\n}",
+          "despues": "function textoValidacion(tipo, k) {\n    var _a;\n    return \"validaci\\u00F3n cruzada en \".concat(k, \" partes (\").concat((_a = VALIDACIONES[tipo]) !== null && _a !== void 0 ? _a : tipo, \")\");\n}"
+        },
+        {
+          "clave": "explicacionLocal.aumentan",
+          "estado": "retirado",
+          "antes": "Aumentan la estimación",
+          "despues": null
+        },
+        {
+          "clave": "explicacionLocal.reducen",
+          "estado": "retirado",
+          "antes": "Reducen la estimación",
+          "despues": null
+        },
+        {
+          "clave": "explicacionLocal.ninguna",
+          "estado": "retirado",
+          "antes": "Ninguna entre las cinco de mayor contribución.",
+          "despues": null
+        },
+        {
+          "clave": "evaluacion.desplegado",
+          "estado": "retirado",
+          "antes": "Modelo desplegado",
+          "despues": null
+        },
+        {
+          "clave": "evaluacion.puntoOperacion",
+          "estado": "retirado",
+          "antes": "Con el umbral de alerta elegido",
+          "despues": null
+        },
+        {
+          "clave": "textoMarcados",
+          "estado": "retirado",
+          "antes": "function textoMarcados(marcados, total, porcentaje) {\n    return \"Se marcan para seguimiento \".concat(marcados, \" de \").concat(total, \" casos (\").concat(porcentaje, \").\");\n}",
+          "despues": null
+        }
+      ],
+      "sin_cambio": [
+        "aplicacion.nombre",
+        "aplicacion.saltar",
+        "aplicacion.navegacionPasos",
+        "pasos",
+        "pasoActual",
+        "inicio.titulo",
+        "inicio.estadoServidor",
+        "inicio.baseDatos",
+        "inicio.trabajador",
+        "inicio.trabajadorActivo",
+        "inicio.trabajadorInactivo",
+        "inicio.trabajadorDesconocido",
+        "inicio.version",
+        "inicio.comprobando",
+        "modelos.origen",
+        "modelos.umbral",
+        "modelos.acciones",
+        "modelos.verEvaluacion",
+        "modelos.verExplicacion",
+        "modelos.sinMomento",
+        "modelos.cargando",
+        "carga.archivoAyuda",
+        "carga.avisoDemostracion",
+        "carga.enviar",
+        "carga.enviando",
+        "carga.sinArchivo",
+        "carga.cargado",
+        "carga.columnas",
+        "carga.tablaColumnas",
+        "carga.columna",
+        "carga.tipo",
+        "carga.tipos.numerica",
+        "carga.tipos.categorica",
+        "carga.faltantes",
+        "carga.distintos",
+        "carga.configurar",
+        "carga.nombreArchivo",
+        "carga.fecha",
+        "carga.acciones",
+        "configuracion.titulo",
+        "configuracion.elegirColumna",
+        "configuracion.clasePositivaTexto",
+        "configuracion.elegirValor",
+        "configuracion.ninguna",
+        "configuracion.cohorteMasValores",
+        "configuracion.columna",
+        "configuracion.tipo",
+        "configuracion.excluir",
+        "configuracion.sensible",
+        "configuracion.presupuestoDemostracion",
+        "configuracion.descripcion",
+        "configuracion.comprobar",
+        "configuracion.comprobando",
+        "configuracion.entrenar",
+        "configuracion.enviando",
+        "configuracion.entrenarAyuda",
+        "configuracion.cambiada",
+        "configuracion.esquema",
+        "configuracion.excluidasAutomaticamente",
+        "configuracion.modos.demostracion",
+        "seguimiento.titulo",
+        "seguimiento.estado",
+        "seguimiento.estados.en_cola",
+        "seguimiento.estados.en_curso",
+        "seguimiento.estados.completado",
+        "seguimiento.estados.fallido",
+        "seguimiento.estados.interrumpido",
+        "seguimiento.etapa",
+        "seguimiento.progreso",
+        "seguimiento.ultimoLatido",
+        "seguimiento.duracion",
+        "seguimiento.reintentoDe",
+        "seguimiento.trabajadorInactivo",
+        "seguimiento.actualizando",
+        "seguimiento.resultados",
+        "seguimiento.verEvaluacion",
+        "seguimiento.reintentar",
+        "seguimiento.reintentando",
+        "seguimiento.reproducibilidad",
+        "seguimiento.commit",
+        "seguimiento.si",
+        "seguimiento.no",
+        "seguimiento.desconocido",
+        "seguimiento.semillas",
+        "seguimiento.versiones",
+        "seguimiento.cargando",
+        "historial.fecha",
+        "historial.estado",
+        "historial.modelos",
+        "historial.acciones",
+        "historial.verEvaluacion",
+        "historial.reintento",
+        "historial.noAplica",
+        "origenes.web",
+        "origenes.importado",
+        "demostracion",
+        "prediccion.modelo",
+        "prediccion.columnasNecesarias",
+        "prediccion.archivoAyuda",
+        "prediccion.columnaId",
+        "prediccion.enviar",
+        "prediccion.enviando",
+        "prediccion.sinArchivo",
+        "prediccion.cargando",
+        "lote.resumen",
+        "lote.archivo",
+        "lote.umbral",
+        "lote.ignoradas",
+        "lote.ninguna",
+        "lote.fila",
+        "lote.identificador",
+        "lote.marcado",
+        "lote.noMarcado",
+        "lote.filtros",
+        "lote.soloMarcados",
+        "lote.buscar",
+        "lote.minimo",
+        "lote.ordenarPor",
+        "lote.anterior",
+        "lote.siguiente",
+        "lote.descargar",
+        "detalleTecnico",
+        "grafico.verTabla",
+        "explicacionGlobal.modelo",
+        "explicacionGlobal.fuente",
+        "explicacionGlobal.importancia",
+        "explicacionGlobal.posicion",
+        "explicacionGlobal.cargando",
+        "explicacionLocal.fila",
+        "explicacionLocal.factores",
+        "explicacionLocal.extrema",
+        "explicacionLocal.grafico",
+        "explicacionLocal.contribucion",
+        "explicacionLocal.logOdds",
+        "explicacionLocal.valor",
+        "explicacionLocal.cargando",
+        "calibracion.titulo",
+        "calibracion.ejeX",
+        "calibracion.calibrada",
+        "calibracion.sinCalibrar",
+        "calibracion.diagonal",
+        "evaluacion.titulo",
+        "evaluacion.resumen",
+        "evaluacion.umbral",
+        "evaluacion.modelosComparados",
+        "evaluacion.papel",
+        "evaluacion.papeles.candidato",
+        "evaluacion.metodoCalibracion",
+        "evaluacion.contraste",
+        "evaluacion.comparados",
+        "evaluacion.diferencia",
+        "evaluacion.holmSobre",
+        "evaluacion.parsimoniaTabla",
+        "evaluacion.perdida",
+        "evaluacion.cumple",
+        "evaluacion.si",
+        "evaluacion.no",
+        "evaluacion.marcados",
+        "evaluacion.noMarcados",
+        "evaluacion.brierSinCalibrar",
+        "evaluacion.brierCalibrado",
+        "evaluacion.equidad",
+        "evaluacion.subgrupo",
+        "evaluacion.nota",
+        "evaluacion.soloDescriptiva",
+        "evaluacion.diferenciaSensibilidad",
+        "evaluacion.diferenciaFalsosPositivos",
+        "evaluacion.sinValor",
+        "evaluacion.cargando",
+        "evaluacion.descargar",
+        "evaluacionPrueba.evaluando",
+        "evaluacionPrueba.fecha",
+        "evaluacionPrueba.rocAuc",
+        "evaluacionPrueba.prAuc",
+        "evaluacionPrueba.brier",
+        "evaluacionPrueba.tasaFalsosPositivos",
+        "noEncontrada.titulo",
+        "noEncontrada.texto",
+        "noEncontrada.volver",
+        "avisos.informacion",
+        "avisos.cautela",
+        "avisos.error",
+        "apiCopias.avisoPrivacidad",
+        "apiCopias.avisoDemostracion",
+        "nombreModelo",
+        "textoMostrando",
+        "textoPagina",
+        "tituloRuta",
+        "textoEtapas"
+      ]
+    },
+    {
+      "ruta": "api/textos.py",
+      "recuento": {
+        "cambiado": 62,
+        "nuevo": 29,
+        "retirado": 1,
+        "sin_cambio": 29
+      },
+      "filas": [
+        {
+          "clave": "ERROR_BD_NO_DISPONIBLE",
+          "estado": "cambiado",
+          "antes": "La base de datos no está disponible.",
+          "despues": "La base de datos no responde. Si usa la plataforma en su equipo, compruebe que la base de datos está en marcha y vuelva a intentarlo."
+        },
+        {
+          "clave": "ERROR_PETICION",
+          "estado": "cambiado",
+          "antes": "La petición no se ha podido atender.",
+          "despues": "La petición no se ha podido atender. Vuelva a intentarlo."
+        },
+        {
+          "clave": "GUIA_DATOS",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "«Cómo preparar sus datos»"
+        },
+        {
+          "clave": "ERROR_NO_CSV",
+          "estado": "cambiado",
+          "antes": "El archivo debe ser un CSV en UTF-8 separado por comas o por punto y coma.",
+          "despues": "El archivo no se puede leer como CSV. Guárdelo como «CSV UTF-8», con las columnas separadas por comas o por punto y coma, y súbalo de nuevo; la guía «Cómo preparar sus datos» explica cómo hacerlo."
+        },
+        {
+          "clave": "ERROR_SIN_FILAS",
+          "estado": "cambiado",
+          "antes": "El archivo no tiene filas de datos.",
+          "despues": "El archivo no tiene filas de datos debajo de la fila con los nombres de las columnas. Compruebe que ha elegido el archivo correcto."
+        },
+        {
+          "clave": "ERROR_POCAS_COLUMNAS",
+          "estado": "cambiado",
+          "antes": "Se necesitan al menos 2 columnas.",
+          "despues": "Solo se ha encontrado una columna. Compruebe que las columnas están separadas por comas o por punto y coma; se necesitan al menos 2."
+        },
+        {
+          "clave": "PALABRAS_POSTERIORES",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "[\"baja\", \"final\", \"result\", \"resultado\", \"unregistration\"]"
+        },
+        {
+          "clave": "PALABRAS_PERSONALES",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "[\"apellido\", \"apellidos\", \"correo\", \"dni\", \"documento\", \"email\", \"mail\", \"name\", \"nie\", \"nif\", \"nombre\", \"nombres\", \"pasaporte\", \"phone\", \"surname\", \"telefono\"]"
+        },
+        {
+          "clave": "PALABRAS_IDENTIFICADOR",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "[\"codigo\", \"id\", \"identificador\"]"
+        },
+        {
+          "clave": "error_columnas_repetidas",
+          "estado": "cambiado",
+          "antes": "def error_columnas_repetidas(nombres: list[str]) -> str:\n    return f\"Hay columnas con el mismo nombre: {', '.join(nombres)}.\"",
+          "despues": "def error_columnas_repetidas(nombres: list[str]) -> str:\n    return (f\"Hay varias columnas con el mismo nombre: {', '.join(nombres)}. Cambie el nombre en el archivo para que cada \"\n            \"columna tenga uno distinto y súbalo de nuevo.\")"
+        },
+        {
+          "clave": "error_tamano_maximo",
+          "estado": "cambiado",
+          "antes": "def error_tamano_maximo(mb: int) -> str:\n    return f\"El archivo supera el tamaño máximo de {mb} MB.\"",
+          "despues": "def error_tamano_maximo(mb: int) -> str:\n    return f\"El archivo supera el tamaño máximo de {mb} MB. Quite las columnas que no vaya a usar y súbalo de nuevo.\""
+        },
+        {
+          "clave": "aviso_identificador",
+          "estado": "cambiado",
+          "antes": "def aviso_identificador(columna: str) -> str:\n    return (f\"La columna «{columna}» parece un identificador; excluirla de las variables protege la privacidad y evita \"\n            \"que el modelo memorice filas.\")",
+          "despues": "def aviso_identificador(columna: str) -> str:\n    return (f\"La columna «{columna}» parece un identificador; en el paso siguiente márquela como «No usar»: así se \"\n            \"protege la privacidad y el modelo no memoriza a estudiantes concretos.\")"
+        },
+        {
+          "clave": "aviso_dato_personal",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "def aviso_dato_personal(columna: str) -> str:\n    return (f\"La columna «{columna}» parece contener datos personales (nombres, correos o documentos de identidad). La \"\n            \"plataforma no los necesita: lo más prudente es quitarla del archivo y subirlo de nuevo; si no, márquela como \"\n            \"«No usar» en el paso siguiente.\")"
+        },
+        {
+          "clave": "aviso_posterior",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "def aviso_posterior(columna: str) -> str:\n    return (f\"El nombre de la columna «{columna}» sugiere un dato que solo se conoce al final del curso (resultado final, \"\n            \"baja…). Si es así y no es la columna del retiro, márquela como «No usar» en el paso siguiente: en la semana \"\n            f\"del curso en que se estima, ese dato todavía no existe. Lo explica la guía {GUIA_DATOS}.\")"
+        },
+        {
+          "clave": "aviso_coma_decimal",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "def aviso_coma_decimal(columnas: list[str]) -> str:\n    nombres = \", \".join(f\"«{c}»\" for c in columnas)\n    if len(columnas) == 1:\n        return f\"La columna {nombres} usa coma decimal y se ha leído como número; compruébelo en la tabla.\"\n    return f\"Las columnas {nombres} usan coma decimal y se han leído como números; compruébelo en la tabla.\""
+        },
+        {
+          "clave": "aviso_columna_vacia",
+          "estado": "cambiado",
+          "antes": "def aviso_columna_vacia(columna: str) -> str:\n    return f\"La columna «{columna}» no tiene ningún valor.\"",
+          "despues": "def aviso_columna_vacia(columna: str) -> str:\n    return f\"La columna «{columna}» no tiene ningún valor; márquela como «No usar» en el paso siguiente.\""
+        },
+        {
+          "clave": "aviso_columna_constante",
+          "estado": "cambiado",
+          "antes": "def aviso_columna_constante(columna: str) -> str:\n    return f\"La columna «{columna}» tiene el mismo valor en todas las filas; no aporta información al modelo.\"",
+          "despues": "def aviso_columna_constante(columna: str) -> str:\n    return (f\"La columna «{columna}» tiene el mismo valor en todas las filas; no aporta información al modelo y puede \"\n            \"marcarla como «No usar» en el paso siguiente.\")"
+        },
+        {
+          "clave": "texto_resumen_carga",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "def texto_resumen_carga(n_filas: int, n_columnas: int, n_con_vacios: int) -> str:\n    \"\"\"Frase antes de la tabla de columnas (B4); el retiro y los cursos se resumen al configurar (texto_resumen_entrenamiento).\"\"\"\n    filas = \"1 fila\" if n_filas == 1 else f\"{miles(n_filas)} filas\"\n    vacios = (\"ninguna columna tiene valores vacíos\" if not n_con_vacios else\n              \"1 columna tiene valores vacíos\" if n_con_vacios == 1 else f\"{n_con_vacios} columnas tienen valores vacíos\")\n    return f\"El archivo tiene {filas} y {n_columnas} columnas; {vacios}.\""
+        },
+        {
+          "clave": "texto_resumen_entrenamiento",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "def texto_resumen_entrenamiento(n: int, n_grupos: int | None, prevalencia: float) -> str:\n    \"\"\"«Para entrenar hay 1245 matrículas de 6 cursos; el 18 % se retiró.» Solo con las filas de entrenamiento: el grupo\n    reservado no se describe antes de la comprobación final.\"\"\"\n    porcentaje = round(100 * prevalencia)\n    cifra = \"menos del 1 %\" if prevalencia and not porcentaje else f\"el {porcentaje} %\"\n    cursos = \"\" if n_grupos is None else (\" de 1 curso\" if n_grupos == 1 else f\" de {miles(n_grupos)} cursos\")\n    return f\"Para entrenar hay {miles(n)} matrículas{cursos}; {cifra} se retiró.\""
+        },
+        {
+          "clave": "AVISO_FUENTE_VALIDACION",
+          "estado": "cambiado",
+          "antes": "Métricas de validación cruzada sobre los datos de entrenamiento (predicciones out-of-fold), no de una cohorte de prueba.",
+          "despues": "Cifras de la validación con los cursos usados para entrenar: cada matrícula se estimó con un modelo que no la había visto. No proceden de un curso nuevo."
+        },
+        {
+          "clave": "TEXTO_ROC_AUC",
+          "estado": "cambiado",
+          "antes": "Capacidad del modelo para ordenar a quien tiene el resultado positivo por encima de quien no (0,5 = azar; 1 = perfecta).",
+          "despues": "Capacidad del modelo para ordenar a quien se retira por encima de quien no (0,5 = azar; 1 = perfecta)."
+        },
+        {
+          "clave": "AVISO_UMBRAL_CURSO_NUEVO",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "La capacidad del modelo para ordenar a los estudiantes suele mantenerse en un curso nuevo, pero la proporción de retiros que se marcan y el número de estudiantes marcados pueden cambiar: el umbral de alerta se fijó con cursos anteriores. Conviene revisar el umbral con los primeros resultados del curso."
+        },
+        {
+          "clave": "LECTURA_SIN_RECUENTOS",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "No se muestra una lectura en frases de la curva: este modelo se guardó sin el número de matrículas de cada tramo."
+        },
+        {
+          "clave": "LECTURA_TRAMO_PEQUENO",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "No se muestra una lectura en frases de la curva: el tramo más cercano al 30 % tiene menos de {minimo} matrículas."
+        },
+        {
+          "clave": "LECTURA_TRAMO_ALEJADO",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "No se muestra una lectura en frases de la curva: en el tramo más cercano al 30 %, la probabilidad estimada y la proporción que se retiró se separan más de {puntos} puntos."
+        },
+        {
+          "clave": "SIN_CURVA_CALIBRACION",
+          "estado": "cambiado",
+          "antes": "Las predicciones out-of-fold del experimento de origen no están disponibles en este equipo.",
+          "despues": "Las estimaciones de la validación del entrenamiento de origen no están disponibles en este equipo."
+        },
+        {
+          "clave": "ERROR_NO_TERMINADO",
+          "estado": "cambiado",
+          "antes": "El experimento aún no ha terminado (estado: {estado}).",
+          "despues": "El entrenamiento aún no ha terminado (estado: {estado}). Vuelva cuando termine; su estado se ve en «Entrenamientos anteriores»."
+        },
+        {
+          "clave": "LECTURAS",
+          "estado": "cambiado",
+          "antes": "{\"ventaja_relevante\": \"El mejor modelo AutoML ordena mejor que la regresión logística optimizada, con una diferencia relevante (al menos 0,02).\", \"detectable_sin_relevancia\": \"Hay una diferencia detectable, pero menor que 0,02: sin relevancia práctica.\", \"equivalencia_practica\": \"El intervalo de la diferencia queda dentro de ±0,02: rendimiento equivalente en la práctica.\", \"no_concluyente\": \"Los datos no permiten concluir si hay diferencia.\", \"desventaja_relevante\": \"La regresión logística optimizada ordena mejor que el mejor modelo AutoML, con una diferencia relevante (al menos 0,02).\"}",
+          "despues": "{\"ventaja_relevante\": \"El mejor de los modelos más complejos ordena a los estudiantes mejor que la regresión logística, con una diferencia relevante (al menos 0,02 de ROC-AUC).\", \"detectable_sin_relevancia\": \"Hay una diferencia detectable entre el mejor de los modelos más complejos y la regresión logística, pero menor que 0,02 de ROC-AUC: sin relevancia práctica.\", \"equivalencia_practica\": \"El mejor de los modelos más complejos y la regresión logística ordenan a los estudiantes de forma equivalente en la práctica (la diferencia queda dentro de ±0,02 de ROC-AUC).\", \"no_concluyente\": \"Los datos no permiten concluir si el mejor de los modelos más complejos ordena mejor o peor que la regresión logística.\", \"desventaja_relevante\": \"La regresión logística ordena a los estudiantes mejor que el mejor de los modelos más complejos, con una diferencia relevante (al menos 0,02 de ROC-AUC).\"}"
+        },
+        {
+          "clave": "TEXTO_PREVIO_PRUEBA",
+          "estado": "cambiado",
+          "antes": "Esta evaluación se hace una sola vez y no cambia el modelo ni el umbral.",
+          "despues": "Esta comprobación se hace una sola vez y no cambia el modelo ni el umbral de alerta."
+        },
+        {
+          "clave": "AVISO_FUENTE_PRUEBA",
+          "estado": "cambiado",
+          "antes": "Métricas en la cohorte de prueba reservada, calculadas una sola vez con el modelo y el umbral fijados en el entrenamiento; estas filas no intervinieron en el entrenamiento ni en la elección del modelo.",
+          "despues": "Cifras de la comprobación final en el grupo reservado, calculadas una sola vez con el modelo y el umbral de alerta fijados en el entrenamiento; estas matrículas no intervinieron en el entrenamiento ni en la elección del modelo."
+        },
+        {
+          "clave": "ERROR_CONFIRMAR",
+          "estado": "cambiado",
+          "antes": "La evaluación en la cohorte de prueba debe confirmarse («confirmar»: true). Esta evaluación se hace una sola vez y no cambia el modelo ni el umbral.",
+          "despues": "La comprobación final debe confirmarse («confirmar»: true). Esta comprobación se hace una sola vez y no cambia el modelo ni el umbral de alerta."
+        },
+        {
+          "clave": "ERROR_SIN_COHORTE",
+          "estado": "cambiado",
+          "antes": "Este experimento no tiene cohorte de prueba reservada.",
+          "despues": "Este entrenamiento no tiene grupo reservado para la comprobación final."
+        },
+        {
+          "clave": "ERROR_DATOS_YA_EVALUADOS",
+          "estado": "cambiado",
+          "antes": "Estos datos ya se evaluaron con esta cohorte de prueba en otro experimento; la cohorte de prueba se usa una sola vez.",
+          "despues": "Este grupo reservado ya se usó para la comprobación final en otro entrenamiento con los mismos datos; se usa una sola vez."
+        },
+        {
+          "clave": "ERROR_PRUEBA_UNA_CLASE",
+          "estado": "cambiado",
+          "antes": "La cohorte de prueba solo tiene casos de una clase: no se pueden calcular las métricas.",
+          "despues": "En el grupo reservado, o todos se retiraron o ninguno: no se pueden calcular las cifras."
+        },
+        {
+          "clave": "SIN_MARCADOS",
+          "estado": "cambiado",
+          "antes": "Con este umbral no se marca a ningún caso; la precisión no se puede calcular.",
+          "despues": "Con este umbral de alerta no queda marcado ningún estudiante; la precisión no se puede calcular."
+        },
+        {
+          "clave": "ERROR_COHORTE_DISTINTA",
+          "estado": "cambiado",
+          "antes": "Las filas de la cohorte de prueba no coinciden con las reservadas al entrenar.",
+          "despues": "Las matrículas del grupo reservado no coinciden con las apartadas al entrenar."
+        },
+        {
+          "clave": "error_ya_evaluado",
+          "estado": "cambiado",
+          "antes": "def error_ya_evaluado(fecha: str) -> str:\n    return f\"La evaluación en la cohorte de prueba ya se hizo ({fecha}); se usa una sola vez.\"",
+          "despues": "def error_ya_evaluado(fecha: str) -> str:\n    return f\"La comprobación final ya se hizo ({fecha}); se hace una sola vez.\""
+        },
+        {
+          "clave": "error_ya_reintentado",
+          "estado": "cambiado",
+          "antes": "def error_ya_reintentado(id_: str) -> str:\n    return f\"Este experimento ya se ha reintentado ({id_}); si el reintento falla, reintente ese.\"",
+          "despues": "def error_ya_reintentado(id_: str) -> str:\n    return f\"Este entrenamiento ya se ha reintentado ({id_}); si el reintento falla, reintente ese.\""
+        },
+        {
+          "clave": "texto_pr_auc",
+          "estado": "cambiado",
+          "antes": "def texto_pr_auc(prevalencia: float) -> str:\n    return (f\"Resume la precisión del modelo a lo largo de todos los umbrales; un modelo al azar obtendría la proporción \"\n            f\"de casos positivos ({round(100 * prevalencia)} %).\")",
+          "despues": "def texto_pr_auc(prevalencia: float) -> str:\n    return (f\"Resume la precisión del modelo a lo largo de todos los umbrales; un modelo al azar obtendría la proporción \"\n            f\"de retiros ({round(100 * prevalencia)} %).\")"
+        },
+        {
+          "clave": "textos_punto_operacion",
+          "estado": "cambiado",
+          "antes": "def textos_punto_operacion(sensibilidad: float, precision: float | None, tasa_alerta: float) -> dict:\n    # precision es None si el umbral no marca a ningún caso (posible en la cohorte de prueba).\n    return {\"sensibilidad\": f\"De cada 10 casos positivos, el modelo marca a {round(10 * sensibilidad)}.\",\n            \"precision\": (f\"De cada 10 marcados, {round(10 * precision)} son positivos.\" if precision is not None\n                          else SIN_MARCADOS),\n            \"tasa_alerta\": f\"Se marcaría al {round(100 * tasa_alerta)} % de los casos.\"}",
+          "despues": "def textos_punto_operacion(sensibilidad: float, precision: float | None, tasa_alerta: float) -> dict:\n    # precision es None si el umbral no marca a ningún caso (posible en la cohorte de prueba).\n    return {\"sensibilidad\": f\"De cada 10 estudiantes que se retiraron, el modelo habría marcado a unos \"\n                            f\"{round(10 * sensibilidad)}.\",\n            \"precision\": (f\"De cada 10 marcados, unos {round(10 * precision)} se retiraron.\" if precision is not None\n                          else SIN_MARCADOS),\n            \"tasa_alerta\": f\"Se marcaría a un {round(100 * tasa_alerta)} % de los estudiantes.\"}"
+        },
+        {
+          "clave": "texto_motivo",
+          "estado": "cambiado",
+          "antes": "def texto_motivo(desplegado: str, mejor: str, limite_superior: float | None, margen: float) -> str:\n    if desplegado == mejor:\n        return f\"Se despliega {nombre_modelo(desplegado)}: es el modelo con la ROC-AUC más alta.\"\n    return (f\"Se despliega {nombre_modelo(desplegado)}: es el modelo más simple cuya pérdida de ROC-AUC frente al mejor \"\n            f\"({nombre_modelo(mejor)}) tiene un límite superior del intervalo del 95 % ({coma(limite_superior, 4)}) por \"\n            f\"debajo de {coma(margen)}.\")",
+          "despues": "def texto_motivo(desplegado: str, mejor: str) -> str:\n    if desplegado == mejor:\n        return f\"Se usa {nombre_modelo(desplegado)}: es el modelo que mejor ordena a los estudiantes en la validación.\"\n    return (f\"Se usa {nombre_modelo(desplegado)}: los modelos más complejos no fueron claramente mejores, así que se \"\n            \"eligió el más sencillo y fácil de explicar.\")"
+        },
+        {
+          "clave": "texto_motivo_detalle",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "def texto_motivo_detalle(desplegado: str, mejor: str, limite_superior: float | None, margen: float) -> str | None:\n    \"\"\"La cifra de la elección por parsimonia, para el detalle técnico; None si el elegido es el mejor.\"\"\"\n    if desplegado == mejor:\n        return None\n    return (f\"Pérdida de ROC-AUC de {nombre_modelo(desplegado)} frente a {nombre_modelo(mejor)}: límite superior del \"\n            f\"intervalo del 95 % {coma(limite_superior, 4)}, por debajo de {coma(margen)}.\")"
+        },
+        {
+          "clave": "_lista",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "def _lista(elementos: list[str]) -> str:\n    return elementos[0] if len(elementos) == 1 else f\"{', '.join(elementos[:-1])} y {elementos[-1]}\""
+        },
+        {
+          "clave": "contexto_ficha",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "def contexto_ficha(origen: str, momento: str | None, descripcion: str | None) -> str:\n    \"\"\"Cómo se nombra el entrenamiento en la ficha (U-8): la nota del usuario o, en los importados, el momento del\n    modelo; la plataforma no conoce la semana de un entrenamiento web.\"\"\"\n    if origen == \"importado\" and momento:\n        return f\"Para la {momento}\"\n    if descripcion:\n        return f\"En el entrenamiento «{descripcion}»\"\n    return f\"Para «{momento}»\" if momento else \"En este entrenamiento\""
+        },
+        {
+          "clave": "texto_ficha_modelo",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "def texto_ficha_modelo(contexto: str, desplegado: str, mejor: str) -> str:\n    if desplegado == mejor:\n        return (f\"{contexto} se usa {nombre_modelo(desplegado)}: es el modelo que mejor ordena a los estudiantes en la \"\n                \"validación.\")\n    return (f\"{contexto} se usa {nombre_modelo(desplegado)}: los modelos más complejos no fueron claramente mejores, así \"\n            \"que se eligió el más sencillo y fácil de explicar.\")"
+        },
+        {
+          "clave": "texto_lectura_calibracion",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "def texto_lectura_calibracion(predicha: float, observada: float) -> str:\n    \"\"\"Lectura U-5 de un tramo de la curva de calibración de la validación.\"\"\"\n    de_cada_10 = round(10 * observada)\n    frecuencia = f\"{de_cada_10} de cada 10\" if de_cada_10 else f\"{round(100 * observada)} de cada 100\"\n    return (f\"En los cursos anteriores, cuando el modelo estimaba alrededor del {round(100 * predicha)} %, se retiraban \"\n            f\"aproximadamente {frecuencia}.\")"
+        },
+        {
+          "clave": "_puntos",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "def _puntos(proporcion: float) -> str:\n    puntos = round(100 * proporcion)\n    return \"menos de 1 punto\" if puntos == 0 else f\"{puntos} punto{'s' if puntos != 1 else ''}\""
+        },
+        {
+          "clave": "texto_ficha_equidad",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "def texto_ficha_equidad(diferencias: dict[str, float | None]) -> str:\n    \"\"\"diferencias = {nombre llano del atributo: diferencia máxima de sensibilidad entre subgrupos (proporción) o None}.\"\"\"\n    con_cifra = [f\"{_puntos(d)} según {a}\" for a, d in diferencias.items() if d is not None]\n    if not con_cifra:\n        return f\"Las cifras por subgrupo ({_lista(list(diferencias))}) están en el detalle técnico.\"\n    return (f\"Entre subgrupos, la proporción de retiros que se marcan difiere hasta {_lista(con_cifra)}; las cifras por \"\n            \"subgrupo están en el detalle técnico.\")"
+        },
+        {
+          "clave": "texto_sensibles",
+          "estado": "cambiado",
+          "antes": "def texto_sensibles(variables: list[str]) -> str:\n    return (f\"Las variables sensibles ({', '.join(variables)}) no se usan para predecir; se muestran las métricas por \"\n            \"subgrupo.\")",
+          "despues": "def texto_sensibles(variables: list[str]) -> str:\n    return (f\"Los datos sensibles ({', '.join(variables)}) no se usan para estimar; sirven para mostrar los resultados \"\n            \"por subgrupo.\")"
+        },
+        {
+          "clave": "descripcion_importado",
+          "estado": "cambiado",
+          "antes": "def descripcion_importado(experimento: str, evaluacion_de: str) -> str:\n    return (f\"Modelos finales de {experimento}, preparados con los scripts de ml/; las métricas son las de validación \"\n            f\"cruzada de {evaluacion_de}.\")",
+          "despues": "def descripcion_importado(experimento: str, evaluacion_de: str) -> str:\n    return (f\"Modelos de {experimento}, preparados fuera de la plataforma con los scripts del proyecto; las cifras son \"\n            f\"las de la validación de {evaluacion_de}.\")"
+        },
+        {
+          "clave": "AVISO_RENDIMIENTO",
+          "estado": "cambiado",
+          "antes": "Estas estimaciones no miden el rendimiento del modelo. Si las filas formaron parte de su entrenamiento, como los datos de demostración, están dentro de la muestra y solo sirven para mostrar el funcionamiento de la plataforma.",
+          "despues": "Estas estimaciones no miden el acierto del modelo. Si estas matrículas formaron parte de su entrenamiento, como las de los datos de demostración, solo sirven para mostrar el funcionamiento de la plataforma."
+        },
+        {
+          "clave": "ERROR_NO_DESPLEGADO",
+          "estado": "cambiado",
+          "antes": "Este modelo no está desplegado y no puede usarse para predecir.",
+          "despues": "Este modelo no está disponible para estimar."
+        },
+        {
+          "clave": "error_max_filas",
+          "estado": "cambiado",
+          "antes": "def error_max_filas(n: int, maximo: int) -> str:\n    return f\"El archivo tiene {miles(n)} filas; el máximo por lote es {miles(maximo)}.\"",
+          "despues": "def error_max_filas(n: int, maximo: int) -> str:\n    return f\"El archivo tiene {miles(n)} filas; el máximo por archivo es {miles(maximo)}.\""
+        },
+        {
+          "clave": "error_faltan_columnas",
+          "estado": "cambiado",
+          "antes": "def error_faltan_columnas(columnas: list[str]) -> str:\n    return f\"Faltan columnas que el modelo necesita: {', '.join(columnas)}.\"",
+          "despues": "def error_faltan_columnas(columnas: list[str]) -> str:\n    nombres = \", \".join(f\"«{c}»\" for c in columnas)\n    if len(columnas) == 1:\n        return (f\"El archivo para estimar no trae la columna {nombres}, que el modelo necesita. Añádala con el mismo \"\n                \"nombre que tenía en el archivo de entrenamiento.\")\n    return (f\"El archivo para estimar no trae las columnas {nombres}, que el modelo necesita. Añádalas con el mismo \"\n            \"nombre que tenían en el archivo de entrenamiento.\")"
+        },
+        {
+          "clave": "error_no_numerica",
+          "estado": "cambiado",
+          "antes": "def error_no_numerica(columna: str, fila: int, valor: str) -> str:\n    return f\"La columna «{columna}» debe ser numérica (fila {fila}: «{valor}»).\"",
+          "despues": "def error_no_numerica(columna: str, fila: int, valor: str) -> str:\n    return (f\"La columna «{columna}» debe tener números, pero en la fila {fila} (sin contar la de los nombres de las \"\n            f\"columnas) hay «{valor}». Corrija ese valor o deje la celda vacía, y suba el archivo de nuevo.\")"
+        },
+        {
+          "clave": "error_fila_no_existe",
+          "estado": "cambiado",
+          "antes": "def error_fila_no_existe(fila: int, lote: int) -> str:\n    return f\"No existe la fila {fila} del lote {lote}.\"",
+          "despues": "def error_fila_no_existe(fila: int, lote: int) -> str:\n    return f\"No existe la fila {fila} en el archivo de estimaciones {lote}.\""
+        },
+        {
+          "clave": "AVISO_ESCALA",
+          "estado": "cambiado",
+          "antes": "Las contribuciones están en la escala interna del modelo (log-odds, antes de calibrar). Indican cuánto empuja cada variable la estimación hacia arriba o hacia abajo; no suman la probabilidad mostrada, que está calibrada.",
+          "despues": "Las contribuciones están en la escala interna del modelo (log-odds), calculadas sobre la puntuación antes de calibrar. Indican cuánto empuja cada dato la estimación hacia arriba o hacia abajo; su suma no es la probabilidad mostrada, que está calibrada."
+        },
+        {
+          "clave": "GRADOS",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "[[1.0, \"mucho\"], [0.3, \"algo\"], [0.0, \"poco\"]]"
+        },
+        {
+          "clave": "RESUMEN_SIN_CONTRIBUCIONES",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "Ningún dato cambia la estimación del modelo respecto a la de un estudiante medio."
+        },
+        {
+          "clave": "ESCALA_RESUMEN",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "En el resumen en frases, «mucho» corresponde a una contribución de al menos 1,0 en la escala del modelo (multiplica por unas 2,7 la razón entre la probabilidad de retirarse y la de no hacerlo), «algo» a una de entre 0,3 y 1,0 y «poco» a una menor de 0,3."
+        },
+        {
+          "clave": "grado",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "def grado(contribucion: float) -> str:\n    return next(palabra for corte, palabra in GRADOS if abs(contribucion) >= corte)"
+        },
+        {
+          "clave": "texto_resumen_local",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "def texto_resumen_local(aumentan: list[dict], reducen: list[dict]) -> list[str]:\n    \"\"\"Frases «Lo que más eleva / reduce la estimación del modelo: …» con nombre llano, valor y grado U-4; cada elemento\n    es {nombre, valor, contribucion, extrema}.\"\"\"\n    def partes(items: list[dict], verbo: str) -> str:\n        return \"; \".join(f\"{i['nombre']}: {i['valor']} ({verbo} {grado(i['contribucion'])}\"\n                         f\"{'; inusualmente grande' if i['extrema'] else ''})\" for i in items)\n    frases = []\n    if aumentan:\n        frases.append(f\"Lo que más eleva la estimación del modelo: {partes(aumentan, 'la eleva')}.\")\n    if reducen:\n        frases.append(f\"Lo que más la reduce: {partes(reducen, 'la reduce')}.\")\n    return frases or [RESUMEN_SIN_CONTRIBUCIONES]"
+        },
+        {
+          "clave": "texto_encabezado_lote",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "def texto_encabezado_lote(n_filas: int, n_alertas: int) -> str:\n    \"\"\"Encabezado de la lista (B7); la plataforma no conoce la semana, así que habla del umbral «de este modelo».\"\"\"\n    porcentaje = round(100 * n_alertas / n_filas)\n    cifra = \"menos del 1 %\" if n_alertas and not porcentaje else f\"{porcentaje} %\"\n    estudiantes = \"estudiante\" if n_filas == 1 else \"estudiantes\"\n    verbo = \"queda marcado\" if n_alertas == 1 else \"quedan marcados\"\n    return (f\"De {miles(n_filas)} {estudiantes}, {miles(n_alertas)} ({cifra}) {verbo} para seguimiento con el umbral de \"\n            \"alerta de este modelo.\")"
+        },
+        {
+          "clave": "AVISO_EXTREMA",
+          "estado": "cambiado",
+          "antes": "Algunas contribuciones son inusualmente grandes (más de 5 unidades en la escala del modelo). Suelen deberse a un valor poco habitual de la variable en comparación con los datos de entrenamiento; interprételas con cautela. La probabilidad mostrada no cambia.",
+          "despues": "Algunas contribuciones son inusualmente grandes (más de 5 unidades en la escala del modelo). Suelen aparecer cuando el valor del dato es poco habitual en comparación con los cursos usados para entrenar; interprételas con cautela. La probabilidad mostrada no cambia."
+        },
+        {
+          "clave": "SIN_CONTRIBUCION",
+          "estado": "cambiado",
+          "antes": "Sin valores en los datos de entrenamiento: no interviene en la estimación.",
+          "despues": "Sin valores en los cursos usados para entrenar: no interviene en la estimación."
+        },
+        {
+          "clave": "SIN_REFERENCIA",
+          "estado": "cambiado",
+          "antes": "No hay filas de entrenamiento de referencia para este modelo en este equipo; la explicación global no está disponible.",
+          "despues": "No están en este equipo las matrículas de entrenamiento de este modelo; la explicación global no está disponible."
+        },
+        {
+          "clave": "fuente_global",
+          "estado": "cambiado",
+          "antes": "def fuente_global(n_filas: int) -> str:\n    return f\"filas de entrenamiento (n = {miles(n_filas)})\"",
+          "despues": "def fuente_global(n_filas: int) -> str:\n    return f\"matrículas de los cursos usados para entrenar (n = {miles(n_filas)})\""
+        },
+        {
+          "clave": "ERROR_PRESUPUESTO",
+          "estado": "cambiado",
+          "antes": "El presupuesto debe ser «completo» o «demostracion».",
+          "despues": "La duración de la búsqueda debe ser «completo» o «demostracion»."
+        },
+        {
+          "clave": "ERROR_SIN_VARIABLES",
+          "estado": "cambiado",
+          "antes": "No queda ninguna variable para entrenar tras las exclusiones.",
+          "despues": "No queda ningún dato para entrenar después de quitar las columnas marcadas. Desmarque alguna columna de «No usar»."
+        },
+        {
+          "clave": "ERROR_OBJETIVO_EXCLUIDO",
+          "estado": "cambiado",
+          "antes": "La columna objetivo no puede ser también de grupo, excluida ni sensible.",
+          "despues": "La columna que indica el retiro no puede ser también la del curso, ni estar marcada como «No usar» o «Sensible»."
+        },
+        {
+          "clave": "ERROR_COHORTE",
+          "estado": "cambiado",
+          "antes": "La cohorte de prueba debe ser {\"modo\": \"aleatoria\"} o {\"modo\": \"valores\", \"columna\": …, \"valores\": [...]} con al menos un valor.",
+          "despues": "El grupo reservado debe ser {\"modo\": \"aleatoria\"} o {\"modo\": \"valores\", \"columna\": …, \"valores\": [...]} con al menos un valor."
+        },
+        {
+          "clave": "ERROR_CONJUNTO_CAMBIADO",
+          "estado": "cambiado",
+          "antes": "El archivo del conjunto ha cambiado desde que se cargó.",
+          "despues": "El archivo ha cambiado desde que se cargó."
+        },
+        {
+          "clave": "ERROR_PLIEGUES_DISTINTOS",
+          "estado": "cambiado",
+          "antes": "Los pliegues de validación no coinciden con los calculados al configurar el experimento.",
+          "despues": "Las partes de la validación no coinciden con las calculadas al configurar el entrenamiento."
+        },
+        {
+          "clave": "ERROR_INTERRUMPIDO",
+          "estado": "cambiado",
+          "antes": "El proceso de entrenamiento se detuvo antes de terminar (cierre o reinicio). Puede reintentarlo: se creará un experimento nuevo con la misma configuración.",
+          "despues": "El proceso de entrenamiento se detuvo antes de terminar (cierre o reinicio). Puede reintentarlo: se creará un entrenamiento nuevo con la misma configuración."
+        },
+        {
+          "clave": "ERROR_REINTENTO",
+          "estado": "cambiado",
+          "antes": "Solo se puede reintentar un experimento fallido o interrumpido.",
+          "despues": "Solo se puede reintentar un entrenamiento fallido o interrumpido."
+        },
+        {
+          "clave": "SIN_RESPUESTA",
+          "estado": "cambiado",
+          "antes": "El proceso de entrenamiento no responde. Compruebe que está en marcha.",
+          "despues": "El proceso de entrenamiento no responde. Si usa la plataforma en su equipo, compruebe que está en marcha."
+        },
+        {
+          "clave": "AVISO_SIN_GRUPO",
+          "estado": "cambiado",
+          "antes": "Sin columna de grupo, los pliegues se forman al azar (estratificados). Si hay filas relacionadas, como el mismo estudiante en varias cohortes o estudiantes de una misma cohorte, las métricas pueden sobreestimar el rendimiento en una cohorte nueva.",
+          "despues": "Sin columna del curso, las partes de la validación se forman al azar. Si hay matrículas relacionadas, como un mismo estudiante en varios cursos o estudiantes de un mismo curso, las cifras pueden ser más optimistas que lo que ocurrirá en un curso nuevo."
+        },
+        {
+          "clave": "EXCLUIDA_GRUPO",
+          "estado": "cambiado",
+          "antes": "columna de grupo",
+          "despues": "identifica el curso"
+        },
+        {
+          "clave": "EXCLUIDA_COHORTE",
+          "estado": "cambiado",
+          "antes": "define la cohorte de prueba",
+          "despues": "define el grupo reservado"
+        },
+        {
+          "clave": "COHORTE_VALORES",
+          "estado": "cambiado",
+          "antes": "filas cuyo valor está en la lista",
+          "despues": "matrículas cuyo valor está en la lista"
+        },
+        {
+          "clave": "COHORTE_ALEATORIA",
+          "estado": "cambiado",
+          "antes": "20 % de las filas al azar, estratificado por la clase, con semilla",
+          "despues": "20 % de las matrículas al azar, con la misma proporción de retiros y con semilla"
+        },
+        {
+          "clave": "ETAPAS",
+          "estado": "cambiado",
+          "antes": "{\"referencias\": \"Referencias\", \"apilamiento\": \"Apilamiento\", \"comparacion\": \"Comparación y elección del modelo\", \"final\": \"Modelo final\", \"global\": \"Explicación global\", \"equidad\": \"Equidad\"}",
+          "despues": "{\"referencias\": \"Calculando modelos sencillos de referencia…\", \"apilamiento\": \"Probando una combinación de los mejores modelos…\", \"comparacion\": \"Comparando los modelos y eligiendo uno…\", \"final\": \"Entrenando el modelo elegido con todos los cursos y ajustando sus probabilidades…\", \"global\": \"Preparando la explicación global…\", \"equidad\": \"Calculando los resultados por subgrupo…\"}"
+        },
+        {
+          "clave": "error_objetivo_no_existe",
+          "estado": "cambiado",
+          "antes": "def error_objetivo_no_existe(columna: str) -> str:\n    return f\"La columna objetivo «{columna}» no existe en el conjunto.\"",
+          "despues": "def error_objetivo_no_existe(columna: str) -> str:\n    return f\"La columna del retiro «{columna}» no existe en el archivo.\""
+        },
+        {
+          "clave": "error_clase_positiva",
+          "estado": "cambiado",
+          "antes": "def error_clase_positiva(clase: str) -> str:\n    return f\"La clase positiva «{clase}» no aparece en la columna objetivo.\"",
+          "despues": "def error_clase_positiva(clase: str) -> str:\n    return f\"El valor de retiro «{clase}» no aparece en la columna del retiro.\""
+        },
+        {
+          "clave": "error_columnas_desconocidas",
+          "estado": "cambiado",
+          "antes": "def error_columnas_desconocidas(columnas: list[str]) -> str:\n    return f\"Columnas desconocidas: {', '.join(columnas)}.\"",
+          "despues": "def error_columnas_desconocidas(columnas: list[str]) -> str:\n    return f\"El archivo no tiene estas columnas: {', '.join(columnas)}.\""
+        },
+        {
+          "clave": "aviso_sin_objetivo",
+          "estado": "cambiado",
+          "antes": "def aviso_sin_objetivo(n: int) -> str:\n    return f\"{miles(n)} filas no tienen valor en la columna objetivo y no se usan.\"",
+          "despues": "def aviso_sin_objetivo(n: int) -> str:\n    if n == 1:\n        return \"Hay 1 fila sin valor en la columna del retiro: no se usará para entrenar.\"\n    return f\"Hay {miles(n)} filas sin valor en la columna del retiro: no se usarán para entrenar.\""
+        },
+        {
+          "clave": "aviso_excluida",
+          "estado": "cambiado",
+          "antes": "def aviso_excluida(columna: str, motivo: str) -> str:\n    return f\"La columna «{columna}» no se usa para predecir: {motivo}.\"",
+          "despues": "def aviso_excluida(columna: str, motivo: str) -> str:\n    return f\"La columna «{columna}» no se usa para estimar: {motivo}.\""
+        },
+        {
+          "clave": "etapa_familia",
+          "estado": "cambiado",
+          "antes": "def etapa_familia(familia: str, numero: int, total: int) -> str:\n    return f\"Optimizando {nombre_modelo(familia)} (familia {numero} de {total})\"",
+          "despues": "def etapa_familia(familia: str, numero: int, total: int) -> str:\n    \"\"\"Una etapa por tipo de modelo: búsqueda de su configuración y ajuste de sus probabilidades (motor.modelar).\"\"\"\n    return (f\"Probando {total} tipos de modelos y ajustando sus probabilidades: ahora, {nombre_modelo(familia)} \"\n            f\"({numero} de {total})…\")"
+        },
+        {
+          "clave": "ERROR_DICCIONARIO",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "El diccionario de variables debe tener una entrada por columna con su nombre y, si se quiere, descripción, unidad y valores."
+        },
+        {
+          "clave": "CAMPOS_DICCIONARIO",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "{\"nombre\": \"el nombre (obligatorio, hasta 80 caracteres)\", \"descripcion\": \"la descripción (hasta 300 caracteres)\", \"unidad\": \"la unidad (hasta 40 caracteres)\", \"valores\": \"los valores (pares «valor del archivo→valor llano»)\"}"
+        },
+        {
+          "clave": "error_diccionario",
+          "estado": "nuevo",
+          "antes": null,
+          "despues": "def error_diccionario(columna: str, campo: str) -> str:\n    return f\"Revise {CAMPOS_DICCIONARIO.get(campo, campo)} de la columna «{columna}» en el diccionario de variables.\""
+        },
+        {
+          "clave": "TEXTO_CALIBRACION",
+          "estado": "retirado",
+          "antes": "Cuando el modelo estima un 30 %, aproximadamente 3 de cada 10 casos son positivos.",
+          "despues": null
+        }
+      ],
+      "sin_cambio": [
+        "ERROR_INTERNO",
+        "ERROR_RUTA_NO_EXISTE",
+        "ERROR_METODO_NO_PERMITIDO",
+        "AVISO_PRIVACIDAD_CARGA",
+        "ERROR_SIN_ARCHIVO",
+        "error_no_existe",
+        "AVISO_DECISION",
+        "ESTADOS_LLANOS",
+        "NOMBRES_MODELOS",
+        "coma",
+        "nombre_modelo",
+        "error_no_terminado",
+        "TEXTO_PROBABILIDAD",
+        "ERROR_PAQUETE_DISTINTO",
+        "error_columna_id",
+        "ESCALA",
+        "SIN_DATO",
+        "AVISO_CAUSALIDAD",
+        "miles",
+        "ERROR_JSON",
+        "ERROR_CONFIGURACION",
+        "CARACTERES_NO_ADMITIDOS",
+        "ERROR_ENTRENAMIENTO",
+        "ERROR_TRABAJADOR_ACTIVO",
+        "AVISO_DEMOSTRACION",
+        "error_falta_campo",
+        "error_lista_columnas",
+        "error_nombre_columna",
+        "error_valores_columna"
+      ]
+    }
+  ]
+}

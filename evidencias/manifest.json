@@ -1,6 +1,6 @@
 {
-  "generado": "2026-12-04T18:21:41",
-  "commit": "8482b8c",
+  "generado": "2026-12-04T18:35:36",
+  "commit": "b76732e",
   "experimentos": [
     "experimentos/exp-2026-10-05-01.json",
     "experimentos/exp-2026-10-05-02.json",
@@ -781,6 +781,18 @@
       "descripcion": "Comprobación de que los CSV usados no tienen filas de 2014J",
       "informe": "ux-2026-12-04-03",
       "commit": "8482b8c"
+    },
+    {
+      "archivo": "usabilidad/final/ux-2026-12-04-04_textos.json",
+      "descripcion": "Textos antes → después (B1-B10) en JSON",
+      "informe": "ux-2026-12-04-04",
+      "commit": "b76732e"
+    },
+    {
+      "archivo": "usabilidad/textos_antes_despues.md",
+      "descripcion": "Tabla antes → después de los textos de la interfaz y de la API",
+      "informe": "ux-2026-12-04-04",
+      "commit": "b76732e"
     }
   ]
 }
