@@ -1,6 +1,6 @@
 {
-  "generado": "2026-12-04T16:29:53",
-  "commit": "4043fcc",
+  "generado": "2026-12-04T17:55:20",
+  "commit": "3957026",
   "experimentos": [
     "experimentos/exp-2026-10-05-01.json",
     "experimentos/exp-2026-10-05-02.json",
@@ -304,9 +304,210 @@
       }
     },
     {
+      "archivo": "capturas/web-cierre-guia-datos.png",
+      "descripcion": "Antes de empezar: Cómo preparar sus datos, con las plantillas",
+      "commit": "4043fcc",
+      "datos": {
+        "experimento": null,
+        "auditoria": "ux-2026-12-04-01",
+        "vista": "guia-datos",
+        "ventana": "1280 × 800",
+        "motivo_null": "vista de ayuda: no muestra datos de ningún experimento"
+      }
+    },
+    {
+      "archivo": "capturas/web-cierre-glosario.png",
+      "descripcion": "Antes de empezar: Glosario",
+      "commit": "4043fcc",
+      "datos": {
+        "experimento": null,
+        "auditoria": "ux-2026-12-04-01",
+        "vista": "glosario",
+        "ventana": "1280 × 800",
+        "motivo_null": "vista de ayuda: no muestra datos de ningún experimento"
+      }
+    },
+    {
+      "archivo": "capturas/web-cierre-que-hace.png",
+      "descripcion": "Antes de empezar: Qué hace y qué no hace la plataforma",
+      "commit": "4043fcc",
+      "datos": {
+        "experimento": null,
+        "auditoria": "ux-2026-12-04-01",
+        "vista": "que-hace",
+        "ventana": "1280 × 800",
+        "motivo_null": "vista de ayuda: no muestra datos de ningún experimento"
+      }
+    },
+    {
+      "archivo": "capturas/web-cierre-carga-cargado.png",
+      "descripcion": "1. Datos: Datos para entrenar, archivo comprobado",
+      "commit": "4043fcc",
+      "datos": {
+        "experimento": null,
+        "auditoria": "ux-2026-12-04-01",
+        "vista": "carga-cargado",
+        "ventana": "1280 × 800",
+        "motivo_null": "paso anterior al entrenamiento: muestra el CSV cargado, aún sin experimento",
+        "csv": {
+          "ruta": "data/procesado/demo/entrenamiento_semana_4.csv",
+          "sha256": "d157df0679aaad3bb1d33ddbd92a8b4d99153b5aea18517cd6867c1c4ef612c6"
+        }
+      }
+    },
+    {
+      "archivo": "capturas/web-cierre-configuracion.png",
+      "descripcion": "2. Configuración: Configurar el entrenamiento",
+      "commit": "4043fcc",
+      "datos": {
+        "experimento": null,
+        "auditoria": "ux-2026-12-04-01",
+        "vista": "configuracion",
+        "ventana": "1280 × 800",
+        "motivo_null": "paso anterior al entrenamiento: muestra el CSV cargado, aún sin experimento",
+        "csv": {
+          "ruta": "data/procesado/demo/entrenamiento_semana_4.csv",
+          "sha256": "d157df0679aaad3bb1d33ddbd92a8b4d99153b5aea18517cd6867c1c4ef612c6"
+        }
+      }
+    },
+    {
+      "archivo": "capturas/web-cierre-seguimiento.png",
+      "descripcion": "3. Entrenamiento: Seguimiento del entrenamiento",
+      "commit": "4043fcc",
+      "datos": {
+        "experimento": "web-2026-12-04-01",
+        "auditoria": "ux-2026-12-04-01",
+        "vista": "seguimiento",
+        "ventana": "1280 × 800",
+        "csv": {
+          "ruta": "data/procesado/demo/entrenamiento_semana_4.csv",
+          "sha256": "d157df0679aaad3bb1d33ddbd92a8b4d99153b5aea18517cd6867c1c4ef612c6"
+        }
+      }
+    },
+    {
+      "archivo": "capturas/web-cierre-evaluacion-resumen.png",
+      "descripcion": "4. Evaluación: Evaluación, tarjeta «En pocas palabras» (semana 4)",
+      "commit": "4043fcc",
+      "datos": {
+        "experimento": "exp-2026-10-29-03",
+        "auditoria": "ux-2026-12-04-01",
+        "vista": "evaluacion-resumen",
+        "ventana": "1280 × 800"
+      }
+    },
+    {
+      "archivo": "capturas/web-cierre-evaluacion-grupo-reservado.png",
+      "descripcion": "4. Evaluación: Comprobación final en el grupo reservado (conjunto sintético)",
+      "commit": "4043fcc",
+      "datos": {
+        "experimento": "web-2026-12-04-02",
+        "auditoria": "ux-2026-12-04-01",
+        "vista": "evaluacion-grupo-reservado",
+        "ventana": "1280 × 800",
+        "csv": {
+          "ruta": "data/procesado/sintetico/sintetico_entrenamiento.csv",
+          "sha256": "5e0560a13413f8beabac8f272b3533afce343a9a5506bc385b2619c3c48c04e0"
+        },
+        "sintetico": true
+      }
+    },
+    {
+      "archivo": "capturas/web-cierre-modelos.png",
+      "descripcion": "5. Estimación: Modelos disponibles",
+      "commit": "4043fcc",
+      "datos": {
+        "experimento": "exp-2026-10-29-03",
+        "auditoria": "ux-2026-12-04-01",
+        "vista": "modelos",
+        "ventana": "1280 × 800"
+      }
+    },
+    {
+      "archivo": "capturas/web-cierre-lote.png",
+      "descripcion": "5. Estimación: Probabilidades estimadas del lote (semana 4)",
+      "commit": "4043fcc",
+      "datos": {
+        "experimento": "exp-2026-10-29-03",
+        "auditoria": "ux-2026-12-04-01",
+        "vista": "lote",
+        "ventana": "1280 × 800",
+        "csv": {
+          "ruta": "data/procesado/demo/semana_4_2014B.csv",
+          "sha256": "d633e9d337551e6a22bb4495ba4e6c868b62aadd181dfd5e512d6852f5e86357"
+        }
+      }
+    },
+    {
+      "archivo": "capturas/web-cierre-explicacion-global.png",
+      "descripcion": "6. Explicación: Explicación global (semana 4)",
+      "commit": "4043fcc",
+      "datos": {
+        "experimento": "exp-2026-10-29-03",
+        "auditoria": "ux-2026-12-04-01",
+        "vista": "explicacion-global",
+        "ventana": "1280 × 800"
+      }
+    },
+    {
+      "archivo": "capturas/web-cierre-explicacion-local.png",
+      "descripcion": "6. Explicación: Explicación local en frases (semana 4)",
+      "commit": "4043fcc",
+      "datos": {
+        "experimento": "exp-2026-10-29-03",
+        "auditoria": "ux-2026-12-04-01",
+        "vista": "explicacion-local",
+        "ventana": "1280 × 800",
+        "csv": {
+          "ruta": "data/procesado/demo/semana_4_2014B.csv",
+          "sha256": "d633e9d337551e6a22bb4495ba4e6c868b62aadd181dfd5e512d6852f5e86357"
+        },
+        "fila": 1
+      }
+    },
+    {
+      "archivo": "capturas/web-cierre-figura-principal.png",
+      "descripcion": "Figura principal propuesta: Explicación local en frases (semana 4), recortada de la cabecera al aviso «Información»",
+      "commit": "4043fcc",
+      "datos": {
+        "experimento": "exp-2026-10-29-03",
+        "auditoria": "ux-2026-12-04-01",
+        "vista": "explicacion-local",
+        "ventana": "1280 × 800",
+        "csv": {
+          "ruta": "data/procesado/demo/semana_4_2014B.csv",
+          "sha256": "d633e9d337551e6a22bb4495ba4e6c868b62aadd181dfd5e512d6852f5e86357"
+        },
+        "fila": 1,
+        "recorte": [
+          0,
+          0,
+          2560,
+          2540
+        ]
+      }
+    },
+    {
+      "archivo": "capturas/web-cierre-explicacion-extrema.png",
+      "descripcion": "6. Explicación: Explicación local con una contribución extrema marcada (semana 12)",
+      "commit": "4043fcc",
+      "datos": {
+        "experimento": "exp-2026-10-29-03",
+        "auditoria": "ux-2026-12-04-01",
+        "vista": "explicacion-extrema",
+        "ventana": "1280 × 800",
+        "csv": {
+          "ruta": "data/procesado/demo/semana_12_2014B.csv",
+          "sha256": "a0d98791512f79d901b9f11b8cb045f6219ecfb6e6e2acbab09da491c13e8eed"
+        },
+        "fila": 3261
+      }
+    },
+    {
       "archivo": "capturas/indice.md",
       "descripcion": "Índice de las capturas: pantalla, requisito, experimento, CSV y comprobaciones",
-      "commit": "ff98ea1"
+      "commit": "3957026"
     }
   ],
   "arquitectura": [
