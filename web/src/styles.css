@@ -6,6 +6,11 @@
  *   --primario #1d4f91 sobre blanco 8,1:1 (enlaces, botones, foco ≥ 3:1); blanco sobre --primario 8,1:1
  *   bordes de aviso: --cautela #8a5300 6,3:1; --error #a4161a 7,8:1; --primario 7,4:1 sobre --informacion-fondo
  *   --borde #6b6b6b sobre blanco 5,3:1 (controles, ≥ 3:1)
+ * Las piezas del cierre (B3-B9: guía, glosario, términos con ayuda, ayuda de los pasos) solo usan estas variables:
+ *   definición de un término: --texto sobre --informacion-fondo ≥ 15,2:1, borde --primario 7,4:1;
+ *   ayuda de los pasos y de la cabecera: --texto-secundario sobre blanco 8,9:1.
+ * Legibilidad (B10): texto corrido de 75 caracteres como máximo; por debajo de 48rem (tableta en vertical) los pares
+ * dato-valor se apilan y los márgenes se reducen; las tablas anchas se desplazan en su contenedor.
  */
 :root {
   --texto: #1a1a1a;
@@ -387,4 +392,32 @@ th[aria-sort='descending'] button.orden::after {
 .leyenda {
   list-style: none;
   padding: 0;
+}
+
+/* Legibilidad y pantallas estrechas (B10) */
+main p,
+main li {
+  max-width: 75ch;
+}
+
+@media (max-width: 48rem) {
+  main,
+  .cabecera {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .datos {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .datos dd {
+    margin-bottom: 0.5rem;
+  }
+
+  .filtros label {
+    display: inline-block;
+    margin-bottom: 0.5rem;
+  }
 }

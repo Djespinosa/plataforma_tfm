@@ -123,7 +123,8 @@ def resumir(destino: Path, salida: Path, id_: str, fecha: datetime, commit: str,
         "descripcion": "Capturas de todas las vistas (incluidos estados vacíos, errores de validación y «no encontrada») "
                        "y auditoría automática de accesibilidad con Lighthouse y axe-core. Comprobación técnica, no "
                        "evaluación de usabilidad",
-        "modo": "Chrome sin interfaz, escritorio, ventana de 1280 × 800 y capturas de página completa a escala 2×; "
+        "modo": "Chrome sin interfaz, escritorio, ventana de 1280 × 800 (y 768 × 1024, tableta en vertical, en las vistas "
+                "con el sufijo -tableta, si las hay) y capturas de página completa a escala 2×; "
                 "Lighthouse en local (solo la categoría accesibilidad, escritorio, sin limitación de red) sobre la carga "
                 "de cada URL; axe-core con las reglas WCAG 2.0 y 2.1 A y AA sobre el estado mostrado",
         "herramientas": {"navegador": f"Google Chrome {herramientas['chrome']}", "axe_core": herramientas["axe_core"],

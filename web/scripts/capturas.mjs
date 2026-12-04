@@ -28,6 +28,8 @@ const { values: args } = parseArgs({
   },
 });
 const ANCHO = 1280, ALTO = 800, ESCALA = 2;
+// Tableta en vertical (B10): solo las vistas marcadas con `tableta: true`, con el sufijo -tableta.
+const TABLETA = { width: 768, height: 1024 };
 const ETIQUETAS_AXE = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
 const GRAVEDADES = ['critical', 'serious', 'moderate', 'minor'];
 const DEMO = (nombre) => path.join(args.raiz, 'data', 'procesado', 'demo', nombre);
@@ -129,6 +131,11 @@ function vistas(fase, e) {
       { nombre: 'modelos-vacio', ruta: '/modelos', descripcion: 'Modelos desplegados, sin modelos importados' },
       { nombre: 'experimento-inexistente', ruta: '/experimentos/inexistente', descripcion: 'Seguimiento de un experimento que no existe (error de la API)' },
       { nombre: 'no-encontrada', ruta: '/ruta-que-no-existe', descripcion: 'Vista «no encontrada»' },
+      // Páginas de ayuda del cierre (B3, B8); no existían en la línea base.
+      { nombre: 'guia-datos', ruta: '/guia-datos', descripcion: 'Guía «Cómo preparar sus datos» con las plantillas' },
+      { nombre: 'glosario', ruta: '/glosario', descripcion: 'Glosario' },
+      { nombre: 'que-hace', ruta: '/que-hace', descripcion: 'Qué hace y qué no hace la plataforma' },
+      { nombre: 'inicio', ruta: '/', descripcion: 'Inicio (sin datos), en tableta', tableta: true },
     ];
   }
   const imp = { experimento: 'exp-2026-10-29-03' };
@@ -194,6 +201,16 @@ function vistas(fase, e) {
     { nombre: 'explicacion-extrema', ruta: `/predicciones/${e.lote_semana_12}/filas/${e.fila_extrema}`,
       descripcion: `Explicación local con una contribución extrema marcada (semana 12, fila ${e.fila_extrema})`,
       datos: { ...imp, csv: csv('semana_12_2014B.csv'), fila: e.fila_extrema } },
+    // Tableta en vertical (B10): las vistas con más contenido.
+    { nombre: 'configuracion', ruta: `/datos/${e.conjunto_oulad}/configuracion`, descripcion: 'Configuración, en tableta',
+      datos: { csv: csv('entrenamiento_semana_4.csv') }, tableta: true },
+    { nombre: 'evaluacion-resumen', ruta: `/experimentos/${e.experimento_importado ?? imp.experimento}/evaluacion?modelo=${e.modelo_semana_4}`,
+      descripcion: 'Evaluación (semana 4), en tableta', datos: imp, tableta: true },
+    { nombre: 'lote', ruta: `/predicciones/${e.lote_semana_4}`, descripcion: 'Probabilidades estimadas (semana 4), en tableta',
+      datos: { ...imp, csv: csv('semana_4_2014B.csv') }, tableta: true },
+    { nombre: 'explicacion-local', ruta: `/predicciones/${e.lote_semana_4}/filas/${e.fila_marcada}`,
+      descripcion: 'Explicación local (semana 4), en tableta', datos: { ...imp, csv: csv('semana_4_2014B.csv'), fila: e.fila_marcada },
+      tableta: true },
   ];
 }
 
@@ -206,9 +223,12 @@ async function auditar(fase, estado) {
   const ruta = path.join(args.salida, 'vistas.json');
   const resultados = existsSync(ruta) ? JSON.parse(await readFile(ruta, 'utf-8')) : [];
   let versionAxe = null;
-  for (const v of vistas(fase, estado)) {
+  for (const v0 of vistas(fase, estado)) {
+    const v = v0.tableta ? { ...v0, nombre: `${v0.nombre}-tableta` } : v0;
+    const ventana = v.tableta ? TABLETA : { width: ANCHO, height: ALTO };
     console.log(`  ${v.nombre}`);
     const pagina = await contexto.newPage();
+    await pagina.setViewportSize(ventana);
     await pagina.goto(`${args.web}${v.ruta}`, { waitUntil: 'networkidle' });
     await pagina.waitForSelector('main h1', { timeout: 30000 });
     if (v.accion) await v.accion(pagina);
@@ -223,7 +243,7 @@ async function auditar(fase, estado) {
       const r = await lighthouse(`${args.web}${v.ruta}`, { port: Number(args.puerto), output: 'json', logLevel: 'error',
         onlyCategories: ['accessibility'], locale: 'es' }, {
         extends: 'lighthouse:default',
-        settings: { formFactor: 'desktop', screenEmulation: { mobile: false, width: ANCHO, height: ALTO, deviceScaleFactor: 1, disabled: false },
+        settings: { formFactor: 'desktop', screenEmulation: { mobile: false, width: ventana.width, height: ventana.height, deviceScaleFactor: 1, disabled: false },
           throttlingMethod: 'provided', disableFullPageScreenshot: true },
       });
       await writeFile(path.join(args.salida, 'lighthouse', `${v.nombre}.json`), r.report);
@@ -232,6 +252,7 @@ async function auditar(fase, estado) {
     const porGravedad = Object.fromEntries(GRAVEDADES.map((g) => [g, axe.violations.filter((x) => x.impact === g).length]));
     resultados.push({
       nombre: v.nombre, fase, ruta: v.ruta, descripcion: v.descripcion, datos: v.datos ?? null,
+      ventana: `${ventana.width} × ${ventana.height}`,
       captura: `${v.nombre}.png`,
       axe: { violaciones: porGravedad, reglas: axe.violations.map((x) => ({ id: x.id, impacto: x.impact, nodos: x.nodes.length })),
         archivo: `axe/${v.nombre}.json` },

@@ -458,6 +458,10 @@ de la guía se leen de `GET /api/estado` (`limites`, campo aditivo) y, si la API
   plantillas deterministas (`api/textos.py`); la web las muestra tal cual (invariante 4).
 - Todos los textos nuevos pasan las pruebas de vocabulario (también «por qué» y «motivo»), incluidas la guía y la ficha.
 - Las capturas con estimaciones de 2014B conservan el aviso de que las filas pueden haber formado parte del entrenamiento.
+- B10: las piezas nuevas solo usan las variables de color ya medidas (razones en la cabecera de `styles.css`); texto corrido
+  de 75 caracteres como máximo; por debajo de 48rem los pares dato-valor se apilan y los márgenes se reducen. La
+  auditoría (`web/scripts/capturas.mjs`) añade la guía, el glosario y «Qué hace», y una pasada a 768 × 1024 (tableta en
+  vertical, sufijo `-tableta`) de inicio, configuración, evaluación, lista y explicación local, con axe y Lighthouse.
 
 ### 15.4 Evidencias del cierre
 
