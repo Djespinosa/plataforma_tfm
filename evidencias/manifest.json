@@ -1,6 +1,6 @@
 {
-  "generado": "2026-12-04T16:12:40",
-  "commit": "6a26f21",
+  "generado": "2026-12-04T16:29:53",
+  "commit": "4043fcc",
   "experimentos": [
     "experimentos/exp-2026-10-05-01.json",
     "experimentos/exp-2026-10-05-02.json",
@@ -556,6 +556,18 @@
       "descripcion": "Comprobación de que los CSV usados no tienen filas de 2014J",
       "informe": "ux-2026-12-03-03",
       "commit": "6edb0bb"
+    },
+    {
+      "archivo": "usabilidad/final/ux-2026-12-04-01_auditoria.json",
+      "descripcion": "Auditoría automática de accesibilidad (Lighthouse y axe) por vista",
+      "informe": "ux-2026-12-04-01",
+      "commit": "4043fcc"
+    },
+    {
+      "archivo": "usabilidad/final/ux-2026-12-04-01_indice.md",
+      "descripcion": "Índice de capturas de la interfaz (vista, ruta, commit y datos)",
+      "informe": "ux-2026-12-04-01",
+      "commit": "4043fcc"
     }
   ]
 }

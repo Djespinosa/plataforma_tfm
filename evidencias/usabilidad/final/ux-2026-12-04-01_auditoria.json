@@ -1,0 +1,1481 @@
+{
+  "id": "ux-2026-12-04-01",
+  "tipo": "auditoria_interfaz",
+  "fecha": "2026-12-04T16:29:53",
+  "commit": "4043fcc",
+  "commit_codigo": "4043fcc",
+  "carpeta": "final",
+  "descripcion": "Capturas de todas las vistas (incluidos estados vacíos, errores de validación y «no encontrada») y auditoría automática de accesibilidad con Lighthouse y axe-core. Comprobación técnica, no evaluación de usabilidad",
+  "modo": "Chrome sin interfaz, escritorio, ventana de 1280 × 800 (y 768 × 1024, tableta en vertical, en las vistas con el sufijo -tableta, si las hay) y capturas de página completa a escala 2×; Lighthouse en local (solo la categoría accesibilidad, escritorio, sin limitación de red) sobre la carga de cada URL; axe-core con las reglas WCAG 2.0 y 2.1 A y AA sobre el estado mostrado",
+  "herramientas": {
+    "navegador": "Google Chrome 158.0.8127.107",
+    "axe_core": "4.13.0",
+    "playwright": "1.65.2",
+    "@axe-core/playwright": "4.13.0",
+    "lighthouse": "12.8.2",
+    "node": "v20.19.1"
+  },
+  "objetivos": {
+    "lighthouse_accesibilidad_minima": 90,
+    "axe_criticas_maximas": 0
+  },
+  "datos": {
+    "base_de_datos": "plataforma_capturas, recreada al empezar",
+    "csv": [
+      {
+        "ruta": "data/procesado/demo/entrenamiento_semana_4.csv",
+        "sha256": "d157df0679aaad3bb1d33ddbd92a8b4d99153b5aea18517cd6867c1c4ef612c6",
+        "filas": 18304,
+        "filas_2014j": 0
+      },
+      {
+        "ruta": "data/procesado/demo/semana_12_2014B.csv",
+        "sha256": "a0d98791512f79d901b9f11b8cb045f6219ecfb6e6e2acbab09da491c13e8eed",
+        "filas": 6019,
+        "filas_2014j": 0
+      },
+      {
+        "ruta": "data/procesado/demo/semana_4_2014B.csv",
+        "sha256": "d633e9d337551e6a22bb4495ba4e6c868b62aadd181dfd5e512d6852f5e86357",
+        "filas": 6506,
+        "filas_2014j": 0
+      },
+      {
+        "ruta": "data/procesado/sintetico/sintetico_entrenamiento.csv",
+        "sha256": "5e0560a13413f8beabac8f272b3533afce343a9a5506bc385b2619c3c48c04e0",
+        "filas": 1200,
+        "filas_2014j": 0
+      }
+    ],
+    "experimento_importado": "exp-2026-10-29-03",
+    "diccionario_de_variables": "scripts/diccionario_oulad.csv (importado con los paquetes)",
+    "identificadores": {
+      "conjunto_oulad": 1,
+      "conjunto_sintetico": 2,
+      "experimento_oulad": "web-2026-12-04-01",
+      "experimento_sintetico": "web-2026-12-04-02",
+      "modelo_semana_4": 2,
+      "modelo_semana_12": 4,
+      "experimento_importado": "exp-2026-10-29-03",
+      "lote_semana_4": 1,
+      "lote_semana_12": 2,
+      "fila_marcada": 1,
+      "fila_extrema": 3261
+    }
+  },
+  "carpeta_vistas": "usabilidad/final/ux-2026-12-04-01_vistas",
+  "vistas": [
+    {
+      "nombre": "inicio",
+      "fase": "vacio",
+      "ruta": "/",
+      "descripcion": "Inicio (sin datos)",
+      "datos": null,
+      "ventana": "1280 × 800",
+      "captura": "inicio.png",
+      "axe": {
+        "violaciones": {
+          "critical": 0,
+          "serious": 0,
+          "moderate": 0,
+          "minor": 0
+        },
+        "reglas": [],
+        "archivo": "axe/inicio.json"
+      },
+      "lighthouse": {
+        "puntuacion": 100,
+        "archivo": "lighthouse/inicio.json"
+      },
+      "lighthouse_motivo_null": null
+    },
+    {
+      "nombre": "carga-vacia",
+      "fase": "vacio",
+      "ruta": "/datos",
+      "descripcion": "Datos para entrenar, sin conjuntos cargados",
+      "datos": null,
+      "ventana": "1280 × 800",
+      "captura": "carga-vacia.png",
+      "axe": {
+        "violaciones": {
+          "critical": 0,
+          "serious": 0,
+          "moderate": 0,
+          "minor": 0
+        },
+        "reglas": [],
+        "archivo": "axe/carga-vacia.json"
+      },
+      "lighthouse": {
+        "puntuacion": 100,
+        "archivo": "lighthouse/carga-vacia.json"
+      },
+      "lighthouse_motivo_null": null
+    },
+    {
+      "nombre": "carga-error",
+      "fase": "vacio",
+      "ruta": "/datos",
+      "descripcion": "Error de validación al subir un archivo que no es CSV",
+      "datos": null,
+      "ventana": "1280 × 800",
+      "captura": "carga-error.png",
+      "axe": {
+        "violaciones": {
+          "critical": 0,
+          "serious": 0,
+          "moderate": 0,
+          "minor": 0
+        },
+        "reglas": [],
+        "archivo": "axe/carga-error.json"
+      },
+      "lighthouse": null,
+      "lighthouse_motivo_null": "estado tras una interacción: Lighthouse audita la carga de la URL; axe audita el estado mostrado"
+    },
+    {
+      "nombre": "historial-vacio",
+      "fase": "vacio",
+      "ruta": "/experimentos",
+      "descripcion": "Historial sin experimentos",
+      "datos": null,
+      "ventana": "1280 × 800",
+      "captura": "historial-vacio.png",
+      "axe": {
+        "violaciones": {
+          "critical": 0,
+          "serious": 0,
+          "moderate": 0,
+          "minor": 0
+        },
+        "reglas": [],
+        "archivo": "axe/historial-vacio.json"
+      },
+      "lighthouse": {
+        "puntuacion": 100,
+        "archivo": "lighthouse/historial-vacio.json"
+      },
+      "lighthouse_motivo_null": null
+    },
+    {
+      "nombre": "modelos-vacio",
+      "fase": "vacio",
+      "ruta": "/modelos",
+      "descripcion": "Modelos desplegados, sin modelos importados",
+      "datos": null,
+      "ventana": "1280 × 800",
+      "captura": "modelos-vacio.png",
+      "axe": {
+        "violaciones": {
+          "critical": 0,
+          "serious": 0,
+          "moderate": 0,
+          "minor": 0
+        },
+        "reglas": [],
+        "archivo": "axe/modelos-vacio.json"
+      },
+      "lighthouse": {
+        "puntuacion": 100,
+        "archivo": "lighthouse/modelos-vacio.json"
+      },
+      "lighthouse_motivo_null": null
+    },
+    {
+      "nombre": "experimento-inexistente",
+      "fase": "vacio",
+      "ruta": "/experimentos/inexistente",
+      "descripcion": "Seguimiento de un experimento que no existe (error de la API)",
+      "datos": null,
+      "ventana": "1280 × 800",
+      "captura": "experimento-inexistente.png",
+      "axe": {
+        "violaciones": {
+          "critical": 0,
+          "serious": 0,
+          "moderate": 0,
+          "minor": 0
+        },
+        "reglas": [],
+        "archivo": "axe/experimento-inexistente.json"
+      },
+      "lighthouse": {
+        "puntuacion": 100,
+        "archivo": "lighthouse/experimento-inexistente.json"
+      },
+      "lighthouse_motivo_null": null
+    },
+    {
+      "nombre": "no-encontrada",
+      "fase": "vacio",
+      "ruta": "/ruta-que-no-existe",
+      "descripcion": "Vista «no encontrada»",
+      "datos": null,
+      "ventana": "1280 × 800",
+      "captura": "no-encontrada.png",
+      "axe": {
+        "violaciones": {
+          "critical": 0,
+          "serious": 0,
+          "moderate": 0,
+          "minor": 0
+        },
+        "reglas": [],
+        "archivo": "axe/no-encontrada.json"
+      },
+      "lighthouse": {
+        "puntuacion": 100,
+        "archivo": "lighthouse/no-encontrada.json"
+      },
+      "lighthouse_motivo_null": null
+    },
+    {
+      "nombre": "guia-datos",
+      "fase": "vacio",
+      "ruta": "/guia-datos",
+      "descripcion": "Guía «Cómo preparar sus datos» con las plantillas",
+      "datos": null,
+      "ventana": "1280 × 800",
+      "captura": "guia-datos.png",
+      "axe": {
+        "violaciones": {
+          "critical": 0,
+          "serious": 0,
+          "moderate": 0,
+          "minor": 0
+        },
+        "reglas": [],
+        "archivo": "axe/guia-datos.json"
+      },
+      "lighthouse": {
+        "puntuacion": 100,
+        "archivo": "lighthouse/guia-datos.json"
+      },
+      "lighthouse_motivo_null": null
+    },
+    {
+      "nombre": "glosario",
+      "fase": "vacio",
+      "ruta": "/glosario",
+      "descripcion": "Glosario",
+      "datos": null,
+      "ventana": "1280 × 800",
+      "captura": "glosario.png",
+      "axe": {
+        "violaciones": {
+          "critical": 0,
+          "serious": 0,
+          "moderate": 0,
+          "minor": 0
+        },
+        "reglas": [],
+        "archivo": "axe/glosario.json"
+      },
+      "lighthouse": {
+        "puntuacion": 100,
+        "archivo": "lighthouse/glosario.json"
+      },
+      "lighthouse_motivo_null": null
+    },
+    {
+      "nombre": "que-hace",
+      "fase": "vacio",
+      "ruta": "/que-hace",
+      "descripcion": "Qué hace y qué no hace la plataforma",
+      "datos": null,
+      "ventana": "1280 × 800",
+      "captura": "que-hace.png",
+      "axe": {
+        "violaciones": {
+          "critical": 0,
+          "serious": 0,
+          "moderate": 0,
+          "minor": 0
+        },
+        "reglas": [],
+        "archivo": "axe/que-hace.json"
+      },
+      "lighthouse": {
+        "puntuacion": 100,
+        "archivo": "lighthouse/que-hace.json"
+      },
+      "lighthouse_motivo_null": null
+    },
+    {
+      "nombre": "inicio-tableta",
+      "fase": "vacio",
+      "ruta": "/",
+      "descripcion": "Inicio (sin datos), en tableta",
+      "datos": null,
+      "ventana": "768 × 1024",
+      "captura": "inicio-tableta.png",
+      "axe": {
+        "violaciones": {
+          "critical": 0,
+          "serious": 0,
+          "moderate": 0,
+          "minor": 0
+        },
+        "reglas": [],
+        "archivo": "axe/inicio-tableta.json"
+      },
+      "lighthouse": {
+        "puntuacion": 100,
+        "archivo": "lighthouse/inicio-tableta.json"
+      },
+      "lighthouse_motivo_null": null
+    },
+    {
+      "nombre": "inicio-con-datos",
+      "fase": "poblado",
+      "ruta": "/",
+      "descripcion": "Inicio con datos",
+      "datos": null,
+      "ventana": "1280 × 800",
+      "captura": "inicio-con-datos.png",
+      "axe": {
+        "violaciones": {
+          "critical": 0,
+          "serious": 0,
+          "moderate": 0,
+          "minor": 0
+        },
+        "reglas": [],
+        "archivo": "axe/inicio-con-datos.json"
+      },
+      "lighthouse": {
+        "puntuacion": 100,
+        "archivo": "lighthouse/inicio-con-datos.json"
+      },
+      "lighthouse_motivo_null": null
+    },
+    {
+      "nombre": "carga-cargado",
+      "fase": "poblado",
+      "ruta": "/datos",
+      "descripcion": "Carga de un CSV de entrenamiento con su resumen de columnas",
+      "datos": {
+        "csv": "data/procesado/demo/entrenamiento_semana_4.csv"
+      },
+      "ventana": "1280 × 800",
+      "captura": "carga-cargado.png",
+      "axe": {
+        "violaciones": {
+          "critical": 0,
+          "serious": 0,
+          "moderate": 0,
+          "minor": 0
+        },
+        "reglas": [],
+        "archivo": "axe/carga-cargado.json"
+      },
+      "lighthouse": null,
+      "lighthouse_motivo_null": "estado tras una interacción: Lighthouse audita la carga de la URL; axe audita el estado mostrado"
+    },
+    {
+      "nombre": "configuracion",
+      "fase": "poblado",
+      "ruta": "/datos/1/configuracion",
+      "descripcion": "Configuración del entrenamiento",
+      "datos": {
+        "csv": "data/procesado/demo/entrenamiento_semana_4.csv"
+      },
+      "ventana": "1280 × 800",
+      "captura": "configuracion.png",
+      "axe": {
+        "violaciones": {
+          "critical": 0,
+          "serious": 0,
+          "moderate": 0,
+          "minor": 0
+        },
+        "reglas": [],
+        "archivo": "axe/configuracion.json"
+      },
+      "lighthouse": {
+        "puntuacion": 100,
+        "archivo": "lighthouse/configuracion.json"
+      },
+      "lighthouse_motivo_null": null
+    },
+    {
+      "nombre": "configuracion-error",
+      "fase": "poblado",
+      "ruta": "/datos/1/configuracion",
+      "descripcion": "Configuración: error de validación al comprobar sin elegir la columna objetivo",
+      "datos": {
+        "csv": "data/procesado/demo/entrenamiento_semana_4.csv"
+      },
+      "ventana": "1280 × 800",
+      "captura": "configuracion-error.png",
+      "axe": {
+        "violaciones": {
+          "critical": 0,
+          "serious": 0,
+          "moderate": 0,
+          "minor": 0
+        },
+        "reglas": [],
+        "archivo": "axe/configuracion-error.json"
+      },
+      "lighthouse": null,
+      "lighthouse_motivo_null": "estado tras una interacción: Lighthouse audita la carga de la URL; axe audita el estado mostrado"
+    },
+    {
+      "nombre": "seguimiento",
+      "fase": "poblado",
+      "ruta": "/experimentos/web-2026-12-04-01",
+      "descripcion": "Seguimiento de un entrenamiento terminado (presupuesto de demostración)",
+      "datos": {
+        "experimento": "web-2026-12-04-01",
+        "csv": "data/procesado/demo/entrenamiento_semana_4.csv"
+      },
+      "ventana": "1280 × 800",
+      "captura": "seguimiento.png",
+      "axe": {
+        "violaciones": {
+          "critical": 0,
+          "serious": 0,
+          "moderate": 0,
+          "minor": 0
+        },
+        "reglas": [],
+        "archivo": "axe/seguimiento.json"
+      },
+      "lighthouse": {
+        "puntuacion": 100,
+        "archivo": "lighthouse/seguimiento.json"
+      },
+      "lighthouse_motivo_null": null
+    },
+    {
+      "nombre": "historial",
+      "fase": "poblado",
+      "ruta": "/experimentos",
+      "descripcion": "Historial de experimentos web e importados",
+      "datos": null,
+      "ventana": "1280 × 800",
+      "captura": "historial.png",
+      "axe": {
+        "violaciones": {
+          "critical": 0,
+          "serious": 0,
+          "moderate": 0,
+          "minor": 0
+        },
+        "reglas": [],
+        "archivo": "axe/historial.json"
+      },
+      "lighthouse": {
+        "puntuacion": 100,
+        "archivo": "lighthouse/historial.json"
+      },
+      "lighthouse_motivo_null": null
+    },
+    {
+      "nombre": "evaluacion-resumen",
+      "fase": "poblado",
+      "ruta": "/experimentos/exp-2026-10-29-03/evaluacion?modelo=2",
+      "descripcion": "Evaluación del modelo importado de la semana 4, vista resumida (métricas out-of-fold)",
+      "datos": {
+        "experimento": "exp-2026-10-29-03"
+      },
+      "ventana": "1280 × 800",
+      "captura": "evaluacion-resumen.png",
+      "axe": {
+        "violaciones": {
+          "critical": 0,
+          "serious": 0,
+          "moderate": 0,
+          "minor": 0
+        },
+        "reglas": [],
+        "archivo": "axe/evaluacion-resumen.json"
+      },
+      "lighthouse": {
+        "puntuacion": 100,
+        "archivo": "lighthouse/evaluacion-resumen.json"
+      },
+      "lighthouse_motivo_null": null
+    },
+    {
+      "nombre": "evaluacion-detalle",
+      "fase": "poblado",
+      "ruta": "/experimentos/exp-2026-10-29-03/evaluacion?modelo=2",
+      "descripcion": "Evaluación del modelo importado de la semana 4, detalle técnico abierto",
+      "datos": {
+        "experimento": "exp-2026-10-29-03"
+      },
+      "ventana": "1280 × 800",
+      "captura": "evaluacion-detalle.png",
+      "axe": {
+        "violaciones": {
+          "critical": 0,
+          "serious": 0,
+          "moderate": 0,
+          "minor": 0
+        },
+        "reglas": [],
+        "archivo": "axe/evaluacion-detalle.json"
+      },
+      "lighthouse": null,
+      "lighthouse_motivo_null": "estado tras una interacción: Lighthouse audita la carga de la URL; axe audita el estado mostrado"
+    },
+    {
+      "nombre": "evaluacion-grupo-reservado",
+      "fase": "poblado",
+      "ruta": "/experimentos/web-2026-12-04-02/evaluacion",
+      "descripcion": "Evaluación en el grupo reservado de un ejemplo SINTÉTICO (datos ficticios, no OULAD)",
+      "datos": {
+        "experimento": "web-2026-12-04-02",
+        "csv": "data/procesado/sintetico/sintetico_entrenamiento.csv",
+        "sintetico": true
+      },
+      "ventana": "1280 × 800",
+      "captura": "evaluacion-grupo-reservado.png",
+      "axe": {
+        "violaciones": {
+          "critical": 0,
+          "serious": 0,
+          "moderate": 0,
+          "minor": 0
+        },
+        "reglas": [],
+        "archivo": "axe/evaluacion-grupo-reservado.json"
+      },
+      "lighthouse": null,
+      "lighthouse_motivo_null": "estado tras una interacción: Lighthouse audita la carga de la URL; axe audita el estado mostrado"
+    },
+    {
+      "nombre": "modelos",
+      "fase": "poblado",
+      "ruta": "/modelos",
+      "descripcion": "Modelos desplegados importados (cuatro semanas)",
+      "datos": {
+        "experimento": "exp-2026-10-29-03"
+      },
+      "ventana": "1280 × 800",
+      "captura": "modelos.png",
+      "axe": {
+        "violaciones": {
+          "critical": 0,
+          "serious": 0,
+          "moderate": 0,
+          "minor": 0
+        },
+        "reglas": [],
+        "archivo": "axe/modelos.json"
+      },
+      "lighthouse": {
+        "puntuacion": 100,
+        "archivo": "lighthouse/modelos.json"
+      },
+      "lighthouse_motivo_null": null
+    },
+    {
+      "nombre": "prediccion",
+      "fase": "poblado",
+      "ruta": "/modelos/2/prediccion",
+      "descripcion": "Estimación: formulario de carga (semana 4)",
+      "datos": {
+        "experimento": "exp-2026-10-29-03"
+      },
+      "ventana": "1280 × 800",
+      "captura": "prediccion.png",
+      "axe": {
+        "violaciones": {
+          "critical": 0,
+          "serious": 0,
+          "moderate": 0,
+          "minor": 0
+        },
+        "reglas": [],
+        "archivo": "axe/prediccion.json"
+      },
+      "lighthouse": {
+        "puntuacion": 100,
+        "archivo": "lighthouse/prediccion.json"
+      },
+      "lighthouse_motivo_null": null
+    },
+    {
+      "nombre": "prediccion-error",
+      "fase": "poblado",
+      "ruta": "/modelos/2/prediccion",
+      "descripcion": "Estimación: error al subir un CSV sin las columnas que el modelo necesita",
+      "datos": {
+        "experimento": "exp-2026-10-29-03",
+        "csv": "data/procesado/sintetico/sintetico_entrenamiento.csv"
+      },
+      "ventana": "1280 × 800",
+      "captura": "prediccion-error.png",
+      "axe": {
+        "violaciones": {
+          "critical": 0,
+          "serious": 0,
+          "moderate": 0,
+          "minor": 0
+        },
+        "reglas": [],
+        "archivo": "axe/prediccion-error.json"
+      },
+      "lighthouse": null,
+      "lighthouse_motivo_null": "estado tras una interacción: Lighthouse audita la carga de la URL; axe audita el estado mostrado"
+    },
+    {
+      "nombre": "lote",
+      "fase": "poblado",
+      "ruta": "/predicciones/1",
+      "descripcion": "Probabilidades estimadas de una cohorte 2014B (semana 4)",
+      "datos": {
+        "experimento": "exp-2026-10-29-03",
+        "csv": "data/procesado/demo/semana_4_2014B.csv"
+      },
+      "ventana": "1280 × 800",
+      "captura": "lote.png",
+      "axe": {
+        "violaciones": {
+          "critical": 0,
+          "serious": 0,
+          "moderate": 0,
+          "minor": 0
+        },
+        "reglas": [],
+        "archivo": "axe/lote.json"
+      },
+      "lighthouse": {
+        "puntuacion": 100,
+        "archivo": "lighthouse/lote.json"
+      },
+      "lighthouse_motivo_null": null
+    },
+    {
+      "nombre": "explicacion-global",
+      "fase": "poblado",
+      "ruta": "/modelos/2/explicacion",
+      "descripcion": "Explicación global del modelo (semana 4)",
+      "datos": {
+        "experimento": "exp-2026-10-29-03"
+      },
+      "ventana": "1280 × 800",
+      "captura": "explicacion-global.png",
+      "axe": {
+        "violaciones": {
+          "critical": 0,
+          "serious": 0,
+          "moderate": 0,
+          "minor": 0
+        },
+        "reglas": [],
+        "archivo": "axe/explicacion-global.json"
+      },
+      "lighthouse": {
+        "puntuacion": 100,
+        "archivo": "lighthouse/explicacion-global.json"
+      },
+      "lighthouse_motivo_null": null
+    },
+    {
+      "nombre": "explicacion-local",
+      "fase": "poblado",
+      "ruta": "/predicciones/1/filas/1",
+      "descripcion": "Explicación local de la primera fila marcada para seguimiento (semana 4, fila 1)",
+      "datos": {
+        "experimento": "exp-2026-10-29-03",
+        "csv": "data/procesado/demo/semana_4_2014B.csv",
+        "fila": 1
+      },
+      "ventana": "1280 × 800",
+      "captura": "explicacion-local.png",
+      "axe": {
+        "violaciones": {
+          "critical": 0,
+          "serious": 0,
+          "moderate": 0,
+          "minor": 0
+        },
+        "reglas": [],
+        "archivo": "axe/explicacion-local.json"
+      },
+      "lighthouse": {
+        "puntuacion": 100,
+        "archivo": "lighthouse/explicacion-local.json"
+      },
+      "lighthouse_motivo_null": null
+    },
+    {
+      "nombre": "explicacion-extrema",
+      "fase": "poblado",
+      "ruta": "/predicciones/2/filas/3261",
+      "descripcion": "Explicación local con una contribución extrema marcada (semana 12, fila 3261)",
+      "datos": {
+        "experimento": "exp-2026-10-29-03",
+        "csv": "data/procesado/demo/semana_12_2014B.csv",
+        "fila": 3261
+      },
+      "ventana": "1280 × 800",
+      "captura": "explicacion-extrema.png",
+      "axe": {
+        "violaciones": {
+          "critical": 0,
+          "serious": 0,
+          "moderate": 0,
+          "minor": 0
+        },
+        "reglas": [],
+        "archivo": "axe/explicacion-extrema.json"
+      },
+      "lighthouse": {
+        "puntuacion": 100,
+        "archivo": "lighthouse/explicacion-extrema.json"
+      },
+      "lighthouse_motivo_null": null
+    },
+    {
+      "nombre": "configuracion-tableta",
+      "fase": "poblado",
+      "ruta": "/datos/1/configuracion",
+      "descripcion": "Configuración, en tableta",
+      "datos": {
+        "csv": "data/procesado/demo/entrenamiento_semana_4.csv"
+      },
+      "ventana": "768 × 1024",
+      "captura": "configuracion-tableta.png",
+      "axe": {
+        "violaciones": {
+          "critical": 0,
+          "serious": 0,
+          "moderate": 0,
+          "minor": 0
+        },
+        "reglas": [],
+        "archivo": "axe/configuracion-tableta.json"
+      },
+      "lighthouse": {
+        "puntuacion": 100,
+        "archivo": "lighthouse/configuracion-tableta.json"
+      },
+      "lighthouse_motivo_null": null
+    },
+    {
+      "nombre": "evaluacion-resumen-tableta",
+      "fase": "poblado",
+      "ruta": "/experimentos/exp-2026-10-29-03/evaluacion?modelo=2",
+      "descripcion": "Evaluación (semana 4), en tableta",
+      "datos": {
+        "experimento": "exp-2026-10-29-03"
+      },
+      "ventana": "768 × 1024",
+      "captura": "evaluacion-resumen-tableta.png",
+      "axe": {
+        "violaciones": {
+          "critical": 0,
+          "serious": 0,
+          "moderate": 0,
+          "minor": 0
+        },
+        "reglas": [],
+        "archivo": "axe/evaluacion-resumen-tableta.json"
+      },
+      "lighthouse": {
+        "puntuacion": 100,
+        "archivo": "lighthouse/evaluacion-resumen-tableta.json"
+      },
+      "lighthouse_motivo_null": null
+    },
+    {
+      "nombre": "lote-tableta",
+      "fase": "poblado",
+      "ruta": "/predicciones/1",
+      "descripcion": "Probabilidades estimadas (semana 4), en tableta",
+      "datos": {
+        "experimento": "exp-2026-10-29-03",
+        "csv": "data/procesado/demo/semana_4_2014B.csv"
+      },
+      "ventana": "768 × 1024",
+      "captura": "lote-tableta.png",
+      "axe": {
+        "violaciones": {
+          "critical": 0,
+          "serious": 0,
+          "moderate": 0,
+          "minor": 0
+        },
+        "reglas": [],
+        "archivo": "axe/lote-tableta.json"
+      },
+      "lighthouse": {
+        "puntuacion": 100,
+        "archivo": "lighthouse/lote-tableta.json"
+      },
+      "lighthouse_motivo_null": null
+    },
+    {
+      "nombre": "explicacion-local-tableta",
+      "fase": "poblado",
+      "ruta": "/predicciones/1/filas/1",
+      "descripcion": "Explicación local (semana 4), en tableta",
+      "datos": {
+        "experimento": "exp-2026-10-29-03",
+        "csv": "data/procesado/demo/semana_4_2014B.csv",
+        "fila": 1
+      },
+      "ventana": "768 × 1024",
+      "captura": "explicacion-local-tableta.png",
+      "axe": {
+        "violaciones": {
+          "critical": 0,
+          "serious": 0,
+          "moderate": 0,
+          "minor": 0
+        },
+        "reglas": [],
+        "archivo": "axe/explicacion-local-tableta.json"
+      },
+      "lighthouse": {
+        "puntuacion": 100,
+        "archivo": "lighthouse/explicacion-local-tableta.json"
+      },
+      "lighthouse_motivo_null": null
+    }
+  ],
+  "resumen": {
+    "vistas": 31,
+    "con_lighthouse": 25,
+    "lighthouse_min": 100,
+    "por_debajo_del_objetivo": [],
+    "axe_criticas": 0,
+    "vistas_con_criticas": []
+  },
+  "comparacion": {
+    "linea_base": "ux-2026-12-03-01",
+    "commit_linea_base": "129409d",
+    "gravedades_axe": [
+      "critical",
+      "serious",
+      "moderate",
+      "minor"
+    ],
+    "vistas": [
+      {
+        "vista": "inicio",
+        "antes": {
+          "lighthouse": 100,
+          "axe": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "despues": {
+          "lighthouse": 100,
+          "axe": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "motivo_null": null
+      },
+      {
+        "vista": "carga-vacia",
+        "antes": {
+          "lighthouse": 100,
+          "axe": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "despues": {
+          "lighthouse": 100,
+          "axe": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "motivo_null": null
+      },
+      {
+        "vista": "carga-error",
+        "antes": {
+          "lighthouse": null,
+          "axe": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "despues": {
+          "lighthouse": null,
+          "axe": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "motivo_null": null
+      },
+      {
+        "vista": "historial-vacio",
+        "antes": {
+          "lighthouse": 100,
+          "axe": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "despues": {
+          "lighthouse": 100,
+          "axe": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "motivo_null": null
+      },
+      {
+        "vista": "modelos-vacio",
+        "antes": {
+          "lighthouse": 100,
+          "axe": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "despues": {
+          "lighthouse": 100,
+          "axe": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "motivo_null": null
+      },
+      {
+        "vista": "experimento-inexistente",
+        "antes": {
+          "lighthouse": 100,
+          "axe": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "despues": {
+          "lighthouse": 100,
+          "axe": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "motivo_null": null
+      },
+      {
+        "vista": "no-encontrada",
+        "antes": {
+          "lighthouse": 100,
+          "axe": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "despues": {
+          "lighthouse": 100,
+          "axe": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "motivo_null": null
+      },
+      {
+        "vista": "inicio-con-datos",
+        "antes": {
+          "lighthouse": 100,
+          "axe": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "despues": {
+          "lighthouse": 100,
+          "axe": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "motivo_null": null
+      },
+      {
+        "vista": "carga-cargado",
+        "antes": {
+          "lighthouse": null,
+          "axe": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "despues": {
+          "lighthouse": null,
+          "axe": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "motivo_null": null
+      },
+      {
+        "vista": "configuracion",
+        "antes": {
+          "lighthouse": 100,
+          "axe": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "despues": {
+          "lighthouse": 100,
+          "axe": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "motivo_null": null
+      },
+      {
+        "vista": "configuracion-error",
+        "antes": {
+          "lighthouse": null,
+          "axe": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "despues": {
+          "lighthouse": null,
+          "axe": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "motivo_null": null
+      },
+      {
+        "vista": "seguimiento",
+        "antes": {
+          "lighthouse": 100,
+          "axe": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "despues": {
+          "lighthouse": 100,
+          "axe": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "motivo_null": null
+      },
+      {
+        "vista": "historial",
+        "antes": {
+          "lighthouse": 100,
+          "axe": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "despues": {
+          "lighthouse": 100,
+          "axe": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "motivo_null": null
+      },
+      {
+        "vista": "evaluacion-resumen",
+        "antes": {
+          "lighthouse": 100,
+          "axe": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "despues": {
+          "lighthouse": 100,
+          "axe": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "motivo_null": null
+      },
+      {
+        "vista": "evaluacion-detalle",
+        "antes": {
+          "lighthouse": null,
+          "axe": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "despues": {
+          "lighthouse": null,
+          "axe": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "motivo_null": null
+      },
+      {
+        "vista": "evaluacion-grupo-reservado",
+        "antes": {
+          "lighthouse": null,
+          "axe": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "despues": {
+          "lighthouse": null,
+          "axe": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "motivo_null": null
+      },
+      {
+        "vista": "modelos",
+        "antes": {
+          "lighthouse": 100,
+          "axe": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "despues": {
+          "lighthouse": 100,
+          "axe": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "motivo_null": null
+      },
+      {
+        "vista": "prediccion",
+        "antes": {
+          "lighthouse": 100,
+          "axe": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "despues": {
+          "lighthouse": 100,
+          "axe": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "motivo_null": null
+      },
+      {
+        "vista": "prediccion-error",
+        "antes": {
+          "lighthouse": null,
+          "axe": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "despues": {
+          "lighthouse": null,
+          "axe": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "motivo_null": null
+      },
+      {
+        "vista": "lote",
+        "antes": {
+          "lighthouse": 100,
+          "axe": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "despues": {
+          "lighthouse": 100,
+          "axe": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "motivo_null": null
+      },
+      {
+        "vista": "explicacion-global",
+        "antes": {
+          "lighthouse": 100,
+          "axe": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "despues": {
+          "lighthouse": 100,
+          "axe": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "motivo_null": null
+      },
+      {
+        "vista": "explicacion-local",
+        "antes": {
+          "lighthouse": 100,
+          "axe": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "despues": {
+          "lighthouse": 100,
+          "axe": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "motivo_null": null
+      },
+      {
+        "vista": "explicacion-extrema",
+        "antes": {
+          "lighthouse": 100,
+          "axe": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "despues": {
+          "lighthouse": 100,
+          "axe": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "motivo_null": null
+      },
+      {
+        "vista": "guia-datos",
+        "antes": null,
+        "despues": {
+          "lighthouse": 100,
+          "axe": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "motivo_null": "vista nueva en el cierre"
+      },
+      {
+        "vista": "glosario",
+        "antes": null,
+        "despues": {
+          "lighthouse": 100,
+          "axe": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "motivo_null": "vista nueva en el cierre"
+      },
+      {
+        "vista": "que-hace",
+        "antes": null,
+        "despues": {
+          "lighthouse": 100,
+          "axe": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "motivo_null": "vista nueva en el cierre"
+      },
+      {
+        "vista": "inicio-tableta",
+        "antes": null,
+        "despues": {
+          "lighthouse": 100,
+          "axe": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "motivo_null": "vista nueva en el cierre"
+      },
+      {
+        "vista": "configuracion-tableta",
+        "antes": null,
+        "despues": {
+          "lighthouse": 100,
+          "axe": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "motivo_null": "vista nueva en el cierre"
+      },
+      {
+        "vista": "evaluacion-resumen-tableta",
+        "antes": null,
+        "despues": {
+          "lighthouse": 100,
+          "axe": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "motivo_null": "vista nueva en el cierre"
+      },
+      {
+        "vista": "lote-tableta",
+        "antes": null,
+        "despues": {
+          "lighthouse": 100,
+          "axe": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "motivo_null": "vista nueva en el cierre"
+      },
+      {
+        "vista": "explicacion-local-tableta",
+        "antes": null,
+        "despues": {
+          "lighthouse": 100,
+          "axe": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "motivo_null": "vista nueva en el cierre"
+      }
+    ]
+  }
+}
