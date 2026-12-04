@@ -13,6 +13,17 @@ estudiante confirma después los PNG y el manifest en un commit propio.
 
 `--experimento-web` es el experimento del flujo genérico (carga, configuración y seguimiento); solo hace falta si están
 esas capturas.
+
+Capturas del cierre (C3, v1.2.0): en lugar de tomarlas a mano, se copian de la auditoría final de la interfaz, que
+registra el commit del código y los datos de cada vista:
+
+    python -m scripts.registrar_capturas --desde-auditoria ux-2026-12-04-01
+
+Con el árbol limpio, copia las vistas de CIERRE a capturas/web-cierre-<vista>.png y recorta la figura principal
+(web-cierre-figura-principal.png). Cada entrada lleva el commit del código de la auditoría (no el HEAD), que debe
+coincidir con el HEAD en web/src y api/, y en `datos` el experimento (o null con su motivo), el CSV con su SHA-256 (que
+debe coincidir con el de la auditoría y no tener filas de 2014J), la fila y la auditoría de origen. Las capturas
+anteriores se conservan.
 """
 
 from __future__ import annotations
@@ -20,6 +31,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import shutil
 import subprocess
 import sys
 from datetime import datetime
@@ -75,6 +87,93 @@ COMPROBACIONES = (
     "demostración, con su aviso visible.")
 
 
+# Capturas del cierre (C3), en el orden del flujo: vista de la auditoría final → (paso, pantalla).
+CIERRE: dict[str, tuple[str, str]] = {
+    "guia-datos": ("Antes de empezar", "Cómo preparar sus datos, con las plantillas"),
+    "glosario": ("Antes de empezar", "Glosario"),
+    "que-hace": ("Antes de empezar", "Qué hace y qué no hace la plataforma"),
+    "carga-cargado": ("1. Datos", "Datos para entrenar, archivo comprobado"),
+    "configuracion": ("2. Configuración", "Configurar el entrenamiento"),
+    "seguimiento": ("3. Entrenamiento", "Seguimiento del entrenamiento"),
+    "evaluacion-resumen": ("4. Evaluación", "Evaluación, tarjeta «En pocas palabras» (semana 4)"),
+    "evaluacion-grupo-reservado": ("4. Evaluación", "Comprobación final en el grupo reservado (conjunto sintético)"),
+    "modelos": ("5. Estimación", "Modelos disponibles"),
+    "lote": ("5. Estimación", "Probabilidades estimadas del lote (semana 4)"),
+    "explicacion-global": ("6. Explicación", "Explicación global (semana 4)"),
+    "explicacion-local": ("6. Explicación", "Explicación local en frases (semana 4)"),
+    "explicacion-extrema": ("6. Explicación", "Explicación local con una contribución extrema marcada (semana 12)"),
+}
+# Figura principal propuesta: la explicación local, desde la cabecera hasta el aviso «Información» (píxeles de la
+# captura a escala 2×; se comprueba a la vista tras recortar).
+FIGURA_PRINCIPAL = ("explicacion-local", (0, 0, 2560, 2540))
+PREFIJO_CIERRE = "web-cierre-"
+SIN_EXPERIMENTO = "vista de ayuda: no muestra datos de ningún experimento"
+SIN_EXPERIMENTO_CON_CSV = "paso anterior al entrenamiento: muestra el CSV cargado, aún sin experimento"
+
+
+def desde_auditoria(evidencias: Path, raiz: Path, id_: str) -> tuple[list[dict], str]:
+    """Copia las vistas de CIERRE de la auditoría final `id_` a capturas/ y devuelve (entradas, commit del código)."""
+    from PIL import Image
+
+    auditoria = json.loads((evidencias / "usabilidad" / "final" / f"{id_}_auditoria.json").read_text(encoding="utf-8"))
+    csv_auditoria = {c["ruta"]: c for c in auditoria["datos"]["csv"]}
+    vistas = {v["nombre"]: v for v in auditoria["vistas"]}
+    origen = evidencias / auditoria["carpeta_vistas"]
+    commit = auditoria["commit_codigo"]
+    nuevas = []
+    for nombre, (paso, pantalla) in CIERRE.items():
+        v = vistas[nombre]
+        datos: dict = {"experimento": (v["datos"] or {}).get("experimento"), "auditoria": id_, "vista": nombre,
+                       "ventana": v["ventana"]}
+        if datos["experimento"] is None:
+            datos["motivo_null"] = SIN_EXPERIMENTO_CON_CSV if (v["datos"] or {}).get("csv") else SIN_EXPERIMENTO
+        if (v["datos"] or {}).get("csv"):
+            ruta = v["datos"]["csv"]
+            sha = hashlib.sha256((raiz / ruta).read_bytes()).hexdigest()
+            if sha != csv_auditoria[ruta]["sha256"] or csv_auditoria[ruta]["filas_2014j"] != 0:
+                raise ValueError(f"{ruta}: SHA-256 distinto del de la auditoría o con filas de 2014J")
+            datos["csv"] = {"ruta": ruta, "sha256": sha}
+            if v["datos"].get("sintetico"):
+                datos["sintetico"] = True
+        if "fila" in (v["datos"] or {}):
+            datos["fila"] = v["datos"]["fila"]
+        archivo = f"{PREFIJO_CIERRE}{nombre}.png"
+        shutil.copyfile(origen / v["captura"], evidencias / "capturas" / archivo)
+        nuevas.append({"archivo": f"capturas/{archivo}", "descripcion": f"{paso}: {pantalla}", "commit": commit,
+                       "datos": datos})
+        if nombre == FIGURA_PRINCIPAL[0]:
+            archivo = f"{PREFIJO_CIERRE}figura-principal.png"
+            with Image.open(origen / v["captura"]) as imagen:
+                imagen.crop(FIGURA_PRINCIPAL[1]).save(evidencias / "capturas" / archivo)
+            nuevas.append({"archivo": f"capturas/{archivo}", "descripcion": f"Figura principal propuesta: {pantalla}, "
+                           "recortada de la cabecera al aviso «Información»", "commit": commit,
+                           "datos": datos | {"recorte": list(FIGURA_PRINCIPAL[1])}})
+    return nuevas, commit
+
+
+def tabla_cierre(capturas: list[dict]) -> str:
+    """Sección del índice con las capturas del cierre, en el orden del flujo."""
+    filas = []
+    for c in capturas:
+        if not c["archivo"].startswith(f"capturas/{PREFIJO_CIERRE}"):
+            continue
+        d = c["datos"]
+        csv = f"`{d['csv']['ruta']}`" if "csv" in d else "—"
+        if "fila" in d:
+            csv += f", fila {d['fila']}"
+        filas.append(f"| `{c['archivo'].removeprefix('capturas/')}` | {c['descripcion']} | `{d['vista']}` | "
+                     f"{d['experimento'] or '— (' + d['motivo_null'] + ')'} | {csv} | {d['ventana']} | {c['commit']} | "
+                     f"{d['auditoria']} |")
+    if not filas:
+        return ""
+    return "\n".join(["", "## Capturas del cierre (v1.2.0)", "",
+                      "Copiadas de la auditoría final de la interfaz (`evidencias/usabilidad/final/`), capturas de "
+                      "página completa a escala 2×. El commit es el del código auditado. Ninguna muestra métricas de "
+                      "2014J: la evaluación es out-of-fold y el grupo reservado es sintético y ficticio.", "",
+                      "| Archivo | Paso y pantalla | Vista | Experimento | CSV | Ventana | Commit del código | "
+                      "Auditoría |", "|---|---|---|---|---|---|---|---|", *filas, ""])
+
+
 def cambios_de_codigo(desde: str, hasta: str) -> list[str]:
     """Archivos de web/src y api/ que cambian entre dos commits, sin las pruebas ni api/exportar_pruebas.py."""
     salida = _git("diff", "--name-only", desde, hasta, "--", "web/src", "api",
@@ -99,7 +198,7 @@ def indice(capturas: list[dict], commit: str, cambios=cambios_de_codigo) -> str:
                       f"Código de referencia: {commit}. La última columna lista los archivos de `web/src` y `api/` (sin "
                       "pruebas) que cambian entre el commit de cada captura y el de referencia.", "",
                       "| Archivo | Pantalla | Requisito | Experimento | CSV | Commit del código | Cambios hasta el de "
-                      "referencia |", "|---|---|---|---|---|---|---|", *filas, ""])
+                      "referencia |", "|---|---|---|---|---|---|---|", *filas, ""]) + tabla_cierre(capturas)
 
 
 def entradas(nombres: set[str], raiz: Path, commit: str, experimento_web: str | None) -> list[dict]:
@@ -157,7 +256,21 @@ def _git(*args: str) -> str:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--experimento-web", help="experimento del flujo genérico (web-AAAA-MM-DD-NN)")
+    parser.add_argument("--desde-auditoria", help="copia las capturas del cierre de esta auditoría final (ux-…)")
     args = parser.parse_args()
+    if args.desde_auditoria:
+        if _git("status", "--porcelain", "--untracked-files=all"):
+            sys.exit("El árbol tiene cambios; confirma un commit antes de registrar las capturas del cierre.")
+        head = _git("rev-parse", "--short", "HEAD")
+        try:
+            nuevas, commit = desde_auditoria(EVIDENCIAS, RAIZ, args.desde_auditoria)
+        except ValueError as e:
+            sys.exit(str(e))
+        if cambios_de_codigo(commit, head):
+            sys.exit(f"web/src o api/ cambian entre el código auditado ({commit}) y HEAD ({head}).")
+        registrar(EVIDENCIAS, nuevas, head, datetime.now())
+        print(f"{len(nuevas)} capturas del cierre registradas (código {commit}, auditoría {args.desde_auditoria}).")
+        return
     # Limpio salvo los PNG nuevos o cambiados de las capturas: el commit registrado es el del código que se ve.
     cambiadas, otros = clasificar(_git("status", "--porcelain", "--untracked-files=all"))
     if otros:

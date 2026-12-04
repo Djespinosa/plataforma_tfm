@@ -378,6 +378,13 @@ Cada registro reescribe `capturas/indice.md` (archivo, pantalla, requisito, expe
 los archivos de `web/src` y `api/` que cambian desde ese commit hasta el del registro, y las comprobaciones de 2014J y
 de demostración) y lo añade a `capturas` como `{archivo, descripcion, commit}`.
 
+Capturas del cierre (v1.2.0): `python -m scripts.registrar_capturas --desde-auditoria <ux-…>`, con el árbol limpio, copia
+de la auditoría final de la interfaz (`usabilidad/final/`) las vistas del flujo a `capturas/web-cierre-<vista>.png` y
+recorta la figura principal propuesta (`web-cierre-figura-principal.png`), sin tocar las capturas anteriores. Cada
+entrada lleva el commit del código auditado (que no puede diferir del HEAD en `web/src` ni en `api/`) y en `datos`
+`{experimento (o null con motivo_null), auditoria, vista, ventana, csv?, fila?, sintetico?, recorte?}`; el SHA-256 del
+CSV debe coincidir con el de la auditoría, sin filas de 2014J. El índice añade la sección «Capturas del cierre».
+
 ## Arquitectura (`arquitectura/<nombre>.png|svg|md`)
 
 Generados por un script versionado, que es su fuente (PNG a 300 ppp y SVG sin fecha). `python -m

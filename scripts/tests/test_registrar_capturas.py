@@ -87,3 +87,48 @@ def test_indice_lista_el_codigo_que_cambia_desde_cada_captura():
 def test_cada_captura_tiene_pantalla_y_requisito():
     from scripts.registrar_capturas import CAPTURAS, PANTALLAS
     assert set(PANTALLAS) == set(CAPTURAS)
+
+
+def test_capturas_del_cierre_desde_la_auditoria(tmp_path, raiz):
+    from PIL import Image
+
+    from scripts.registrar_capturas import CIERRE, FIGURA_PRINCIPAL, desde_auditoria
+
+    ev = tmp_path / "ev"
+    vistas_dir = ev / "usabilidad" / "final" / "ux-1_vistas"
+    vistas_dir.mkdir(parents=True)
+    (ev / "capturas").mkdir()
+    sha = hashlib.sha256(b"a,b\n1,2\n").hexdigest()
+    vistas = []
+    for nombre in CIERRE:
+        Image.new("RGB", (2560, 3000), "white").save(vistas_dir / f"{nombre}.png")
+        datos = None if nombre == "glosario" else {"experimento": "exp-1"}
+        if nombre == "explicacion-local":
+            datos = {"experimento": "exp-1", "csv": "data/procesado/demo/semana_4_2014B.csv", "fila": 1}
+        vistas.append({"nombre": nombre, "datos": datos, "ventana": "1280 × 800", "captura": f"{nombre}.png"})
+    auditoria = {"commit_codigo": "abc", "carpeta_vistas": "usabilidad/final/ux-1_vistas", "vistas": vistas,
+                 "datos": {"csv": [{"ruta": "data/procesado/demo/semana_4_2014B.csv", "sha256": sha,
+                                    "filas_2014j": 0}]}}
+    (ev / "usabilidad" / "final" / "ux-1_auditoria.json").write_text(json.dumps(auditoria), encoding="utf-8")
+
+    nuevas, commit = desde_auditoria(ev, raiz, "ux-1")
+    assert commit == "abc" and len(nuevas) == len(CIERRE) + 1
+    por = {n["archivo"]: n for n in nuevas}
+    local = por["capturas/web-cierre-explicacion-local.png"]
+    assert local["datos"] == {"experimento": "exp-1", "auditoria": "ux-1", "vista": "explicacion-local",
+                              "ventana": "1280 × 800", "csv": {"ruta": "data/procesado/demo/semana_4_2014B.csv",
+                                                               "sha256": sha}, "fila": 1}
+    assert por["capturas/web-cierre-glosario.png"]["datos"]["experimento"] is None
+    assert por["capturas/web-cierre-glosario.png"]["datos"]["motivo_null"]
+    figura = ev / "capturas" / "web-cierre-figura-principal.png"
+    assert Image.open(figura).size == (FIGURA_PRINCIPAL[1][2], FIGURA_PRINCIPAL[1][3])
+    texto = indice(nuevas, "abc", lambda desde, hasta: [])
+    assert "## Capturas del cierre (v1.2.0)" in texto
+    assert "| `web-cierre-explicacion-local.png` | 6. Explicación: Explicación local en frases (semana 4) | " in texto
+    assert "`data/procesado/demo/semana_4_2014B.csv`, fila 1 | 1280 × 800 | abc | ux-1 |" in texto
+
+    auditoria["datos"]["csv"][0]["sha256"] = "otro"
+    (ev / "usabilidad" / "final" / "ux-1_auditoria.json").write_text(json.dumps(auditoria), encoding="utf-8")
+    with pytest.raises(ValueError, match="SHA-256"):
+        desde_auditoria(ev, raiz, "ux-1")
+
