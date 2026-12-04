@@ -1,6 +1,6 @@
 {
-  "generado": "2026-12-03T14:38:00",
-  "commit": "6edb0bb",
+  "generado": "2026-12-04T15:13:30",
+  "commit": "5d70381",
   "experimentos": [
     "experimentos/exp-2026-10-05-01.json",
     "experimentos/exp-2026-10-05-02.json",
@@ -505,6 +505,21 @@
       "archivo": "pruebas/exp-2026-12-02-01_pruebas.xml",
       "descripcion": "JUnit de todas las pruebas de ml/tests en el commit del experimento",
       "experimento": "exp-2026-12-02-01"
+    },
+    {
+      "archivo": "pruebas/api-2026-12-04-01_pruebas.xml",
+      "descripcion": "JUnit de todas las pruebas de api/tests (unitarias en SQLite salvo las marcadas postgres; 13 funcionales contra postgresql 16.15)",
+      "id": "api-2026-12-04-01"
+    },
+    {
+      "archivo": "pruebas/api-2026-12-04-01_cobertura.json",
+      "descripcion": "Cobertura de api/ y ml/automl/ de todas las pruebas de api/tests (unitarias en SQLite salvo las marcadas postgres; 13 funcionales contra postgresql 16.15)",
+      "id": "api-2026-12-04-01"
+    },
+    {
+      "archivo": "pruebas/api-2026-12-04-01_resumen.json",
+      "descripcion": "Resumen: superadas, motor, requisitos y cobertura",
+      "id": "api-2026-12-04-01"
     }
   ],
   "usabilidad": [
