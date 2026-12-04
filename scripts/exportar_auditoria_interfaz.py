@@ -5,9 +5,10 @@ Pasos, todos en el equipo:
    aplica las migraciones; los archivos subidos van a data/procesado/capturas/<id>/ (no versionado).
 2. Arranca la API, el trabajador y la interfaz (`ng serve`) en puertos propios.
 3. web/scripts/capturas.mjs, fase `vacio`: estados vacíos, errores y «no encontrada».
-4. Importa los paquetes desplegados (`importar-paquetes`) y la fase `poblar` carga por la API los datos de demostración
-   de OULAD (2014B y entrenamiento, sin 2014J) y el conjunto sintético (scripts/datos_sinteticos.py) para la evaluación
-   del grupo reservado, que nunca se hace con datos de OULAD (U-1).
+4. Importa los paquetes desplegados (`importar-paquetes`, con el diccionario de variables de OULAD) y la fase
+   `poblar` carga por la API los datos de demostración de OULAD (2014B y entrenamiento, sin 2014J) y el conjunto
+   sintético (scripts/datos_sinteticos.py) para la evaluación del grupo reservado, que nunca se hace con datos de OULAD
+   (U-1).
 5. Fase `poblado`: el resto de las vistas.
 6. Escribe evidencias/usabilidad/<carpeta>/ux-AAAA-MM-DD-NN_vistas/ (capturas a 2×, axe y Lighthouse por vista),
    ux-…_auditoria.json (resumen por vista, versiones, navegador y modo) e ux-…_indice.md, y los añade a manifest.json.
@@ -132,7 +133,9 @@ def resumir(destino: Path, salida: Path, id_: str, fecha: datetime, commit: str,
                              ["node", "--version"], capture_output=True, text=True, check=True).stdout.strip()},
         "objetivos": OBJETIVOS,
         "datos": {"base_de_datos": f"{BASE_CAPTURAS}, recreada al empezar", "csv": revisados,
-                  "experimento_importado": "exp-2026-10-29-03", "identificadores": estado},
+                  "experimento_importado": "exp-2026-10-29-03",
+                  "diccionario_de_variables": "scripts/diccionario_oulad.csv (importado con los paquetes)",
+                  "identificadores": estado},
         "carpeta_vistas": destino.relative_to(salida).as_posix(),
         "vistas": vistas,
         "resumen": {"vistas": len(vistas), "con_lighthouse": len(puntuaciones),
@@ -194,7 +197,8 @@ def main() -> None:
         esperar(web)
         subprocess.run(nodo + ["--fase", "vacio"], cwd=WEB, check=True)
         subprocess.run([py, "-m", "flask", "--app", "api", "importar-paquetes", "--referencia",
-                        "data/procesado/referencia"], cwd=RAIZ, env=entorno, check=True)
+                        "data/procesado/referencia",
+                        "--diccionario", "scripts/diccionario_oulad.csv"], cwd=RAIZ, env=entorno, check=True)
         subprocess.run(nodo + ["--fase", "poblar"], cwd=WEB, check=True)
         subprocess.run(nodo + ["--fase", "poblado"], cwd=WEB, check=True)
     finally:
