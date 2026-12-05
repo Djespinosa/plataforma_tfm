@@ -1,6 +1,6 @@
 {
-  "generado": "2026-12-04T20:55:07",
-  "commit": "72a9dec",
+  "generado": "2026-12-04T21:04:58",
+  "commit": "3704e8c",
   "experimentos": [
     "experimentos/exp-2026-10-05-01.json",
     "experimentos/exp-2026-10-05-02.json",
@@ -746,6 +746,16 @@
       "archivo": "pruebas/api-2026-12-04-02_resumen.json",
       "descripcion": "Resumen: superadas, motor, requisitos y cobertura",
       "id": "api-2026-12-04-02"
+    },
+    {
+      "archivo": "pruebas/interfaz-2026-12-04-02_pruebas.xml",
+      "descripcion": "JUnit de todas las pruebas Vitest de web/ (86 en 19 archivos)",
+      "id": "interfaz-2026-12-04-02"
+    },
+    {
+      "archivo": "pruebas/interfaz-2026-12-04-02_resumen.json",
+      "descripcion": "Resumen: superadas, entorno y comando",
+      "id": "interfaz-2026-12-04-02"
     }
   ],
   "usabilidad": [
