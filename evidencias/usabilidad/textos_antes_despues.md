@@ -1,6 +1,6 @@
 # Textos de la plataforma: antes → después
 
-Informe ux-2026-12-04-04: `v1.1.0` (código f839dbb) frente al código b76732e (HEAD b76732e). Generado por `scripts/exportar_textos.py` desde git: no se escribe a mano. Las cadenas de `TEXTOS` van por su ruta de claves; las constantes de `api/textos.py`, por su nombre y ya resueltas; las funciones que componen textos, por su código (en `textos.ts`, ya transpilado a JavaScript). `{…}` o `${…}` marca una parte variable. Los mensajes de `ml/automl/validacion.py` no están en estos dos archivos y se revisaron en B1 (docs/textos_antes_despues.md, §3).
+Informe ux-2026-12-04-08: `v1.1.0` (código f839dbb) frente al código 72a9dec (HEAD c46f1c0). Generado por `scripts/exportar_textos.py` desde git: no se escribe a mano. Las cadenas de `TEXTOS` van por su ruta de claves; las constantes de `api/textos.py`, por su nombre y ya resueltas; las funciones que componen textos, por su código (en `textos.ts`, ya transpilado a JavaScript). `{…}` o `${…}` marca una parte variable. Los mensajes de `ml/automl/validacion.py` no están en estos dos archivos y se revisaron en B1 (docs/textos_antes_despues.md, §3).
 
 ## `web/src/app/textos.ts`
 
@@ -249,7 +249,7 @@ Sin cambio: `aplicacion.nombre`, `aplicacion.saltar`, `aplicacion.navegacionPaso
 
 ## `api/textos.py`
 
-62 cambiados, 29 nuevos, 1 retirados y 29 sin cambio.
+62 cambiados, 30 nuevos, 1 retirados y 29 sin cambio.
 
 | Clave | Estado | Antes | Después |
 |---|---|---|---|
@@ -315,6 +315,7 @@ Sin cambio: `aplicacion.nombre`, `aplicacion.saltar`, `aplicacion.navegacionPaso
 | `ESCALA_RESUMEN` | nuevo | — | En el resumen en frases, «mucho» corresponde a una contribución de al menos 1,0 en la escala del modelo (multiplica por unas 2,7 la razón entre la probabilidad de retirarse y la de no hacerlo), «algo» a una de entre 0,3 y 1,0 y «poco» a una menor de 0,3. |
 | `grado` | nuevo | — | def grado(contribucion: float) -> str: return next(palabra for corte, palabra in GRADOS if abs(contribucion) >= corte) |
 | `texto_resumen_local` | nuevo | — | def texto_resumen_local(aumentan: list[dict], reducen: list[dict]) -> list[str]: """Frases «Lo que más eleva / reduce la estimación del modelo: …» con nombre llano, valor y grado U-4; cada elemento es {nombre, valor, contribucion, extrema}.""" def partes(items: list[dict], verbo: str) -> str: return "; ".join(f"{i['nombre']}: {i['valor']} ({verbo} {grado(i['contribucion'])}" f"{'; inusualmente grande' if i['extrema'] else ''})" for i in items) frases = [] if aumentan: frases.append(f"Lo que más eleva la estimación del modelo: {partes(aumentan, 'la eleva')}.") if reducen: frases.append(f"Lo que más la reduce: {partes(reducen, 'la reduce')}.") return frases or [RESUMEN_SIN_CONTRIBUCIONES] |
+| `texto_dias_relativos` | nuevo | — | def texto_dias_relativos(dias_despues: float, referencia: str) -> str: """Días respecto a una referencia, en positivo «después» («156 días antes del inicio del curso», «el día del plazo»); dos decimales como máximo, porque en una media pueden no ser enteros.""" redondeado = round(abs(dias_despues), 2) if redondeado == 0: return f"el día {referencia}" cifra = miles(int(redondeado)) if redondeado.is_integer() else f"{redondeado:.2f}".rstrip("0").replace(".", ",") unidad = "día" if redondeado == 1 else "días" return f"{cifra} {unidad} {'después' if dias_despues > 0 else 'antes'} {referencia}" |
 | `texto_encabezado_lote` | nuevo | — | def texto_encabezado_lote(n_filas: int, n_alertas: int) -> str: """Encabezado de la lista (B7); la plataforma no conoce la semana, así que habla del umbral «de este modelo».""" porcentaje = round(100 * n_alertas / n_filas) cifra = "menos del 1 %" if n_alertas and not porcentaje else f"{porcentaje} %" estudiantes = "estudiante" if n_filas == 1 else "estudiantes" verbo = "queda marcado" if n_alertas == 1 else "quedan marcados" return (f"De {miles(n_filas)} {estudiantes}, {miles(n_alertas)} ({cifra}) {verbo} para seguimiento con el umbral de " "alerta de este modelo.") |
 | `AVISO_EXTREMA` | cambiado | Algunas contribuciones son inusualmente grandes (más de 5 unidades en la escala del modelo). Suelen deberse a un valor poco habitual de la variable en comparación con los datos de entrenamiento; interprételas con cautela. La probabilidad mostrada no cambia. | Algunas contribuciones son inusualmente grandes (más de 5 unidades en la escala del modelo). Suelen aparecer cuando el valor del dato es poco habitual en comparación con los cursos usados para entrenar; interprételas con cautela. La probabilidad mostrada no cambia. |
 | `SIN_CONTRIBUCION` | cambiado | Sin valores en los datos de entrenamiento: no interviene en la estimación. | Sin valores en los cursos usados para entrenar: no interviene en la estimación. |
@@ -342,7 +343,7 @@ Sin cambio: `aplicacion.nombre`, `aplicacion.saltar`, `aplicacion.navegacionPaso
 | `aviso_excluida` | cambiado | def aviso_excluida(columna: str, motivo: str) -> str: return f"La columna «{columna}» no se usa para predecir: {motivo}." | def aviso_excluida(columna: str, motivo: str) -> str: return f"La columna «{columna}» no se usa para estimar: {motivo}." |
 | `etapa_familia` | cambiado | def etapa_familia(familia: str, numero: int, total: int) -> str: return f"Optimizando {nombre_modelo(familia)} (familia {numero} de {total})" | def etapa_familia(familia: str, numero: int, total: int) -> str: """Una etapa por tipo de modelo: búsqueda de su configuración y ajuste de sus probabilidades (motor.modelar).""" return (f"Probando {total} tipos de modelos y ajustando sus probabilidades: ahora, {nombre_modelo(familia)} " f"({numero} de {total})…") |
 | `ERROR_DICCIONARIO` | nuevo | — | El diccionario de variables debe tener una entrada por columna con su nombre y, si se quiere, descripción, unidad y valores. |
-| `CAMPOS_DICCIONARIO` | nuevo | — | {"nombre": "el nombre (obligatorio, hasta 80 caracteres)", "descripcion": "la descripción (hasta 300 caracteres)", "unidad": "la unidad (hasta 40 caracteres)", "valores": "los valores (pares «valor del archivo→valor llano»)"} |
+| `CAMPOS_DICCIONARIO` | nuevo | — | {"nombre": "el nombre (obligatorio, hasta 80 caracteres)", "descripcion": "la descripción (hasta 300 caracteres)", "unidad": "la unidad (hasta 40 caracteres)", "valores": "los valores (pares «valor del archivo→valor llano»)", "formato": "el formato (porcentaje, dias_desde_inicio o dias_antes_del_plazo)"} |
 | `error_diccionario` | nuevo | — | def error_diccionario(columna: str, campo: str) -> str: return f"Revise {CAMPOS_DICCIONARIO.get(campo, campo)} de la columna «{columna}» en el diccionario de variables." |
 | `TEXTO_CALIBRACION` | retirado | Cuando el modelo estima un 30 %, aproximadamente 3 de cada 10 casos son positivos. | — |
 

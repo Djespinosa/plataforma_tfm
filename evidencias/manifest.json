@@ -1,6 +1,6 @@
 {
-  "generado": "2026-12-04T22:07:58",
-  "commit": "948d0ff",
+  "generado": "2026-12-04T22:08:39",
+  "commit": "c46f1c0",
   "experimentos": [
     "experimentos/exp-2026-10-05-01.json",
     "experimentos/exp-2026-10-05-02.json",
@@ -814,12 +814,6 @@
       "commit": "b76732e"
     },
     {
-      "archivo": "usabilidad/textos_antes_despues.md",
-      "descripcion": "Tabla antes → después de los textos de la interfaz y de la API",
-      "informe": "ux-2026-12-04-04",
-      "commit": "b76732e"
-    },
-    {
       "archivo": "usabilidad/final/ux-2026-12-04-05_auditoria.json",
       "descripcion": "Auditoría automática de accesibilidad (Lighthouse y axe) por vista",
       "informe": "ux-2026-12-04-05",
@@ -842,6 +836,18 @@
       "descripcion": "Comprobación de que los CSV usados no tienen filas de 2014J",
       "informe": "ux-2026-12-04-07",
       "commit": "948d0ff"
+    },
+    {
+      "archivo": "usabilidad/final/ux-2026-12-04-08_textos.json",
+      "descripcion": "Textos antes → después (B1-B10) en JSON",
+      "informe": "ux-2026-12-04-08",
+      "commit": "c46f1c0"
+    },
+    {
+      "archivo": "usabilidad/textos_antes_despues.md",
+      "descripcion": "Tabla antes → después de los textos de la interfaz y de la API",
+      "informe": "ux-2026-12-04-08",
+      "commit": "c46f1c0"
     }
   ]
 }
