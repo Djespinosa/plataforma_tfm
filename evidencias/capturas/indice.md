@@ -2,7 +2,7 @@
 
 Ninguna captura muestra métricas de 2014J: las de evaluación son out-of-fold de la validación cruzada, con su aviso visible. Las estimaciones de la cohorte 2014B (datos de demostración) llevan el aviso de que están dentro de la muestra y no miden el rendimiento. El flujo genérico (carga, configuración y seguimiento) usa el presupuesto de demostración, con su aviso visible.
 
-Código de referencia: 3957026. La última columna lista los archivos de `web/src` y `api/` (sin pruebas) que cambian entre el commit de cada captura y el de referencia.
+Código de referencia: e421318. La última columna lista los archivos de `web/src` y `api/` (sin pruebas) que cambian entre el commit de cada captura y el de referencia.
 
 | Archivo | Pantalla | Requisito | Experimento | CSV | Commit del código | Cambios hasta el de referencia |
 |---|---|---|---|---|---|---|
@@ -23,17 +23,17 @@ Copiadas de la auditoría final de la interfaz (`evidencias/usabilidad/final/`),
 
 | Archivo | Paso y pantalla | Vista | Experimento | CSV | Ventana | Commit del código | Auditoría |
 |---|---|---|---|---|---|---|---|
-| `web-cierre-guia-datos.png` | Antes de empezar: Cómo preparar sus datos, con las plantillas | `guia-datos` | — (vista de ayuda: no muestra datos de ningún experimento) | — | 1280 × 800 | 4043fcc | ux-2026-12-04-01 |
-| `web-cierre-glosario.png` | Antes de empezar: Glosario | `glosario` | — (vista de ayuda: no muestra datos de ningún experimento) | — | 1280 × 800 | 4043fcc | ux-2026-12-04-01 |
-| `web-cierre-que-hace.png` | Antes de empezar: Qué hace y qué no hace la plataforma | `que-hace` | — (vista de ayuda: no muestra datos de ningún experimento) | — | 1280 × 800 | 4043fcc | ux-2026-12-04-01 |
-| `web-cierre-carga-cargado.png` | 1. Datos: Datos para entrenar, archivo comprobado | `carga-cargado` | — (paso anterior al entrenamiento: muestra el CSV cargado, aún sin experimento) | `data/procesado/demo/entrenamiento_semana_4.csv` | 1280 × 800 | 4043fcc | ux-2026-12-04-01 |
-| `web-cierre-configuracion.png` | 2. Configuración: Configurar el entrenamiento | `configuracion` | — (paso anterior al entrenamiento: muestra el CSV cargado, aún sin experimento) | `data/procesado/demo/entrenamiento_semana_4.csv` | 1280 × 800 | 4043fcc | ux-2026-12-04-01 |
-| `web-cierre-seguimiento.png` | 3. Entrenamiento: Seguimiento del entrenamiento | `seguimiento` | web-2026-12-04-01 | `data/procesado/demo/entrenamiento_semana_4.csv` | 1280 × 800 | 4043fcc | ux-2026-12-04-01 |
-| `web-cierre-evaluacion-resumen.png` | 4. Evaluación: Evaluación, tarjeta «En pocas palabras» (semana 4) | `evaluacion-resumen` | exp-2026-10-29-03 | — | 1280 × 800 | 4043fcc | ux-2026-12-04-01 |
-| `web-cierre-evaluacion-grupo-reservado.png` | 4. Evaluación: Comprobación final en el grupo reservado (conjunto sintético) | `evaluacion-grupo-reservado` | web-2026-12-04-02 | `data/procesado/sintetico/sintetico_entrenamiento.csv` | 1280 × 800 | 4043fcc | ux-2026-12-04-01 |
-| `web-cierre-modelos.png` | 5. Estimación: Modelos disponibles | `modelos` | exp-2026-10-29-03 | — | 1280 × 800 | 4043fcc | ux-2026-12-04-01 |
-| `web-cierre-lote.png` | 5. Estimación: Probabilidades estimadas del lote (semana 4) | `lote` | exp-2026-10-29-03 | `data/procesado/demo/semana_4_2014B.csv` | 1280 × 800 | 4043fcc | ux-2026-12-04-01 |
-| `web-cierre-explicacion-global.png` | 6. Explicación: Explicación global (semana 4) | `explicacion-global` | exp-2026-10-29-03 | — | 1280 × 800 | 4043fcc | ux-2026-12-04-01 |
-| `web-cierre-explicacion-local.png` | 6. Explicación: Explicación local en frases (semana 4) | `explicacion-local` | exp-2026-10-29-03 | `data/procesado/demo/semana_4_2014B.csv`, fila 1 | 1280 × 800 | 4043fcc | ux-2026-12-04-01 |
-| `web-cierre-figura-principal.png` | Figura principal propuesta: Explicación local en frases (semana 4), recortada de la cabecera al aviso «Información» | `explicacion-local` | exp-2026-10-29-03 | `data/procesado/demo/semana_4_2014B.csv`, fila 1 | 1280 × 800 | 4043fcc | ux-2026-12-04-01 |
-| `web-cierre-explicacion-extrema.png` | 6. Explicación: Explicación local con una contribución extrema marcada (semana 12) | `explicacion-extrema` | exp-2026-10-29-03 | `data/procesado/demo/semana_12_2014B.csv`, fila 3261 | 1280 × 800 | 4043fcc | ux-2026-12-04-01 |
+| `web-cierre-guia-datos.png` | Antes de empezar: Cómo preparar sus datos, con las plantillas | `guia-datos` | — (vista de ayuda: no muestra datos de ningún experimento) | — | 1280 × 800 | 72a9dec | ux-2026-12-04-05 |
+| `web-cierre-glosario.png` | Antes de empezar: Glosario | `glosario` | — (vista de ayuda: no muestra datos de ningún experimento) | — | 1280 × 800 | 72a9dec | ux-2026-12-04-05 |
+| `web-cierre-que-hace.png` | Antes de empezar: Qué hace y qué no hace la plataforma | `que-hace` | — (vista de ayuda: no muestra datos de ningún experimento) | — | 1280 × 800 | 72a9dec | ux-2026-12-04-05 |
+| `web-cierre-carga-cargado.png` | 1. Datos: Datos para entrenar, archivo comprobado | `carga-cargado` | — (paso anterior al entrenamiento: muestra el CSV cargado, aún sin experimento) | `data/procesado/demo/entrenamiento_semana_4.csv` | 1280 × 800 | 72a9dec | ux-2026-12-04-05 |
+| `web-cierre-configuracion.png` | 2. Configuración: Configurar el entrenamiento | `configuracion` | — (paso anterior al entrenamiento: muestra el CSV cargado, aún sin experimento) | `data/procesado/demo/entrenamiento_semana_4.csv` | 1280 × 800 | 72a9dec | ux-2026-12-04-05 |
+| `web-cierre-seguimiento.png` | 3. Entrenamiento: Seguimiento del entrenamiento | `seguimiento` | web-2026-12-04-01 | `data/procesado/demo/entrenamiento_semana_4.csv` | 1280 × 800 | 72a9dec | ux-2026-12-04-05 |
+| `web-cierre-evaluacion-resumen.png` | 4. Evaluación: Evaluación, tarjeta «En pocas palabras» (semana 4) | `evaluacion-resumen` | exp-2026-10-29-03 | — | 1280 × 800 | 72a9dec | ux-2026-12-04-05 |
+| `web-cierre-evaluacion-grupo-reservado.png` | 4. Evaluación: Comprobación final en el grupo reservado (conjunto sintético) | `evaluacion-grupo-reservado` | web-2026-12-04-02 | `data/procesado/sintetico/sintetico_entrenamiento.csv` (datos sintéticos y ficticios, no OULAD) | 1280 × 800 | 72a9dec | ux-2026-12-04-05 |
+| `web-cierre-modelos.png` | 5. Estimación: Modelos disponibles | `modelos` | exp-2026-10-29-03 | — | 1280 × 800 | 72a9dec | ux-2026-12-04-05 |
+| `web-cierre-lote.png` | 5. Estimación: Probabilidades estimadas del lote (semana 4) | `lote` | exp-2026-10-29-03 | `data/procesado/demo/semana_4_2014B.csv` | 1280 × 800 | 72a9dec | ux-2026-12-04-05 |
+| `web-cierre-explicacion-global.png` | 6. Explicación: Explicación global (semana 4) | `explicacion-global` | exp-2026-10-29-03 | — | 1280 × 800 | 72a9dec | ux-2026-12-04-05 |
+| `web-cierre-explicacion-local.png` | 6. Explicación: Explicación local en frases (semana 4) | `explicacion-local` | exp-2026-10-29-03 | `data/procesado/demo/semana_4_2014B.csv`, fila 1 | 1280 × 800 | 72a9dec | ux-2026-12-04-05 |
+| `web-cierre-figura-principal.png` | Figura principal propuesta: Explicación local en frases (semana 4), recortada de la cabecera al aviso «Información» | `explicacion-local` | exp-2026-10-29-03 | `data/procesado/demo/semana_4_2014B.csv`, fila 1 | 1280 × 800 | 72a9dec | ux-2026-12-04-05 |
+| `web-cierre-explicacion-extrema.png` | 6. Explicación: Explicación local con una contribución extrema marcada (semana 12) | `explicacion-extrema` | exp-2026-10-29-03 | `data/procesado/demo/semana_12_2014B.csv`, fila 3261 | 1280 × 800 | 72a9dec | ux-2026-12-04-05 |
