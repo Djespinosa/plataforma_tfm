@@ -1,6 +1,6 @@
 {
-  "generado": "2026-12-04T22:08:39",
-  "commit": "c46f1c0",
+  "generado": "2026-12-04T22:09:27",
+  "commit": "2758d7f",
   "experimentos": [
     "experimentos/exp-2026-10-05-01.json",
     "experimentos/exp-2026-10-05-02.json",
@@ -527,13 +527,13 @@
       "archivo": "arquitectura/endpoints.md",
       "fuente": "scripts/documentar_arquitectura.py",
       "descripcion": "Endpoints de la API: método, ruta, requisito y descripción",
-      "commit": "1b40626"
+      "commit": "2758d7f"
     },
     {
       "archivo": "arquitectura/modelo_datos.md",
       "fuente": "scripts/documentar_arquitectura.py",
       "descripcion": "Modelo de datos: DDL de las 6 tablas (claves, CHECK, índices) y disparadores de la evaluación única (D-2)",
-      "commit": "1b40626"
+      "commit": "2758d7f"
     }
   ],
   "pruebas": [
