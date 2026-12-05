@@ -14,18 +14,25 @@ let siguienteId = 0;
 const ANCHO = 720;
 const ETIQUETAS = 260; // ancho reservado a los nombres de variable
 const VALORES = 80; // ancho reservado al valor escrito
-const ALTO_FILA = 24;
-const ALTO_FILA_DOBLE = 40; // si alguna etiqueta ocupa dos líneas (B10)
+const ALTO_LINEA = 16;
+const MARGEN_FILA = 8; // una línea: filas de 24; dos: 40; tres: 56
 const CARACTERES_LINEA = 37; // caben en ETIQUETAS a 13 px
+const LINEAS_MAX = 3; // con tres caben el nombre llano y su valor con unidad (cierre)
 
-/** Parte una etiqueta en una o dos líneas por un espacio; solo la segunda se recorta con «…» (B10). */
+/**
+ * Parte una etiqueta en líneas de hasta CARACTERES_LINEA por los espacios, con LINEAS_MAX como máximo; solo la última
+ * se recorta con «…» si no cabe. El texto completo está siempre en la tabla del gráfico.
+ */
 export function partirEtiqueta(etiqueta: string): string[] {
-  if (etiqueta.length <= CARACTERES_LINEA) return [etiqueta];
-  const corte = etiqueta.lastIndexOf(' ', CARACTERES_LINEA);
-  const [primera, resto] = corte > 0
-    ? [etiqueta.slice(0, corte), etiqueta.slice(corte + 1)]
-    : [etiqueta.slice(0, CARACTERES_LINEA), etiqueta.slice(CARACTERES_LINEA)];
-  return [primera, resto.length > CARACTERES_LINEA ? `${resto.slice(0, CARACTERES_LINEA - 1)}…` : resto];
+  const lineas: string[] = [];
+  let resto = etiqueta;
+  while (resto.length > CARACTERES_LINEA && lineas.length < LINEAS_MAX - 1) {
+    const corte = resto.lastIndexOf(' ', CARACTERES_LINEA);
+    lineas.push(corte > 0 ? resto.slice(0, corte) : resto.slice(0, CARACTERES_LINEA));
+    resto = corte > 0 ? resto.slice(corte + 1) : resto.slice(CARACTERES_LINEA);
+  }
+  lineas.push(resto.length > CARACTERES_LINEA ? `${resto.slice(0, CARACTERES_LINEA - 1)}…` : resto);
+  return lineas;
 }
 
 /**
@@ -56,7 +63,7 @@ export function partirEtiqueta(etiqueta: string): string[] {
           <g [attr.transform]="'translate(0,' + i * altoFila() + ')'">
             <text x="0" y="16" font-size="13" fill="#1a1a1a">
               @for (linea of b.lineas; track $index) {
-                <tspan x="0" [attr.dy]="$index === 0 ? 0 : 16">{{ linea }}</tspan>
+                <tspan x="0" [attr.dy]="$index === 0 ? 0 : altoLinea">{{ linea }}</tspan>
               }
             </text>
             <rect [attr.x]="b.x" y="4" [attr.width]="b.ancho" height="16"
@@ -103,8 +110,10 @@ export class GraficoBarras {
   protected readonly t = TEXTOS;
   protected readonly id = `grafico-barras-${siguienteId++}`;
   protected readonly ancho = ANCHO;
-  protected readonly altoFila = computed(() =>
-    this.barras().some((b) => b.etiqueta.length > CARACTERES_LINEA) ? ALTO_FILA_DOBLE : ALTO_FILA,
+  protected readonly altoLinea = ALTO_LINEA;
+  /** Todas las filas con la altura de la etiqueta que más líneas ocupa. */
+  protected readonly altoFila = computed(
+    () => MARGEN_FILA + ALTO_LINEA * Math.max(1, ...this.barras().map((b) => partirEtiqueta(b.etiqueta).length)),
   );
   protected readonly alto = computed(() => Math.max(1, this.barras().length) * this.altoFila());
 

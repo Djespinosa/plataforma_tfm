@@ -99,7 +99,7 @@ def test_resumen_local_en_frases():
     assert local["resumen"] == [
         "Lo que más eleva la estimación del modelo: Tareas: 3 (la eleva mucho); Días sin conexión: 12 días (la eleva "
         "algo); c: x (la eleva poco).",
-        "Lo que más la reduce: b: 0,8333 (la reduce mucho; inusualmente grande); d: sin dato (la reduce poco)."]
+        "Lo que más la reduce: b: 0,83 (la reduce mucho; inusualmente grande); d: sin dato (la reduce poco)."]
     assert local["escala_resumen"] == textos.ESCALA_RESUMEN
     solo_suben = explicaciones.local({"a": 0.4}, {"a": 1.0}, [])
     assert solo_suben["resumen"] == ["Lo que más eleva la estimación del modelo: a: 1 (la eleva algo)."]

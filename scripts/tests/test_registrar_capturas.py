@@ -92,7 +92,7 @@ def test_cada_captura_tiene_pantalla_y_requisito():
 def test_capturas_del_cierre_desde_la_auditoria(tmp_path, raiz):
     from PIL import Image
 
-    from scripts.registrar_capturas import CIERRE, FIGURA_PRINCIPAL, desde_auditoria
+    from scripts.registrar_capturas import CIERRE, INFORMACION_FONDO, PRIMARIO, desde_auditoria
 
     ev = tmp_path / "ev"
     vistas_dir = ev / "usabilidad" / "final" / "ux-1_vistas"
@@ -101,10 +101,17 @@ def test_capturas_del_cierre_desde_la_auditoria(tmp_path, raiz):
     sha = hashlib.sha256(b"a,b\n1,2\n").hexdigest()
     vistas = []
     for nombre in CIERRE:
-        Image.new("RGB", (2560, 3000), "white").save(vistas_dir / f"{nombre}.png")
+        imagen = Image.new("RGB", (2560, 3000), "white")
+        if nombre == "explicacion-local":  # aviso informativo entre las filas 1000 y 1199, y otro más abajo
+            for y0 in (1000, 2000):
+                imagen.paste(PRIMARIO, (128, y0, 140, y0 + 200))
+                imagen.paste(INFORMACION_FONDO, (140, y0, 2400, y0 + 200))
+        imagen.save(vistas_dir / f"{nombre}.png")
         datos = None if nombre == "glosario" else {"experimento": "exp-1"}
         if nombre == "explicacion-local":
             datos = {"experimento": "exp-1", "csv": "data/procesado/demo/semana_4_2014B.csv", "fila": 1}
+        if nombre == "evaluacion-grupo-reservado":
+            datos = {"experimento": "web-2", "csv": "data/procesado/demo/semana_4_2014B.csv", "sintetico": True}
         vistas.append({"nombre": nombre, "datos": datos, "ventana": "1280 × 800", "captura": f"{nombre}.png"})
     auditoria = {"commit_codigo": "abc", "carpeta_vistas": "usabilidad/final/ux-1_vistas", "vistas": vistas,
                  "datos": {"csv": [{"ruta": "data/procesado/demo/semana_4_2014B.csv", "sha256": sha,
@@ -121,11 +128,13 @@ def test_capturas_del_cierre_desde_la_auditoria(tmp_path, raiz):
     assert por["capturas/web-cierre-glosario.png"]["datos"]["experimento"] is None
     assert por["capturas/web-cierre-glosario.png"]["datos"]["motivo_null"]
     figura = ev / "capturas" / "web-cierre-figura-principal.png"
-    assert Image.open(figura).size == (FIGURA_PRINCIPAL[1][2], FIGURA_PRINCIPAL[1][3])
+    assert Image.open(figura).size == (2560, 1200 + 24)
+    assert por["capturas/web-cierre-figura-principal.png"]["datos"]["recorte"] == [0, 0, 2560, 1224]
     texto = indice(nuevas, "abc", lambda desde, hasta: [])
     assert "## Capturas del cierre (v1.2.0)" in texto
     assert "| `web-cierre-explicacion-local.png` | 6. Explicación: Explicación local en frases (semana 4) | " in texto
     assert "`data/procesado/demo/semana_4_2014B.csv`, fila 1 | 1280 × 800 | abc | ux-1 |" in texto
+    assert "`data/procesado/demo/semana_4_2014B.csv` (datos sintéticos y ficticios, no OULAD) |" in texto
 
     auditoria["datos"]["csv"][0]["sha256"] = "otro"
     (ev / "usabilidad" / "final" / "ux-1_auditoria.json").write_text(json.dumps(auditoria), encoding="utf-8")

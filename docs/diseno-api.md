@@ -1014,6 +1014,14 @@ estudiante se retiró, grupo reservado para la comprobación final, semana del c
   separados por `|` («día|días»; se usa el singular con «1» y «-1»). `valores` traduce valores del archivo a valores
   llanos (`{"55<=": "55 años o más"}`); en el CSV se escribe `a→A|b→B` (`→` porque `=` aparece en valores de OULAD).
   Sin diccionario, o sin entrada para una columna, `nombre` = la columna y el valor se muestra tal cual.
+- `formato` (opcional, cierre de v1.2.0, figura principal) solo cambia cómo se escribe un valor numérico: `porcentaje`
+  (proporción de 0 a 1 como porcentaje sin decimales, seguido de la unidad: «0 % de las tareas vencidas»),
+  `dias_desde_inicio` («156 días antes del inicio del curso», «el día del inicio del curso», «12 días después…») y
+  `dias_antes_del_plazo` (positivo en el archivo = antes del plazo: «3,46 días antes del plazo»). Sin formato, todo
+  número se escribe con dos decimales como máximo y coma decimal (antes, cuatro cifras significativas), también en la
+  tabla del detalle técnico. Las posiciones frente al curso (`rank(pct=True)`, de 0 a 1) se quedan en la escala de 0 a 1
+  con dos decimales: con empates (por ejemplo, muchos estudiantes sin clics en la semana) el rango medio no equivale a
+  «por encima del N % de su curso».
 - **Modelo de datos:** una columna nueva, `experimento.diccionario` (JSONB, admite `NULL`), migración `0002`. Ninguna
   tabla nueva ni ningún otro cambio. Se guarda en el experimento (no en `configuracion`, que en los importados es copia
   del JSON de origen) y lo heredan sus modelos; `reintentar` lo copia. Queda fuera del disparador de la evaluación única:
@@ -1023,7 +1031,7 @@ estudiante se retiró, grupo reservado para la comprobación final, semana del c
   aplica `CARACTERES_NO_ADMITIDOS`: esa restricción es de los nombres de columna que admiten los modelos, no de los textos
   que se muestran (Angular los escapa). La interfaz ofrece un campo «Nombre para mostrar (opcional)» por columna en la
   tabla de variables de la configuración (sin ruta nueva).
-- Importados: `flask --app api importar-paquetes … --diccionario <csv>`, CSV `columna,nombre[,descripcion,unidad,valores]`.
+- Importados: `flask --app api importar-paquetes … --diccionario <csv>`, CSV `columna,nombre[,descripcion,unidad,valores,formato]`.
   Guarda el diccionario en el experimento de cada paquete desplegado, también en los ya importados (así se actualiza una
   base existente sin reimportar). El de OULAD, `scripts/diccionario_oulad.csv`, cubre las 55 variables del catálogo
   `exp-2026-10-23-02` (prueba en `scripts/tests/test_ux_cierre.py`) y pasa el barrido de vocabulario

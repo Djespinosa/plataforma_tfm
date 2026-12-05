@@ -324,6 +324,17 @@ def texto_resumen_local(aumentan: list[dict], reducen: list[dict]) -> list[str]:
     return frases or [RESUMEN_SIN_CONTRIBUCIONES]
 
 
+def texto_dias_relativos(dias_despues: float, referencia: str) -> str:
+    """Días respecto a una referencia, en positivo «después» («156 días antes del inicio del curso», «el día del
+    plazo»); dos decimales como máximo, porque en una media pueden no ser enteros."""
+    redondeado = round(abs(dias_despues), 2)
+    if redondeado == 0:
+        return f"el día {referencia}"
+    cifra = miles(int(redondeado)) if redondeado.is_integer() else f"{redondeado:.2f}".rstrip("0").replace(".", ",")
+    unidad = "día" if redondeado == 1 else "días"
+    return f"{cifra} {unidad} {'después' if dias_despues > 0 else 'antes'} {referencia}"
+
+
 def texto_encabezado_lote(n_filas: int, n_alertas: int) -> str:
     """Encabezado de la lista (B7); la plataforma no conoce la semana, así que habla del umbral «de este modelo»."""
     porcentaje = round(100 * n_alertas / n_filas)
@@ -441,7 +452,8 @@ ERROR_DICCIONARIO = ("El diccionario de variables debe tener una entrada por col
 CAMPOS_DICCIONARIO = {"nombre": "el nombre (obligatorio, hasta 80 caracteres)",
                       "descripcion": "la descripción (hasta 300 caracteres)",
                       "unidad": "la unidad (hasta 40 caracteres)",
-                      "valores": "los valores (pares «valor del archivo→valor llano»)"}
+                      "valores": "los valores (pares «valor del archivo→valor llano»)",
+                      "formato": "el formato (porcentaje, dias_desde_inicio o dias_antes_del_plazo)"}
 
 
 def error_diccionario(columna: str, campo: str) -> str:

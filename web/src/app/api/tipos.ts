@@ -68,6 +68,8 @@ export interface EntradaDiccionario {
   descripcion?: string | null;
   unidad?: string | null;
   valores?: Record<string, string> | null;
+  /** porcentaje, dias_desde_inicio o dias_antes_del_plazo: cómo escribe la API un valor numérico. */
+  formato?: string | null;
 }
 
 /** Nombre llano de una variable en las respuestas: nombre = la columna si no hay diccionario. */

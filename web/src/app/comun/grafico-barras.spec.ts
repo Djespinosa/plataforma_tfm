@@ -3,19 +3,22 @@ import { TestBed } from '@angular/core/testing';
 import { GraficoBarras, partirEtiqueta } from './grafico-barras';
 
 describe('GraficoBarras', () => {
-  it('parte las etiquetas largas en dos líneas por un espacio y solo recorta la segunda (B10)', () => {
+  it('parte las etiquetas largas en hasta tres líneas por los espacios y solo recorta la última', () => {
     expect(partirEtiqueta('Créditos matriculados')).toEqual(['Créditos matriculados']);
-    expect(partirEtiqueta('Proporción de tareas entregadas: 0 (proporción de 0 a 1)')).toEqual([
-      'Proporción de tareas entregadas: 0', '(proporción de 0 a 1)']);
-    const [, segunda] = partirEtiqueta(`${'palabra '.repeat(4)}${'x'.repeat(60)}`);
-    expect(segunda.endsWith('…')).toBe(true);
-    expect(segunda.length).toBe(37);
+    expect(partirEtiqueta('Día de la matrícula: 156 días antes del inicio del curso')).toEqual([
+      'Día de la matrícula: 156 días antes', 'del inicio del curso']);
+    expect(partirEtiqueta('Clics de la última semana en comparación con su curso: 0,17 (posición de 0 a 1)')).toEqual([
+      'Clics de la última semana en', 'comparación con su curso: 0,17', '(posición de 0 a 1)']);
+    const lineas = partirEtiqueta(`${'palabra '.repeat(9)}${'x'.repeat(60)}`);
+    expect(lineas.length).toBe(3);
+    expect(lineas[2].endsWith('…')).toBe(true);
+    expect(lineas[2].length).toBe(37);
   });
 
-  it('con alguna etiqueta de dos líneas, todas las filas crecen y el texto completo sigue en la tabla', () => {
+  it('con alguna etiqueta de tres líneas, todas las filas crecen y el texto completo sigue en la tabla', () => {
     TestBed.configureTestingModule({ imports: [GraficoBarras] });
     const fixture = TestBed.createComponent(GraficoBarras);
-    const larga = 'Clics de la última semana en comparación con su curso: 0,1684 (posición de 0 a 1)';
+    const larga = 'Clics de la última semana en comparación con su curso: 0,17 (posición de 0 a 1)';
     fixture.componentRef.setInput('titulo', 'Contribuciones');
     fixture.componentRef.setInput('descripcion', 'Barras');
     fixture.componentRef.setInput('cabeceraEtiqueta', 'Dato');
@@ -25,8 +28,8 @@ describe('GraficoBarras', () => {
     fixture.componentRef.setInput('conSigno', true);
     fixture.detectChanges();
     const html = fixture.nativeElement as HTMLElement;
-    expect(html.querySelector('svg')?.getAttribute('viewBox')).toBe('0 0 720 80');
-    expect(html.querySelectorAll('svg g')[0].querySelectorAll('tspan').length).toBe(2);
+    expect(html.querySelector('svg')?.getAttribute('viewBox')).toBe('0 0 720 112');
+    expect(html.querySelectorAll('svg g')[0].querySelectorAll('tspan').length).toBe(3);
     expect(html.querySelector('table th[scope="row"]')?.textContent).toBe(larga);
   });
 });

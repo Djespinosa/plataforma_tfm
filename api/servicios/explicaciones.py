@@ -8,22 +8,11 @@ entrenamiento (φ = 0 por construcción, auditoría O4) van aparte, nunca entre 
 
 from __future__ import annotations
 
-import math
-
 from api import textos
 from api.servicios import diccionario as dic
 from automl.explicacion import LIMITE_EXTREMO
 
 TOP = 5
-
-
-def valor_llano(valor) -> str:
-    """Valor de una variable en texto: vacío → «sin dato»; número entero sin decimales; resto con coma decimal."""
-    if valor is None or (isinstance(valor, float) and math.isnan(valor)):
-        return textos.SIN_DATO
-    if isinstance(valor, float):
-        return str(int(valor)) if valor.is_integer() else f"{valor:.4g}".replace(".", ",")
-    return str(valor)
 
 
 def sin_contribucion(variables: list[str], diccionario: dict | None = None) -> list[dict]:
@@ -50,7 +39,7 @@ def local(contribuciones: dict, valores: dict, sin_valores: list[str], diccionar
 
     def item(v: str) -> dict:
         return {"variable": v, **dic.entrada(diccionario, v),
-                "valor": dic.valor(valor_llano(valores.get(v)), diccionario, v), "contribucion": con[v],
+                "valor": dic.valor(valores.get(v), diccionario, v), "contribucion": con[v],
                 "extrema": abs(con[v]) > LIMITE_EXTREMO}
 
     aumentan = [item(v) for v in orden[:TOP] if con[v] > 0]

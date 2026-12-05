@@ -103,12 +103,30 @@ CIERRE: dict[str, tuple[str, str]] = {
     "explicacion-local": ("6. Explicación", "Explicación local en frases (semana 4)"),
     "explicacion-extrema": ("6. Explicación", "Explicación local con una contribución extrema marcada (semana 12)"),
 }
-# Figura principal propuesta: la explicación local, desde la cabecera hasta el aviso «Información» (píxeles de la
-# captura a escala 2×; se comprueba a la vista tras recortar).
-FIGURA_PRINCIPAL = ("explicacion-local", (0, 0, 2560, 2540))
+# Figura principal propuesta: la explicación local, desde la cabecera hasta el final del aviso «Información». El límite
+# inferior se busca en la captura: el primer aviso con borde --primario sobre --informacion-fondo (web/src/styles.css),
+# más un margen, para que el recorte siga a la página si cambia su altura.
+FIGURA_PRINCIPAL = "explicacion-local"
+PRIMARIO, INFORMACION_FONDO = (29, 79, 145), (238, 244, 251)
+MARGEN_RECORTE = 24  # píxeles de la captura a escala 2×
 PREFIJO_CIERRE = "web-cierre-"
 SIN_EXPERIMENTO = "vista de ayuda: no muestra datos de ningún experimento"
 SIN_EXPERIMENTO_CON_CSV = "paso anterior al entrenamiento: muestra el CSV cargado, aún sin experimento"
+
+
+def recorte(imagen) -> tuple[int, int, int, int]:
+    """(0, 0, ancho, fin del primer aviso informativo + margen); ValueError si la captura no tiene ese aviso."""
+    rgb = imagen.convert("RGB")
+    ancho, alto = rgb.size
+    filas = [y for y in range(alto) if any(rgb.getpixel((x, y)) == PRIMARIO
+                                           and rgb.getpixel((x + 12, y)) == INFORMACION_FONDO
+                                           for x in range(0, ancho // 4, 2))]
+    if not filas:
+        raise ValueError("No se encuentra el aviso «Información» en la captura de la figura principal.")
+    fin, con_aviso = filas[0], set(filas)
+    while fin + 1 in con_aviso:  # filas seguidas del primer aviso
+        fin += 1
+    return 0, 0, ancho, min(alto, fin + 1 + MARGEN_RECORTE)
 
 
 def desde_auditoria(evidencias: Path, raiz: Path, id_: str) -> tuple[list[dict], str]:
@@ -141,13 +159,14 @@ def desde_auditoria(evidencias: Path, raiz: Path, id_: str) -> tuple[list[dict],
         shutil.copyfile(origen / v["captura"], evidencias / "capturas" / archivo)
         nuevas.append({"archivo": f"capturas/{archivo}", "descripcion": f"{paso}: {pantalla}", "commit": commit,
                        "datos": datos})
-        if nombre == FIGURA_PRINCIPAL[0]:
+        if nombre == FIGURA_PRINCIPAL:
             archivo = f"{PREFIJO_CIERRE}figura-principal.png"
             with Image.open(origen / v["captura"]) as imagen:
-                imagen.crop(FIGURA_PRINCIPAL[1]).save(evidencias / "capturas" / archivo)
+                caja = recorte(imagen)
+                imagen.crop(caja).save(evidencias / "capturas" / archivo)
             nuevas.append({"archivo": f"capturas/{archivo}", "descripcion": f"Figura principal propuesta: {pantalla}, "
                            "recortada de la cabecera al aviso «Información»", "commit": commit,
-                           "datos": datos | {"recorte": list(FIGURA_PRINCIPAL[1])}})
+                           "datos": datos | {"recorte": list(caja)}})
     return nuevas, commit
 
 
@@ -161,6 +180,8 @@ def tabla_cierre(capturas: list[dict]) -> str:
         csv = f"`{d['csv']['ruta']}`" if "csv" in d else "—"
         if "fila" in d:
             csv += f", fila {d['fila']}"
+        if d.get("sintetico"):
+            csv += " (datos sintéticos y ficticios, no OULAD)"
         filas.append(f"| `{c['archivo'].removeprefix('capturas/')}` | {c['descripcion']} | `{d['vista']}` | "
                      f"{d['experimento'] or '— (' + d['motivo_null'] + ')'} | {csv} | {d['ventana']} | {c['commit']} | "
                      f"{d['auditoria']} |")

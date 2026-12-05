@@ -21,7 +21,7 @@ CSV = ("columna,nombre,descripcion,unidad,valores\n"
 def test_desde_csv_entrada_y_valor_con_unidad_y_valores_llanos():
     d = diccionario.desde_csv(CSV)
     assert d["c"] == {"nombre": "Edición", "descripcion": "Edición del curso", "unidad": None,
-                      "valores": {"a": "Febrero", "b": "Octubre"}}
+                      "valores": {"a": "Febrero", "b": "Octubre"}, "formato": None}
     assert diccionario.entrada(d, "x1") == {"nombre": "Días sin conexión", "descripcion": "Días desde el último clic",
                                            "unidad": "días"}
     assert diccionario.entrada(d, "otra") == {"nombre": "otra", "descripcion": None, "unidad": None}
@@ -30,6 +30,30 @@ def test_desde_csv_entrada_y_valor_con_unidad_y_valores_llanos():
         "12 días", "1 día", "-1 día", "0,5 días", "sin dato"]
     assert diccionario.valor("a", d, "c") == "Febrero" and diccionario.valor("z", d, "c") == "z"
     assert diccionario.valor("3", d, "x2") == "3" and diccionario.valor("3", None, "x1") == "3"
+
+
+def test_formatos_porcentaje_dias_relativos_y_dos_decimales_como_maximo():
+    d = diccionario.desde_csv(("columna,nombre,unidad,formato\n"
+                               "p,Tareas entregadas,de las tareas vencidas,porcentaje\n"
+                               "q,Regularidad,,porcentaje\n"
+                               "m,Día de la matrícula,día|días,dias_desde_inicio\n"
+                               "a,Antelación media,día|días,dias_antes_del_plazo\n"
+                               "r,Posición en su curso,(posición de 0 a 1),\n").encode("utf-8"))
+    assert d["p"]["formato"] == "porcentaje" and d["r"]["formato"] is None
+    assert [diccionario.valor(v, d, "p") for v in (0.0, 0.6667, 1.0, None)] == [
+        "0 % de las tareas vencidas", "67 % de las tareas vencidas", "100 % de las tareas vencidas", "sin dato"]
+    assert diccionario.valor(0.25, d, "q") == "25 %"
+    assert [diccionario.valor(v, d, "m") for v in (-156.0, -1.0, 0.0, 12.0)] == [
+        "156 días antes del inicio del curso", "1 día antes del inicio del curso", "el día del inicio del curso",
+        "12 días después del inicio del curso"]
+    assert [diccionario.valor(v, d, "a") for v in (3.456, -2.0, 0.0)] == [
+        "3,46 días antes del plazo", "2 días después del plazo", "el día del plazo"]
+    assert diccionario.valor(0.1684, d, "r") == "0,17 (posición de 0 a 1)"
+    assert [diccionario.numero(v) for v in (0.1684, -12.3456, 0.5, 2.0, -0.001, float("nan"))] == [
+        "0,17", "-12,35", "0,5", "2", "0", "sin dato"]
+    with pytest.raises(ErrorPlataforma) as e:
+        diccionario.validar({"p": {"nombre": "P", "formato": "otro"}}, ["p"])
+    assert e.value.codigo == 422 and "el formato" in e.value.mensaje
 
 
 @pytest.mark.parametrize("contenido", [
@@ -48,9 +72,10 @@ def test_validacion_crear_y_reintento_guardan_el_diccionario(app, cliente):
     conjunto = subir_conjunto(cliente, tabla())
     nombres = {"x1": {"nombre": "Clics", "unidad": "clic|clics"}, "nivel": {"nombre": "Nivel", "valores": {"A": "Alto"}}}
     v = cliente.post("/api/experimentos/validacion", json=cuerpo(conjunto, diccionario=nombres)).get_json()
-    assert v["diccionario"] == {"x1": {"nombre": "Clics", "descripcion": None, "unidad": "clic|clics", "valores": None},
+    assert v["diccionario"] == {"x1": {"nombre": "Clics", "descripcion": None, "unidad": "clic|clics", "valores": None,
+                                       "formato": None},
                                 "nivel": {"nombre": "Nivel", "descripcion": None, "unidad": None,
-                                          "valores": {"A": "Alto"}}}
+                                          "valores": {"A": "Alto"}, "formato": None}}
     r = cliente.post("/api/experimentos", json=cuerpo(conjunto, diccionario=nombres))
     assert r.status_code == 202
     with app.extensions["bd_sesiones"]() as s:

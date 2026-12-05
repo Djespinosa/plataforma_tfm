@@ -151,7 +151,7 @@ def test_local_top5_por_signo_extremas_y_sin_contribucion():
     assert [(i["variable"], i["valor"], i["extrema"]) for i in local["aumentan"]] == [
         ("a", "12", False), ("e", "3", False), ("c", "x", False)]
     assert [(i["variable"], i["valor"], i["extrema"]) for i in local["reducen"]] == [
-        ("b", "0,8333", True), ("d", "sin dato", False)]
+        ("b", "0,83", True), ("d", "sin dato", False)]
     assert local["resto"] == {"n_variables": 2, "suma": 0.05}
     # Sin valores en el entrenamiento pero con φ ≠ 0 (permutación o MLP con un valor en la fila): se muestra.
     con_valor = explicaciones.local({"a": 0.5, "vacia": -0.3}, {"a": 1.0, "vacia": 2.0}, ["vacia"])

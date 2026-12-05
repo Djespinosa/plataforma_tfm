@@ -61,7 +61,27 @@ Detalle de capas, convenciones, API y modelo de datos: skill `arquitectura`.
 | Comando | `/cortes`, `/experimento`, `/comparar` | Construir cortes, ejecutar un experimento, comparar modelos |
 | Comando | `/auditar-fuga`, `/revisar-codigo`, `/exportar-evidencias`, `/test`, `/estado` | Auditar fugas, revisar código, validar evidencias, probar, ver el avance |
 
-## Estado actual (2026-11-12)
+## Estado actual (2026-12-04)
+
+- **v1.1.0** (etiqueta sobre `f839dbb`, código `d15d3c5`): evaluación única en 2014J de las configuraciones declaradas
+  (exp-2026-11-27-02, con preregistro y puerta) y diagnóstico exploratorio posterior (exp-2026-12-02-01, sin reentrenar);
+  D33 alineado con A2 en `rigor-ml`; «cota inferior» → «estimación previsiblemente sesgada a la baja» (m9).
+- **v1.2.0, cierre de la interfaz** (prompt `../memoria/revisiones/prompt-plataforma-cierre-e3.md`, bloques B1-B10, C y
+  D; resumen en `CHANGELOG.md`): lenguaje del dominio del retiro, diccionario de variables (`experimentos.diccionario`,
+  migración 0002; `scripts/diccionario_oulad.csv` con las 55 variables utilizables del catálogo; `formato` para
+  porcentajes y días relativos), guía de datos, evaluación, lista y explicación local en frases, glosario, «Qué hace y qué
+  no hace», estados vacíos y errores con la acción posible, legibilidad y tableta. Mismas 19 rutas; modelos, umbrales,
+  probabilidades y explicaciones sin cambios (no regresión con tolerancia 0 frente a `ux-2026-12-03-02`).
+- Evidencias del cierre: línea base en `evidencias/usabilidad/linea-base/` (ux-2026-12-03-01 a -03); las finales
+  (pruebas de la API y de la interfaz, auditoría Lighthouse y axe con antes → después, capturas `web-cierre-*` y figura
+  principal, no regresión, comprobación sin 2014J, textos antes → después y arquitectura) se exportan todas desde el
+  mismo commit de código, que con sus identificadores registra `evidencias/version.json`. Los informes del
+  2026-12-04 anteriores a la corrección del formato de los valores (api-2026-12-04-01, interfaz-2026-12-04-01,
+  ux-2026-12-04-01 a -04) se conservan y quedan sustituidos.
+- Pendiente: etiqueta local `v1.2.0` sobre el commit de `version.json` y *push* de `main` y de la etiqueta cuando el
+  estudiante lo autorice.
+
+### Estado a 2026-11-12 (histórico)
 
 - **Entrega 2 cerrada** (09/11). Versión vigente `v1.0.1-entrega2` (HEAD `04e46ed`, código `ff98ea1`), sustituye a
   `v1.0-entrega2` (`cd992da`); ambas importadas por la memoria (decisiones del 2026-11-04). Repositorio público.
