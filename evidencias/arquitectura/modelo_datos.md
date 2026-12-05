@@ -1,6 +1,6 @@
 # Modelo de datos (PostgreSQL 16)
 
-6 tablas de `api/tablas.py`, creadas por la migración Alembic `0001_inicial` (una prueba compara columnas, claves e índices, y los CHECK por nombre). DDL que compila SQLAlchemy para PostgreSQL.
+6 tablas de `api/tablas.py`, creadas por la migración Alembic `0001_inicial`; `0002_diccionario` añade `experimentos.diccionario`, el diccionario de variables (B2) (una prueba compara columnas, claves e índices, y los CHECK por nombre). DDL que compila SQLAlchemy para PostgreSQL.
 
 ## `conjunto_datos`
 
@@ -32,6 +32,7 @@ CREATE TABLE experimento (
 	cohorte_prueba_clave VARCHAR(64),
 	descripcion TEXT,
 	configuracion JSONB NOT NULL,
+	diccionario JSONB,
 	estado TEXT NOT NULL,
 	etapa TEXT,
 	progreso JSONB,

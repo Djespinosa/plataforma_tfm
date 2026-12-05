@@ -4,7 +4,7 @@
 
 | Método | Ruta | Requisito | Descripción |
 |---|---|---|---|
-| GET | `/api/estado` | — | Estado del sistema: motor de base de datos, trabajador activo y commit del código |
+| GET | `/api/estado` | — | Estado del sistema: motor de base de datos, trabajador activo, commit del código y límites de los archivos que acepta la plataforma (los cita la guía de datos) |
 | POST | `/api/conjuntos` | RF-01 | Carga de un CSV: validación y resumen de columnas |
 | GET | `/api/conjuntos` | RF-01 | Conjuntos de datos cargados |
 | GET | `/api/conjuntos/<int:id_>` | RF-01, RF-02 | Detalle de un conjunto: columnas, tipos, faltantes y valores |
