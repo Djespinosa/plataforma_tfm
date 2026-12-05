@@ -1,0 +1,208 @@
+{
+  "id": "ux-2026-12-04-06",
+  "tipo": "no_regresion",
+  "fecha": "2026-12-04T22:06:45",
+  "commit": "9a6c563",
+  "commit_codigo": "72a9dec",
+  "experimento_paquetes": "exp-2026-10-29-03",
+  "excluidos": [
+    {
+      "archivo": "exp-2026-11-25-01_con_fuga_mejor_automl_semana_0.joblib",
+      "motivo": "desplegado: False y de exp-2026-11-25-01; el importador lo omite y la API no lo sirve"
+    },
+    {
+      "archivo": "exp-2026-11-25-01_con_fuga_mejor_automl_semana_12.joblib",
+      "motivo": "desplegado: False y de exp-2026-11-25-01; el importador lo omite y la API no lo sirve"
+    },
+    {
+      "archivo": "exp-2026-11-25-01_con_fuga_mejor_automl_semana_4.joblib",
+      "motivo": "desplegado: False y de exp-2026-11-25-01; el importador lo omite y la API no lo sirve"
+    },
+    {
+      "archivo": "exp-2026-11-25-01_con_fuga_mejor_automl_semana_8.joblib",
+      "motivo": "desplegado: False y de exp-2026-11-25-01; el importador lo omite y la API no lo sirve"
+    },
+    {
+      "archivo": "exp-2026-11-25-01_con_fuga_rl_desplegada_semana_0.joblib",
+      "motivo": "desplegado: False y de exp-2026-11-25-01; el importador lo omite y la API no lo sirve"
+    },
+    {
+      "archivo": "exp-2026-11-25-01_con_fuga_rl_desplegada_semana_12.joblib",
+      "motivo": "desplegado: False y de exp-2026-11-25-01; el importador lo omite y la API no lo sirve"
+    },
+    {
+      "archivo": "exp-2026-11-25-01_con_fuga_rl_desplegada_semana_4.joblib",
+      "motivo": "desplegado: False y de exp-2026-11-25-01; el importador lo omite y la API no lo sirve"
+    },
+    {
+      "archivo": "exp-2026-11-25-01_con_fuga_rl_desplegada_semana_8.joblib",
+      "motivo": "desplegado: False y de exp-2026-11-25-01; el importador lo omite y la API no lo sirve"
+    },
+    {
+      "archivo": "exp-2026-11-25-01_principal_mayoritaria_semana_0.joblib",
+      "motivo": "desplegado: False y de exp-2026-11-25-01; el importador lo omite y la API no lo sirve"
+    },
+    {
+      "archivo": "exp-2026-11-25-01_principal_mayoritaria_semana_12.joblib",
+      "motivo": "desplegado: False y de exp-2026-11-25-01; el importador lo omite y la API no lo sirve"
+    },
+    {
+      "archivo": "exp-2026-11-25-01_principal_mayoritaria_semana_4.joblib",
+      "motivo": "desplegado: False y de exp-2026-11-25-01; el importador lo omite y la API no lo sirve"
+    },
+    {
+      "archivo": "exp-2026-11-25-01_principal_mayoritaria_semana_8.joblib",
+      "motivo": "desplegado: False y de exp-2026-11-25-01; el importador lo omite y la API no lo sirve"
+    },
+    {
+      "archivo": "exp-2026-11-25-01_principal_mejor_automl_semana_0.joblib",
+      "motivo": "desplegado: False y de exp-2026-11-25-01; el importador lo omite y la API no lo sirve"
+    },
+    {
+      "archivo": "exp-2026-11-25-01_principal_mejor_automl_semana_12.joblib",
+      "motivo": "desplegado: False y de exp-2026-11-25-01; el importador lo omite y la API no lo sirve"
+    },
+    {
+      "archivo": "exp-2026-11-25-01_principal_mejor_automl_semana_4.joblib",
+      "motivo": "desplegado: False y de exp-2026-11-25-01; el importador lo omite y la API no lo sirve"
+    },
+    {
+      "archivo": "exp-2026-11-25-01_principal_mejor_automl_semana_8.joblib",
+      "motivo": "desplegado: False y de exp-2026-11-25-01; el importador lo omite y la API no lo sirve"
+    },
+    {
+      "archivo": "exp-2026-11-25-01_principal_rl_defecto_semana_0.joblib",
+      "motivo": "desplegado: False y de exp-2026-11-25-01; el importador lo omite y la API no lo sirve"
+    },
+    {
+      "archivo": "exp-2026-11-25-01_principal_rl_defecto_semana_12.joblib",
+      "motivo": "desplegado: False y de exp-2026-11-25-01; el importador lo omite y la API no lo sirve"
+    },
+    {
+      "archivo": "exp-2026-11-25-01_principal_rl_defecto_semana_4.joblib",
+      "motivo": "desplegado: False y de exp-2026-11-25-01; el importador lo omite y la API no lo sirve"
+    },
+    {
+      "archivo": "exp-2026-11-25-01_principal_rl_defecto_semana_8.joblib",
+      "motivo": "desplegado: False y de exp-2026-11-25-01; el importador lo omite y la API no lo sirve"
+    }
+  ],
+  "entorno": {
+    "python": "3.13.3",
+    "pandas": "3.1.0",
+    "numpy": "2.5.4",
+    "scikit-learn": "1.9.1",
+    "shap": "0.54.1",
+    "joblib": "1.6.0"
+  },
+  "referencia": "ux-2026-12-03-02",
+  "referencia_commit": "925754c",
+  "descripcion": "Comparación de las probabilidades, las alertas y las contribuciones SHAP del código actual con los vectores de referencia de v1.1.0",
+  "filas_comparadas": 51042,
+  "alertas_distintas": 0,
+  "diferencia_max_abs": {
+    "probabilidad": 0.0,
+    "log_odds": 0.0,
+    "base_log_odds": 0.0,
+    "shap": 0.0
+  },
+  "identico": true,
+  "por_paquete": [
+    {
+      "paquete": "exp-2026-10-29-03_con_sensibles_semana_0.joblib",
+      "filas_comparadas": 6789,
+      "diferencia_max_abs": {
+        "probabilidad": 0.0,
+        "log_odds": 0.0,
+        "base_log_odds": 0.0,
+        "shap": 0.0
+      },
+      "alertas_distintas": 0,
+      "identicos_bit_a_bit": true
+    },
+    {
+      "paquete": "exp-2026-10-29-03_con_sensibles_semana_12.joblib",
+      "filas_comparadas": 6019,
+      "diferencia_max_abs": {
+        "probabilidad": 0.0,
+        "log_odds": 0.0,
+        "base_log_odds": 0.0,
+        "shap": 0.0
+      },
+      "alertas_distintas": 0,
+      "identicos_bit_a_bit": true
+    },
+    {
+      "paquete": "exp-2026-10-29-03_con_sensibles_semana_4.joblib",
+      "filas_comparadas": 6506,
+      "diferencia_max_abs": {
+        "probabilidad": 0.0,
+        "log_odds": 0.0,
+        "base_log_odds": 0.0,
+        "shap": 0.0
+      },
+      "alertas_distintas": 0,
+      "identicos_bit_a_bit": true
+    },
+    {
+      "paquete": "exp-2026-10-29-03_con_sensibles_semana_8.joblib",
+      "filas_comparadas": 6207,
+      "diferencia_max_abs": {
+        "probabilidad": 0.0,
+        "log_odds": 0.0,
+        "base_log_odds": 0.0,
+        "shap": 0.0
+      },
+      "alertas_distintas": 0,
+      "identicos_bit_a_bit": true
+    },
+    {
+      "paquete": "exp-2026-10-29-03_semana_0.joblib",
+      "filas_comparadas": 6789,
+      "diferencia_max_abs": {
+        "probabilidad": 0.0,
+        "log_odds": 0.0,
+        "base_log_odds": 0.0,
+        "shap": 0.0
+      },
+      "alertas_distintas": 0,
+      "identicos_bit_a_bit": true
+    },
+    {
+      "paquete": "exp-2026-10-29-03_semana_12.joblib",
+      "filas_comparadas": 6019,
+      "diferencia_max_abs": {
+        "probabilidad": 0.0,
+        "log_odds": 0.0,
+        "base_log_odds": 0.0,
+        "shap": 0.0
+      },
+      "alertas_distintas": 0,
+      "identicos_bit_a_bit": true
+    },
+    {
+      "paquete": "exp-2026-10-29-03_semana_4.joblib",
+      "filas_comparadas": 6506,
+      "diferencia_max_abs": {
+        "probabilidad": 0.0,
+        "log_odds": 0.0,
+        "base_log_odds": 0.0,
+        "shap": 0.0
+      },
+      "alertas_distintas": 0,
+      "identicos_bit_a_bit": true
+    },
+    {
+      "paquete": "exp-2026-10-29-03_semana_8.joblib",
+      "filas_comparadas": 6207,
+      "diferencia_max_abs": {
+        "probabilidad": 0.0,
+        "log_odds": 0.0,
+        "base_log_odds": 0.0,
+        "shap": 0.0
+      },
+      "alertas_distintas": 0,
+      "identicos_bit_a_bit": true
+    }
+  ]
+}

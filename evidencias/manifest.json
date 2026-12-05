@@ -1,6 +1,6 @@
 {
-  "generado": "2026-12-04T22:06:07",
-  "commit": "e421318",
+  "generado": "2026-12-04T22:06:45",
+  "commit": "9a6c563",
   "experimentos": [
     "experimentos/exp-2026-10-05-01.json",
     "experimentos/exp-2026-10-05-02.json",
@@ -830,6 +830,12 @@
       "descripcion": "Índice de capturas de la interfaz (vista, ruta, commit y datos)",
       "informe": "ux-2026-12-04-05",
       "commit": "7c5a7d0"
+    },
+    {
+      "archivo": "usabilidad/final/ux-2026-12-04-06_no_regresion.json",
+      "descripcion": "No regresión frente a ux-2026-12-03-02",
+      "informe": "ux-2026-12-04-06",
+      "commit": "9a6c563"
     }
   ]
 }
