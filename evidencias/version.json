@@ -1,10 +1,23 @@
 {
   "etiqueta": "v1.2.0",
-  "commit_codigo": "1b40626",
+  "commit_codigo": "72a9dec",
   "version": "1.2.0",
+  "evidencias": {
+    "pruebas_api": "api-2026-12-04-02",
+    "pruebas_interfaz": "interfaz-2026-12-04-02",
+    "auditoria_interfaz": "ux-2026-12-04-05",
+    "capturas": "capturas/web-cierre-*.png desde ux-2026-12-04-05 (figura principal: capturas/web-cierre-figura-principal.png)",
+    "no_regresion": "ux-2026-12-04-06",
+    "comprobacion_2014j": "ux-2026-12-04-07",
+    "textos_antes_despues": "ux-2026-12-04-08",
+    "arquitectura": "arquitectura/arquitectura_componentes.png|svg, arquitectura/endpoints.md y arquitectura/modelo_datos.md",
+    "linea_base_interfaz": ["ux-2026-12-03-01", "ux-2026-12-03-02", "ux-2026-12-03-03"]
+  },
   "notas": {
     "etiqueta": "anotada, sobre el commit que añade este archivo (un commit no puede contener su propio hash); commit_codigo es el último commit que cambia algo fuera de evidencias/, idéntico al código de la etiqueta",
-    "cambios": "CHANGELOG.md: interfaz, textos y rutas respecto a v1.1.0; los modelos, los experimentos y los números no cambian (no regresión ux-2026-12-04-02)",
+    "commit_unico": "todas las evidencias de «evidencias» se exportaron desde un árbol cuyo código es commit_codigo (campo commit_codigo de cada JSON, o commit de manifest.json en capturas y arquitectura, sin cambios fuera de evidencias/ desde commit_codigo)",
+    "cambios": "CHANGELOG.md: interfaz, textos y rutas respecto a v1.1.0; los modelos, los experimentos y los números no cambian (no regresión ux-2026-12-04-06: diferencia máxima 0 y 0 alertas distintas)",
+    "sustituidos": "api-2026-12-04-01, interfaz-2026-12-04-01 y ux-2026-12-04-01 a -04 se exportaron antes de corregir el formato de los valores (código 1b40626 y anteriores); se conservan y no se citan",
     "web_package_json": "web/package.json conserva \"version\": \"0.0.0\"; la versión de la plataforma es la de este archivo",
     "etiquetas_anteriores": "v1.1.0, v1.0-entrega2 y v1.0.1-entrega2 se conservan"
   }
