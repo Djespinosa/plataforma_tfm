@@ -13,7 +13,8 @@ SHAP. Es una herramienta de apoyo: la decisión corresponde siempre al personal 
 | `evidencias/` | Resultados que cita la memoria, según [`evidencias/CONTRATO.md`](evidencias/CONTRATO.md) |
 | `docs/` | Diseño de la API (`diseno-api.md`) y de la interfaz (`diseno-web.md`) |
 
-La versión entregada está etiquetada (`v1.0-entrega2`, `v1.0.1-entrega2`).
+Versión vigente: `v1.2.0` (cierre de la interfaz; véase [`CHANGELOG.md`](CHANGELOG.md)). Se conservan las etiquetas
+anteriores `v1.1.0`, `v1.0-entrega2` y `v1.0.1-entrega2`.
 
 ## Requisitos
 
@@ -74,11 +75,13 @@ mostrar la plataforma, no para medir su rendimiento.
 ## Importar los modelos desplegados
 
 ```bash
-flask --app api importar-paquetes
+flask --app api importar-paquetes --diccionario scripts/diccionario_oulad.csv
 ```
 
 Carga solo los paquetes de `data/procesado/modelos/` marcados como desplegados y con el SHA-256 registrado en su
-experimento de `evidencias/experimentos/`. Es idempotente.
+experimento de `evidencias/experimentos/`. Es idempotente. `--diccionario` es opcional: con el diccionario de OULAD, las
+explicaciones y la lista muestran nombres llanos («Créditos matriculados: 120 créditos») en lugar de los nombres de las
+columnas; sin él, se muestran los nombres tal cual.
 
 ## Arranque
 
@@ -92,6 +95,22 @@ npm start                                           # interfaz en http://localho
 
 La plataforma no tiene autenticación: está pensada para uso local en `127.0.0.1`.
 
+## Uso
+
+- **Primeros pasos.** La página de inicio propone un recorrido con los datos de demostración: estimar el CSV
+  `data/procesado/demo/semana_4_2014B.csv` con el modelo de la semana 4, leer la lista y la explicación local de un
+  estudiante y la evaluación del modelo. Esos datos ya se usaron para entrenar: muestran el funcionamiento, no el acierto.
+- **Cómo preparar sus datos** (`/guia-datos`, enlazada en la cabecera de todas las páginas). Explica el formato de los
+  dos archivos (para entrenar y para estimar), qué columnas hacen falta, qué datos no deben incluirse y cómo guardar un
+  CSV UTF-8 desde Excel o LibreOffice. Muestra los límites de la instalación, que lee de `GET /api/estado` (tamaño máximo,
+  filas por estimación, mínimo de retiros y de cursos), y ofrece dos plantillas con filas ficticias,
+  `web/public/plantillas/ejemplo_entrenamiento.csv` y `ejemplo_estimacion.csv`, solo para ver el formato.
+- **Glosario** (`/glosario`) y **Qué hace y qué no hace la plataforma** (`/que-hace`). Cada página enlaza al glosario los
+  términos que usa.
+- **Nombres llanos de un CSV propio.** En la configuración del entrenamiento, la tabla de columnas (opciones
+  avanzadas) admite un «Nombre para mostrar» opcional por columna, que se usa en las explicaciones y en la lista en lugar
+  del nombre de la columna.
+
 ## Pruebas
 
 ```bash
@@ -103,6 +122,24 @@ cd web && npx ng test --watch=false         # interfaz (Vitest)
 Las pruebas de la API marcadas `postgres` necesitan el contenedor levantado y `DATABASE_URL_PRUEBAS` en `.env`.
 Los informes que cita la memoria se exportan con `python -m api.exportar_pruebas` y
 `python -m scripts.exportar_pruebas_web`, desde un árbol limpio.
+
+## Evidencias del cierre de la interfaz
+
+Desde la raíz y con el árbol limpio, confirmando un commit entre una exportación y la siguiente (cada una actualiza
+`evidencias/manifest.json`); con `--salida <carpeta>`, un ensayo fuera de `evidencias/`. Esquemas en
+[`evidencias/CONTRATO.md`](evidencias/CONTRATO.md).
+
+```bash
+python -m scripts.exportar_auditoria_interfaz --carpeta final   # capturas, Lighthouse y axe (con Docker)
+python -m scripts.registrar_capturas --desde-auditoria <ux-…>  # capturas del flujo y figura principal
+python -m scripts.no_regresion_interfaz comparar ux-2026-12-03-02  # probabilidades, alertas y SHAP idénticos a v1.1.0
+python -m scripts.comprobar_2014j --carpeta final <csv…>        # ningún CSV usado tiene filas de 2014J
+python -m scripts.exportar_textos                               # textos antes → después frente a v1.1.0
+python -m scripts.documentar_arquitectura                       # modelo de datos y rutas de la API
+```
+
+La no regresión necesita los vectores de referencia en `data/procesado/no_regresion/` (no versionados), que genera
+`python -m scripts.no_regresion_interfaz referencia` con el código de `v1.1.0`.
 
 ## Licencia
 
